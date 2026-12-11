@@ -1,0 +1,51 @@
+ClientHarbor — component-specific licensing
+Copyright (C) 2026 Eduardo Silveira Rios (webdesigntrade)
+
+1. WordPress-derived code
+
+ClientHarbor's PHP code, integrated HTML and any other components that derive
+from GPL-covered WordPress code are licensed under the GNU General Public
+License as published by the Free Software Foundation, either version 2 of the
+License or, at your option, any later version (GPL-2.0-or-later).
+
+You may use, study, modify and redistribute these components under that
+license. The complete GNU GPL version 2 text is in LICENSE-GPL-2.0.txt.
+The GPL's conditions, including its applicable source and notice obligations,
+continue to apply to redistribution. No marketplace condition limits rights
+that the GPL grants for these components.
+
+2. Independently copyrighted original assets
+
+An original asset that is independent of GPL-derived code and is expressly
+identified as separately licensed is governed by its own stated terms.
+When such an asset is supplied in an Envato Market purchase, the applicable
+Envato Market license governs it, except where a separate license applies.
+This notice does not represent a marketplace purchase or grant an Envato
+license merely because a file is publicly accessible.
+
+Do not infer that an asset is outside the GPL from its file extension alone.
+The asset's origin, relationship to GPL-covered work and explicit notices
+determine its applicable terms. No additional redistribution permission is
+granted here for separately licensed original assets.
+
+3. Third-party components and notices
+
+Third-party components remain subject to their own copyright notices and
+licenses. Preserve required notices and attribution. This notice does not
+relicense third-party material or override permissions its owner has granted.
+Consult any component-specific license files accompanying those materials.
+
+4. Repository governance
+
+The original repository-only README, conduct, contribution, security and
+contributor documents are licensed under GPL-2.0-or-later. These documents
+do not change the license scope of the product or separately licensed assets.
+
+5. Warranty
+
+GPL-covered components are provided without warranty to the extent stated
+in the GNU GPL. Consult the applicable license for separately licensed
+components. Nothing in this notice removes rights that applicable law
+requires to remain available.
+
+Author contact: https://codecanyon.net/user/webdesigntrade
