@@ -159,8 +159,12 @@
                     item.link.appendChild(name);
                 }
                 image = item.link.querySelector('.wp-menu-image');
-                if (!image) { image = document.createElement('div'); image.setAttribute('aria-hidden', 'true'); item.link.insertBefore(image, item.link.firstChild); }
-                image.className = 'wp-menu-image dashicons-before ' + entry.icon;
+                if (!image) { image = document.createElement('div'); image.className = 'wp-menu-image'; image.setAttribute('aria-hidden', 'true'); item.link.insertBefore(image, item.link.firstChild); }
+                if (entry.icon) {
+                    image.textContent = '';
+                    image.style.backgroundImage = 'none';
+                    image.className = 'wp-menu-image dashicons-before ' + entry.icon;
+                }
                 if (collapse) { menu.insertBefore(item.node, collapse); } else { menu.appendChild(item.node); }
             } else {
                 submenu = parent.node.querySelector(':scope > .wp-submenu');

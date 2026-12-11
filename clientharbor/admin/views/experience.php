@@ -318,6 +318,12 @@ function clientharbor_experience_transport() {
 		'accepted'   => __( 'The test was accepted by the mail transport. Inbox receipt has not been confirmed.', 'clientharbor' ),
 		'failed'     => __( 'The test was not accepted. Review the provider configuration before trying again.', 'clientharbor' ),
 	);
+	$tokens   = array(
+		'{{message}}'   => __( 'Insert message', 'clientharbor' ),
+		'{{site_name}}' => __( 'Insert site name', 'clientharbor' ),
+		'{{site_url}}'  => __( 'Insert site URL', 'clientharbor' ),
+		'{{date}}'      => __( 'Insert date', 'clientharbor' ),
+	);
 	?>
 	<section class="clientharbor-panel" id="clientharbor-email-wrapper">
 		<h2><?php esc_html_e( 'Branded email wrapper', 'clientharbor' ); ?></h2>
@@ -326,6 +332,14 @@ function clientharbor_experience_transport() {
 		clientharbor_settings_form_start( 'email_wrapper', 'experience' );
 		clientharbor_experience_field( 'email_wrapper', 'enabled', __( 'Enable the email wrapper', 'clientharbor' ), 'checkbox' );
 		clientharbor_experience_field( 'email_wrapper', 'template', __( 'Email HTML', 'clientharbor' ), 'textarea', __( 'Use {{message}} exactly once in the body. Available tokens: {{site_name}}, {{site_url}} and {{date}}. Scripts and executable markup are removed.', 'clientharbor' ) );
+		?>
+		<p id="clientharbor-email-token-instructions" class="description"><?php esc_html_e( 'Insert a token at the cursor or replace the selected text.', 'clientharbor' ); ?></p>
+		<p class="clientharbor-email-tokens" role="group" aria-label="<?php esc_attr_e( 'Insert email token', 'clientharbor' ); ?>" aria-describedby="clientharbor-email-token-instructions">
+			<?php foreach ( $tokens as $token => $label ) : ?>
+				<button type="button" class="button" data-clientharbor-email-token="<?php echo esc_attr( $token ); ?>" aria-controls="clientharbor-email_wrapper-template"><?php echo esc_html( $label ); ?></button>
+			<?php endforeach; ?>
+		</p>
+		<?php
 		clientharbor_settings_form_end();
 		?>
 		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" target="_blank" rel="noopener noreferrer" class="clientharbor-mail-preview-form">

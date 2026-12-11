@@ -105,15 +105,12 @@ foreach ( get_users( array( 'fields' => array( 'ID', 'display_name', 'user_login
 <p><button type="button" class="button" data-clientharbor-sort="navigation"><?php esc_html_e( 'Sort alphabetically', 'clientharbor' ); ?></button></p>
 <div class="clientharbor-repeat" data-clientharbor-kind="navigation">
 <?php
+	$clientharbor_rows  = array_values( $clientharbor_rules );
 	$clientharbor_index = 0;
-foreach ( $clientharbor_catalog as $clientharbor_entry ) {
-	if ( ! isset( $clientharbor_rules[ $clientharbor_entry['id'] ] ) ) {
-		continue; }
-		clientharbor_navigation_rule_fields( $clientharbor_index++, $clientharbor_rules[ $clientharbor_entry['id'] ], $clientharbor_parents, $clientharbor_entry['label'] );
-		unset( $clientharbor_rules[ $clientharbor_entry['id'] ] );
-}
-foreach ( $clientharbor_rules as $clientharbor_rule ) {
-	clientharbor_navigation_rule_fields( $clientharbor_index++, $clientharbor_rule, $clientharbor_parents, 'native' === $clientharbor_rule['type'] ? __( 'Currently unavailable registered menu', 'clientharbor' ) : '' );
+	usort( $clientharbor_rows, 'clientharbor_navigation_compare' );
+foreach ( $clientharbor_rows as $clientharbor_rule ) {
+	$clientharbor_original = isset( $clientharbor_catalog[ $clientharbor_rule['id'] ] ) ? $clientharbor_catalog[ $clientharbor_rule['id'] ]['label'] : ( 'native' === $clientharbor_rule['type'] ? __( 'Currently unavailable registered menu', 'clientharbor' ) : '' );
+	clientharbor_navigation_rule_fields( $clientharbor_index++, $clientharbor_rule, $clientharbor_parents, $clientharbor_original );
 }
 ?>
 </div>
@@ -184,6 +181,7 @@ foreach ( isset( $GLOBALS['clientharbor_toolbar_catalog'] ) ? $GLOBALS['clientha
 <div class="clientharbor-repeat" data-clientharbor-kind="toolbar">
 <?php
 	$clientharbor_index = 0;
+	usort( $clientharbor_toolbar_rows, 'clientharbor_navigation_compare' );
 foreach ( $clientharbor_toolbar_rows as $clientharbor_item ) {
 	clientharbor_navigation_toolbar_row( $clientharbor_index++, $clientharbor_item );
 }

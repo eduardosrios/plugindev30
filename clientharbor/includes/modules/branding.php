@@ -161,6 +161,9 @@ function clientharbor_branding_validate_fields( $incoming, $existing, $fields ) 
  * @return array|WP_Error Validated settings or a readable validation error.
  */
 function clientharbor_branding_validate( $incoming, $existing ) {
+	if ( isset( $incoming['primary'] ) && '' === $incoming['primary'] ) {
+		$incoming['primary'] = clientharbor_branding_fields()['primary'][1];
+	}
 	$presets = array(
 		'workspace' => array(
 			'primary'         => '#1047dc',

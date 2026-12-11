@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T04:45:40-03:00\n"
+"POT-Creation-Date: 2026-12-11T06:43:51-03:00\n"
 "Project-Id-Version: ClientHarbor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clientharbor\n"
 "X-Domain: clientharbor\n"
@@ -217,9 +217,9 @@ msgstr ""
 #: admin/views/admin-pages.php:42
 #: admin/views/experience.php:89
 #: admin/views/instructions.php:41
-#: includes/modules/branding.php:606
+#: includes/modules/branding.php:609
 #: includes/modules/dashboard.php:72
-#: includes/modules/navigation.php:975
+#: includes/modules/navigation.php:983
 msgid "Audience"
 msgstr ""
 
@@ -247,7 +247,7 @@ msgstr ""
 #: admin/views/admin-pages.php:47
 #: admin/views/admin-pages.php:113
 #: admin/views/experience.php:91
-#: includes/modules/branding.php:606
+#: includes/modules/branding.php:609
 #: includes/modules/dashboard.php:73
 msgid "All authenticated users"
 msgstr ""
@@ -341,7 +341,7 @@ msgid "Use safe page content. Executable custom code belongs to the separate pri
 msgstr ""
 
 #: admin/views/admin-pages.php:107
-#: includes/modules/navigation.php:1071
+#: includes/modules/navigation.php:1079
 msgid "Destination URL"
 msgstr ""
 
@@ -828,7 +828,7 @@ msgid "Mobile"
 msgstr ""
 
 #: admin/views/branding.php:198
-#: includes/modules/branding.php:496
+#: includes/modules/branding.php:499
 msgid "Appearance"
 msgstr ""
 
@@ -837,14 +837,14 @@ msgid "Current policy"
 msgstr ""
 
 #: admin/views/branding.php:198
-#: includes/modules/branding.php:501
-#: includes/modules/branding.php:658
+#: includes/modules/branding.php:504
+#: includes/modules/branding.php:661
 msgid "Light"
 msgstr ""
 
 #: admin/views/branding.php:198
-#: includes/modules/branding.php:502
-#: includes/modules/branding.php:659
+#: includes/modules/branding.php:505
+#: includes/modules/branding.php:662
 msgid "Dark"
 msgstr ""
 
@@ -883,12 +883,12 @@ msgid "Preview only. Save Changes publishes the selected settings group."
 msgstr ""
 
 #: admin/views/experience.php:92
-#: includes/modules/branding.php:606
+#: includes/modules/branding.php:609
 msgid "Selected roles"
 msgstr ""
 
 #: admin/views/experience.php:99
-#: includes/modules/branding.php:610
+#: includes/modules/branding.php:613
 msgid "Selected users"
 msgstr ""
 
@@ -921,14 +921,14 @@ msgid "Allow each user to dismiss this tip"
 msgstr ""
 
 #: admin/views/experience.php:173
-#: includes/modules/navigation.php:1053
+#: includes/modules/navigation.php:1061
 #: includes/modules/widgets.php:495
 #: includes/modules/widgets.php:654
 msgid "Move up"
 msgstr ""
 
 #: admin/views/experience.php:174
-#: includes/modules/navigation.php:1053
+#: includes/modules/navigation.php:1061
 #: includes/modules/widgets.php:495
 #: includes/modules/widgets.php:654
 msgid "Move down"
@@ -1090,7 +1090,7 @@ msgid "Site defaults"
 msgstr ""
 
 #: admin/views/experience.php:264
-#: includes/modules/branding.php:654
+#: includes/modules/branding.php:657
 msgid "Custom"
 msgstr ""
 
@@ -1154,193 +1154,217 @@ msgstr ""
 msgid "The test was not accepted. Review the provider configuration before trying again."
 msgstr ""
 
+#: admin/views/experience.php:322
+msgid "Insert message"
+msgstr ""
+
 #: admin/views/experience.php:323
-msgid "Branded email wrapper"
+msgid "Insert site name"
 msgstr ""
 
 #: admin/views/experience.php:324
+msgid "Insert site URL"
+msgstr ""
+
+#: admin/views/experience.php:325
+msgid "Insert date"
+msgstr ""
+
+#: admin/views/experience.php:329
+msgid "Branded email wrapper"
+msgstr ""
+
+#: admin/views/experience.php:330
 msgid "Wrap ordinary site mail in a reusable safe HTML layout. Explicit plain or multipart messages retain their original presentation. Wrapped mail includes a plain alternative."
 msgstr ""
 
-#: admin/views/experience.php:327
+#: admin/views/experience.php:333
 msgid "Enable the email wrapper"
 msgstr ""
 
-#: admin/views/experience.php:328
+#: admin/views/experience.php:334
 msgid "Email HTML"
 msgstr ""
 
-#: admin/views/experience.php:328
+#: admin/views/experience.php:334
 msgid "Use {{message}} exactly once in the body. Available tokens: {{site_name}}, {{site_url}} and {{date}}. Scripts and executable markup are removed."
 msgstr ""
 
-#: admin/views/experience.php:335
-msgid "Preview unsaved email (new tab)"
+#: admin/views/experience.php:336
+msgid "Insert a token at the cursor or replace the selected text."
 msgstr ""
 
-#: admin/views/experience.php:340
-msgid "Restore only the original email layout and disable wrapping."
-msgstr ""
-
-#: admin/views/experience.php:341
-msgid "Restore email layout"
-msgstr ""
-
-#: admin/views/experience.php:345
-msgid "SendGrid SMTP"
-msgstr ""
-
-#: admin/views/experience.php:346
-msgid "Optional transport for site mail. An API key with mail-sending permission and provider-side sender setup are required. Disabling this leaves the existing WordPress mail transport available."
+#: admin/views/experience.php:337
+msgid "Insert email token"
 msgstr ""
 
 #: admin/views/experience.php:349
-msgid "Enable SendGrid SMTP"
-msgstr ""
-
-#: admin/views/experience.php:350
-msgid "SMTP server"
+msgid "Preview unsaved email (new tab)"
 msgstr ""
 
 #: admin/views/experience.php:354
+msgid "Restore only the original email layout and disable wrapping."
+msgstr ""
+
+#: admin/views/experience.php:355
+msgid "Restore email layout"
+msgstr ""
+
+#: admin/views/experience.php:359
+msgid "SendGrid SMTP"
+msgstr ""
+
+#: admin/views/experience.php:360
+msgid "Optional transport for site mail. An API key with mail-sending permission and provider-side sender setup are required. Disabling this leaves the existing WordPress mail transport available."
+msgstr ""
+
+#: admin/views/experience.php:363
+msgid "Enable SendGrid SMTP"
+msgstr ""
+
+#: admin/views/experience.php:364
+msgid "SMTP server"
+msgstr ""
+
+#: admin/views/experience.php:368
 msgid "SMTP port"
 msgstr ""
 
-#: admin/views/experience.php:356
+#: admin/views/experience.php:370
 msgid "587 or 2525 uses STARTTLS; 465 uses implicit TLS."
 msgstr ""
 
-#: admin/views/experience.php:365
+#: admin/views/experience.php:379
 msgid "Encryption"
 msgstr ""
 
-#: admin/views/experience.php:369
+#: admin/views/experience.php:383
 msgid "STARTTLS"
 msgstr ""
 
-#: admin/views/experience.php:370
+#: admin/views/experience.php:384
 msgid "Implicit TLS"
 msgstr ""
 
-#: admin/views/experience.php:373
+#: admin/views/experience.php:387
 msgid "Use SMTP authentication (required)"
 msgstr ""
 
-#: admin/views/experience.php:374
+#: admin/views/experience.php:388
 msgid "SMTP username"
 msgstr ""
 
-#: admin/views/experience.php:380
+#: admin/views/experience.php:394
 msgid "Replace API key"
 msgstr ""
 
-#: admin/views/experience.php:381
+#: admin/views/experience.php:395
 msgid "An API key is configured. Its value is never shown or exported."
 msgstr ""
 
-#: admin/views/experience.php:381
+#: admin/views/experience.php:395
 msgid "No API key is configured. Selected SMTP sending requires setup; other plugin features remain available."
 msgstr ""
 
-#: admin/views/experience.php:382
+#: admin/views/experience.php:396
 msgid "Clear the stored API key"
 msgstr ""
 
-#: admin/views/experience.php:383
+#: admin/views/experience.php:397
 msgid "Save SMTP credential"
 msgstr ""
 
-#: admin/views/experience.php:389
+#: admin/views/experience.php:403
 msgid "Test recipient"
 msgstr ""
 
-#: admin/views/experience.php:390
+#: admin/views/experience.php:404
 msgid "Send test email"
 msgstr ""
 
-#: admin/views/experience.php:411
+#: admin/views/experience.php:425
 msgid "Private mail history"
 msgstr ""
 
-#: admin/views/experience.php:412
+#: admin/views/experience.php:426
 msgid "Accepted means the site mail service accepted the message. It does not confirm delivery or inbox placement. History is available only to site managers and is excluded from settings exports."
 msgstr ""
 
-#: admin/views/experience.php:413
+#: admin/views/experience.php:427
 msgid "Configure history and privacy in Advanced → Email & Privacy"
 msgstr ""
 
-#: admin/views/experience.php:417
+#: admin/views/experience.php:431
 #: includes/modules/mail-log.php:319
 msgid "Transport status"
 msgstr ""
 
-#: admin/views/experience.php:418
+#: admin/views/experience.php:432
 msgid "All statuses"
 msgstr ""
 
-#: admin/views/experience.php:419
+#: admin/views/experience.php:433
 msgid "Accepted by transport"
 msgstr ""
 
-#: admin/views/experience.php:420
-#: admin/views/experience.php:437
+#: admin/views/experience.php:434
+#: admin/views/experience.php:451
 msgid "Failed handoff"
 msgstr ""
 
-#: admin/views/experience.php:422
+#: admin/views/experience.php:436
 msgid "Search subject or retained message"
 msgstr ""
 
-#: admin/views/experience.php:423
+#: admin/views/experience.php:437
 msgid "Filter history"
 msgstr ""
 
-#: admin/views/experience.php:429
+#: admin/views/experience.php:443
 msgid "No matching mail history. Recording is off by default."
 msgstr ""
 
-#: admin/views/experience.php:435
+#: admin/views/experience.php:449
 msgid "Select this record"
 msgstr ""
 
-#: admin/views/experience.php:436
+#: admin/views/experience.php:450
 msgid "Recipients:"
 msgstr ""
 
-#: admin/views/experience.php:437
+#: admin/views/experience.php:451
 msgid "Transport status:"
 msgstr ""
 
-#: admin/views/experience.php:437
+#: admin/views/experience.php:451
 msgid "Accepted; receipt unconfirmed"
 msgstr ""
 
-#: admin/views/experience.php:444
+#: admin/views/experience.php:458
 msgid "Export selected CSV"
 msgstr ""
 
-#: admin/views/experience.php:444
+#: admin/views/experience.php:458
 msgid "Delete selected records"
 msgstr ""
 
-#: admin/views/experience.php:445
+#: admin/views/experience.php:459
 msgid "I confirm clearing all ClientHarbor mail history."
 msgstr ""
 
-#: admin/views/experience.php:445
+#: admin/views/experience.php:459
 msgid "Clear history"
 msgstr ""
 
-#: admin/views/experience.php:479
+#: admin/views/experience.php:493
 msgid "Reset dismissed tips for"
 msgstr ""
 
-#: admin/views/experience.php:484
+#: admin/views/experience.php:498
 msgid "Restore only this account’s dismissed ClientHarbor tips. No account or other settings will be changed."
 msgstr ""
 
-#: admin/views/experience.php:485
+#: admin/views/experience.php:499
 msgid "Reset dismissed tips"
 msgstr ""
 
@@ -1606,62 +1630,62 @@ msgstr ""
 msgid "Sort alphabetically"
 msgstr ""
 
-#: admin/views/navigation.php:116
+#: admin/views/navigation.php:112
 msgid "Currently unavailable registered menu"
 msgstr ""
 
-#: admin/views/navigation.php:120
+#: admin/views/navigation.php:117
 msgid "Choose a Registered Menu to Customize"
 msgstr ""
 
-#: admin/views/navigation.php:122
+#: admin/views/navigation.php:119
 msgid "Customize"
 msgstr ""
 
-#: admin/views/navigation.php:146
+#: admin/views/navigation.php:143
 msgid "Add Menu Entry"
 msgstr ""
 
-#: admin/views/navigation.php:148
+#: admin/views/navigation.php:145
 msgid "Save Menu Changes"
 msgstr ""
 
-#: admin/views/navigation.php:151
+#: admin/views/navigation.php:148
 #: includes/modules/data.php:85
 #: includes/modules/portability.php:22
 #: includes/modules/tools.php:32
 msgid "Toolbar"
 msgstr ""
 
-#: admin/views/navigation.php:152
+#: admin/views/navigation.php:149
 msgid "Edit supported registered toolbar items or add nested links. Parent IDs are shown with registered entries. These changes never alter theme menu locations."
 msgstr ""
 
-#: admin/views/navigation.php:156
+#: admin/views/navigation.php:153
 msgid "Enable toolbar changes"
 msgstr ""
 
-#: admin/views/navigation.php:158
+#: admin/views/navigation.php:155
 msgid "Keep the normal toolbar for agency managers"
 msgstr ""
 
-#: admin/views/navigation.php:159
+#: admin/views/navigation.php:156
 msgid "Also apply to the authenticated public-site toolbar"
 msgstr ""
 
-#: admin/views/navigation.php:160
+#: admin/views/navigation.php:157
 msgid "Hide the toolbar for the selected audience"
 msgstr ""
 
-#: admin/views/navigation.php:161
+#: admin/views/navigation.php:158
 msgid "Show the configured agency toolbar logo"
 msgstr ""
 
-#: admin/views/navigation.php:192
+#: admin/views/navigation.php:190
 msgid "Add Toolbar Link"
 msgstr ""
 
-#: admin/views/navigation.php:210
+#: admin/views/navigation.php:208
 msgid "Save Toolbar Changes"
 msgstr ""
 
@@ -2271,96 +2295,96 @@ msgstr ""
 msgid "Check the appearance field value, format and allowed range."
 msgstr ""
 
-#: includes/modules/branding.php:201
+#: includes/modules/branding.php:204
 msgid "Text and background colors need a contrast ratio of at least 4.5:1. Adjust the palette before saving."
 msgstr ""
 
-#: includes/modules/branding.php:204
+#: includes/modules/branding.php:207
 msgid "Choose different dark appearance start and end times."
 msgstr ""
 
-#: includes/modules/branding.php:503
-#: includes/modules/branding.php:655
+#: includes/modules/branding.php:506
+#: includes/modules/branding.php:658
 msgid "System"
 msgstr ""
 
-#: includes/modules/branding.php:533
+#: includes/modules/branding.php:536
 msgid "You cannot change this appearance preference."
 msgstr ""
 
-#: includes/modules/branding.php:538
+#: includes/modules/branding.php:541
 msgid "Choose Light, Dark or System."
 msgstr ""
 
-#: includes/modules/branding.php:565
+#: includes/modules/branding.php:568
 msgid "Choose an explicit audience."
 msgstr ""
 
-#: includes/modules/branding.php:570
+#: includes/modules/branding.php:573
 msgid "Choose roles and users from the audience controls."
 msgstr ""
 
-#: includes/modules/branding.php:578
+#: includes/modules/branding.php:581
 msgid "Choose an existing user account."
 msgstr ""
 
-#: includes/modules/branding.php:584
+#: includes/modules/branding.php:587
 msgid "Choose valid existing roles."
 msgstr ""
 
-#: includes/modules/branding.php:619
+#: includes/modules/branding.php:622
 msgid "When All authenticated users is off, any selected role matches. If roles and users are both selected, both lists must match. An empty constrained audience matches nobody."
 msgstr ""
 
-#: includes/modules/branding.php:648
+#: includes/modules/branding.php:651
 msgid "Choose Image"
 msgstr ""
 
-#: includes/modules/branding.php:648
+#: includes/modules/branding.php:651
 msgid "Remove Image"
 msgstr ""
 
-#: includes/modules/branding.php:651
+#: includes/modules/branding.php:654
 msgid "Workspace"
 msgstr ""
 
-#: includes/modules/branding.php:652
+#: includes/modules/branding.php:655
 msgid "Slate"
 msgstr ""
 
-#: includes/modules/branding.php:653
+#: includes/modules/branding.php:656
 msgid "High Contrast"
 msgstr ""
 
-#: includes/modules/branding.php:656
+#: includes/modules/branding.php:659
 msgid "Serif"
 msgstr ""
 
-#: includes/modules/branding.php:657
+#: includes/modules/branding.php:660
 msgid "Monospace"
 msgstr ""
 
-#: includes/modules/branding.php:660
+#: includes/modules/branding.php:663
 msgid "Scheduled"
 msgstr ""
 
-#: includes/modules/branding.php:661
+#: includes/modules/branding.php:664
 msgid "User choice"
 msgstr ""
 
-#: includes/modules/branding.php:662
+#: includes/modules/branding.php:665
 msgid "Centered"
 msgstr ""
 
-#: includes/modules/branding.php:663
+#: includes/modules/branding.php:666
 msgid "Split"
 msgstr ""
 
-#: includes/modules/branding.php:664
+#: includes/modules/branding.php:667
 msgid "Login page"
 msgstr ""
 
-#: includes/modules/branding.php:665
+#: includes/modules/branding.php:668
 msgid "Site home"
 msgstr ""
 
@@ -3199,22 +3223,22 @@ msgid "Confirm restoring only the original email layout."
 msgstr ""
 
 #: includes/modules/help.php:45
-#: includes/modules/navigation.php:1101
+#: includes/modules/navigation.php:1109
 msgid "Posts"
 msgstr ""
 
 #: includes/modules/help.php:46
-#: includes/modules/navigation.php:1102
+#: includes/modules/navigation.php:1110
 msgid "Pages"
 msgstr ""
 
 #: includes/modules/help.php:47
-#: includes/modules/navigation.php:1103
+#: includes/modules/navigation.php:1111
 msgid "Profile"
 msgstr ""
 
 #: includes/modules/help.php:48
-#: includes/modules/navigation.php:1104
+#: includes/modules/navigation.php:1112
 msgid "Plugins"
 msgstr ""
 
@@ -3410,197 +3434,197 @@ msgstr ""
 msgid "Choose a top-level parent. Admin menus support one level of children."
 msgstr ""
 
-#: includes/modules/navigation.php:812
+#: includes/modules/navigation.php:820
 msgid "You cannot access this admin destination."
 msgstr ""
 
-#: includes/modules/navigation.php:814
+#: includes/modules/navigation.php:822
 msgid "This admin destination is unavailable for your account."
 msgstr ""
 
-#: includes/modules/navigation.php:829
+#: includes/modules/navigation.php:837
 #: includes/modules/search.php:131
 msgid "This destination is unavailable."
 msgstr ""
 
-#: includes/modules/navigation.php:837
+#: includes/modules/navigation.php:845
 msgid "Open destination in a new tab"
 msgstr ""
 
-#: includes/modules/navigation.php:839
+#: includes/modules/navigation.php:847
 msgid "If the destination refuses embedding, use the link above."
 msgstr ""
 
-#: includes/modules/navigation.php:975
+#: includes/modules/navigation.php:983
 msgid "Choose All authenticated accounts, or existing roles and accounts. When both lists are selected, an account must match both."
 msgstr ""
 
-#: includes/modules/navigation.php:976
+#: includes/modules/navigation.php:984
 msgid "All authenticated accounts"
 msgstr ""
 
-#: includes/modules/navigation.php:985
+#: includes/modules/navigation.php:993
 msgid "Existing roles"
 msgstr ""
 
-#: includes/modules/navigation.php:986
+#: includes/modules/navigation.php:994
 msgid "Existing accounts"
 msgstr ""
 
-#: includes/modules/navigation.php:1001
+#: includes/modules/navigation.php:1009
 msgid "New Menu Entry"
 msgstr ""
 
-#: includes/modules/navigation.php:1012
+#: includes/modules/navigation.php:1020
 msgid "Link"
 msgstr ""
 
-#: includes/modules/navigation.php:1013
+#: includes/modules/navigation.php:1021
 msgid "Framed Destination"
 msgstr ""
 
-#: includes/modules/navigation.php:1014
+#: includes/modules/navigation.php:1022
 msgid "Embedded Content"
 msgstr ""
 
-#: includes/modules/navigation.php:1015
+#: includes/modules/navigation.php:1023
 msgid "Section Label"
 msgstr ""
 
-#: includes/modules/navigation.php:1016
+#: includes/modules/navigation.php:1024
 msgid "Separator"
 msgstr ""
 
-#: includes/modules/navigation.php:1018
+#: includes/modules/navigation.php:1026
 msgid "Entry type"
 msgstr ""
 
-#: includes/modules/navigation.php:1021
+#: includes/modules/navigation.php:1029
 msgid "Menu label (blank keeps the native label)"
 msgstr ""
 
-#: includes/modules/navigation.php:1026
+#: includes/modules/navigation.php:1034
 msgid "Show"
 msgstr ""
 
-#: includes/modules/navigation.php:1027
+#: includes/modules/navigation.php:1035
 msgid "Hide only — direct access stays available"
 msgstr ""
 
-#: includes/modules/navigation.php:1028
+#: includes/modules/navigation.php:1036
 msgid "Deny this admin destination"
 msgstr ""
 
-#: includes/modules/navigation.php:1030
+#: includes/modules/navigation.php:1038
 msgid "Visibility and access"
 msgstr ""
 
-#: includes/modules/navigation.php:1032
+#: includes/modules/navigation.php:1040
 msgid "Placement (choose top level to promote a child)"
 msgstr ""
 
-#: includes/modules/navigation.php:1033
+#: includes/modules/navigation.php:1041
 msgid "Menu order"
 msgstr ""
 
-#: includes/modules/navigation.php:1034
+#: includes/modules/navigation.php:1042
 msgid "Destination URL for a custom link or frame"
 msgstr ""
 
-#: includes/modules/navigation.php:1035
+#: includes/modules/navigation.php:1043
 msgid "Dashicon name"
 msgstr ""
 
-#: includes/modules/navigation.php:1036
-#: includes/modules/navigation.php:1074
+#: includes/modules/navigation.php:1044
+#: includes/modules/navigation.php:1082
 msgid "Open in a new tab"
 msgstr ""
 
-#: includes/modules/navigation.php:1037
+#: includes/modules/navigation.php:1045
 msgid "Page heading"
 msgstr ""
 
-#: includes/modules/navigation.php:1038
+#: includes/modules/navigation.php:1046
 msgid "Browser window title"
 msgstr ""
 
-#: includes/modules/navigation.php:1039
+#: includes/modules/navigation.php:1047
 msgid "Optional menu style class"
 msgstr ""
 
-#: includes/modules/navigation.php:1040
+#: includes/modules/navigation.php:1048
 msgid "Optional label color (hex)"
 msgstr ""
 
-#: includes/modules/navigation.php:1041
+#: includes/modules/navigation.php:1049
 msgid "Embedded rich content"
 msgstr ""
 
-#: includes/modules/navigation.php:1053
+#: includes/modules/navigation.php:1061
 msgid "Remove customization"
 msgstr ""
 
-#: includes/modules/navigation.php:1065
+#: includes/modules/navigation.php:1073
 msgid "New Toolbar Link"
 msgstr ""
 
-#: includes/modules/navigation.php:1069
+#: includes/modules/navigation.php:1077
 msgid "Toolbar label"
 msgstr ""
 
-#: includes/modules/navigation.php:1070
+#: includes/modules/navigation.php:1078
 msgid "Parent toolbar item ID (blank for top level)"
 msgstr ""
 
-#: includes/modules/navigation.php:1072
+#: includes/modules/navigation.php:1080
 msgid "Toolbar order"
 msgstr ""
 
-#: includes/modules/navigation.php:1073
+#: includes/modules/navigation.php:1081
 msgid "Hide this toolbar item"
 msgstr ""
 
-#: includes/modules/navigation.php:1088
+#: includes/modules/navigation.php:1096
 msgid "New Text Replacement"
 msgstr ""
 
-#: includes/modules/navigation.php:1090
+#: includes/modules/navigation.php:1098
 msgid "Exact original text"
 msgstr ""
 
-#: includes/modules/navigation.php:1091
+#: includes/modules/navigation.php:1099
 msgid "Replacement text"
 msgstr ""
 
-#: includes/modules/navigation.php:1092
+#: includes/modules/navigation.php:1100
 msgid "Translation domain (default is WordPress core)"
 msgstr ""
 
-#: includes/modules/navigation.php:1093
+#: includes/modules/navigation.php:1101
 msgid "Exact translation context (usually blank)"
 msgstr ""
 
-#: includes/modules/navigation.php:1105
+#: includes/modules/navigation.php:1113
 msgid "ClientHarbor settings"
 msgstr ""
 
-#: includes/modules/navigation.php:1107
+#: includes/modules/navigation.php:1115
 msgid "Admin surface"
 msgstr ""
 
-#: includes/modules/navigation.php:1204
+#: includes/modules/navigation.php:1212
 msgid "Log out"
 msgstr ""
 
-#: includes/modules/navigation.php:1224
+#: includes/modules/navigation.php:1232
 msgid "Admin Menu Preference"
 msgstr ""
 
-#: includes/modules/navigation.php:1224
+#: includes/modules/navigation.php:1232
 msgid "Use the normal menu presentation for my account"
 msgstr ""
 
-#: includes/modules/navigation.php:1224
+#: includes/modules/navigation.php:1232
 msgid "This preference does not override explicitly denied destinations or WordPress permissions."
 msgstr ""
 

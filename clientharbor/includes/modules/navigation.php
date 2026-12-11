@@ -708,7 +708,7 @@ function clientharbor_navigation_capture() {
 			'parent'          => '',
 			'capability'      => $raw[1],
 			'order'           => (int) ( (float) $position * 10 ),
-			'icon'            => isset( $raw[6] ) && str_starts_with( $raw[6], 'dashicons-' ) ? $raw[6] : 'dashicons-admin-generic',
+			'icon'            => isset( $raw[6] ) && str_starts_with( $raw[6], 'dashicons-' ) ? $raw[6] : '',
 			'new_tab'         => false,
 			'type'            => 'native',
 			'raw'             => $raw,
