@@ -169,6 +169,9 @@ function clientharbor_toolbar_apply( $bar ) {
 		}
 		$parent = '' !== $item['parent'] ? $item['parent'] : false;
 		$meta   = $node ? (array) $node->meta : array();
+		if ( ! is_admin() && ! $node ) {
+			$meta['class'] = isset( $meta['class'] ) ? trim( $meta['class'] . ' clientharbor-toolbar-public-link' ) : 'clientharbor-toolbar-public-link';
+		}
 		if ( $item['new_tab'] ) {
 			$meta['target'] = '_blank';
 			$meta['rel']    = 'noopener noreferrer';
@@ -222,7 +225,7 @@ add_filter( 'show_admin_bar', 'clientharbor_toolbar_visibility', 100 );
 clientharbor_register_settings_module( 'toolbar', clientharbor_toolbar_defaults(), 'clientharbor_toolbar_validate' );
 
 /**
- * Loads the locally bundled logo sizing only on selected toolbar surfaces.
+ * Loads scoped public-link visibility and the selected toolbar logo sizing.
  *
  * @since 1.0.0
  */
@@ -232,8 +235,9 @@ function clientharbor_toolbar_assets() {
 		wp_enqueue_script( 'clientharbor-toolbar-hidden', CLIENTHARBOR_URL . 'assets/navigation/toolbar-hidden.js', array( 'common' ), CLIENTHARBOR_VERSION, true );
 		wp_localize_script( 'clientharbor-toolbar-hidden', 'clientharborToolbarHidden', array( 'menuLabel' => __( 'Menu', 'clientharbor' ) ) );
 	}
-	if ( clientharbor_toolbar_applies() && clientharbor_get_settings( 'toolbar' )['agency_logo'] ) {
-		wp_enqueue_style( 'clientharbor-toolbar', CLIENTHARBOR_URL . 'assets/navigation/toolbar.css', array(), CLIENTHARBOR_VERSION );
+	$settings = clientharbor_get_settings( 'toolbar' );
+	if ( clientharbor_toolbar_applies() && ( $settings['agency_logo'] || ( ! is_admin() && ! $settings['hide_toolbar'] && is_admin_bar_showing() ) ) ) {
+		wp_enqueue_style( 'clientharbor-toolbar', CLIENTHARBOR_URL . 'assets/navigation/toolbar.css', array( 'admin-bar' ), CLIENTHARBOR_VERSION );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'clientharbor_toolbar_assets' );

@@ -1,1 +1,9 @@
 #wpadminbar .clientharbor-toolbar-logo { height: 24px; max-width: 140px; object-fit: contain; vertical-align: middle; width: auto; }
+
+/* Keep selected custom public links available beside native narrow-screen items. */
+@media screen and (max-width: 782px) {
+	#wpadminbar #wp-toolbar > ul > li.clientharbor-toolbar-public-link {
+		display: block;
+		position: static;
+	}
+}
