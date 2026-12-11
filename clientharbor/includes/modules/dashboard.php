@@ -406,8 +406,8 @@ function clientharbor_dashboard_enqueue( $record = array(), $preview = false ) {
 		$dependencies = array( 'editor', 'media-views' ); }
 	foreach ( $record['widgets'] ?? array() as $widget ) {
 		if ( ! empty( $widget['height'] ) && isset( $widget['overflow'] ) && 'auto' === $widget['overflow'] ) {
-			wp_enqueue_style( 'clientharbor-simplebar', CLIENTHARBOR_URL . 'assets/vendor/simplebar/simplebar.min.css', array(), '6.3.3' );
-			wp_enqueue_script( 'clientharbor-simplebar', CLIENTHARBOR_URL . 'assets/vendor/simplebar/simplebar.min.js', array(), '6.3.3', true );
+			wp_enqueue_style( 'clientharbor-simplebar', CLIENTHARBOR_URL . 'assets/vendor/simplebar/simplebar.min.css', array(), '6.3.3-clientharbor.1' );
+			wp_enqueue_script( 'clientharbor-simplebar', CLIENTHARBOR_URL . 'assets/vendor/simplebar/simplebar.js', array(), '6.3.3-clientharbor.1', true );
 			$dependencies[] = 'clientharbor-simplebar';
 			break;
 		}

@@ -307,7 +307,7 @@ function clientharbor_mail_log_action() {
 	}
 	if ( 'clear' === $operation ) {
 		if ( ! isset( $_POST['confirm_clear'] ) || '1' !== $_POST['confirm_clear'] ) {
-			wp_die( esc_html__( 'Confirm that you want to clear only ClientHarbor mail history.', 'clientharbor' ) );
+			wp_die( esc_html__( 'Confirm that you want to clear only ClientHarbor mail history.', 'clientharbor' ), '', array( 'response' => 400 ) );
 		}
 		$ids = wp_list_pluck( clientharbor_mail_log_entries(), 'ID' );
 	}

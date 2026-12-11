@@ -177,7 +177,7 @@ function clientharbor_email_preview() {
 	$template = isset( $_POST['template'] ) && is_string( $_POST['template'] ) ? wp_kses_post( wp_unslash( $_POST['template'] ) ) : '';
 	$result   = clientharbor_email_validate( array( 'template' => $template ), clientharbor_get_settings( 'email_wrapper' ) );
 	if ( is_wp_error( $result ) ) {
-		wp_die( esc_html( $result->get_error_message() ) );
+		wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400 ) );
 	}
 	nocache_headers();
 	header( "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox" );
@@ -198,7 +198,7 @@ function clientharbor_email_reset() {
 	}
 	check_admin_referer( 'clientharbor_email_reset' );
 	if ( ! isset( $_POST['confirm_reset'] ) || '1' !== $_POST['confirm_reset'] ) {
-		wp_die( esc_html__( 'Confirm restoring only the original email layout.', 'clientharbor' ) );
+		wp_die( esc_html__( 'Confirm restoring only the original email layout.', 'clientharbor' ), '', array( 'response' => 400 ) );
 	}
 	clientharbor_save_settings(
 		'email_wrapper',

@@ -12,7 +12,11 @@ Author: Adrien Denat, from a fork by Jonathan Nicol.
 Copyright (c) 2015 Jonathan Nicol.
 License: MIT. The complete unchanged notice is bundled at
 assets/vendor/simplebar/LICENSE.
-Bundled files: assets/vendor/simplebar/simplebar.min.js and simplebar.min.css.
+Bundled files: assets/vendor/simplebar/simplebar.js and simplebar.min.css.
+The readable browser JavaScript is a reviewed derivative of the official 6.3.3
+distribution with browser-only host resolution, lint corrections and preserved
+upstream behavior. The CSS changes the HTML dragging-track pointer-events value
+from all to auto. Upstream MIT and embedded compiler notices are preserved.
 Project: https://github.com/Grsmto/simplebar
 Homepage: https://grsmto.github.io/simplebar/
 Distribution: https://registry.npmjs.org/simplebar/-/simplebar-6.3.3.tgz
