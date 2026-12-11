@@ -235,7 +235,22 @@ function clientharbor_handle_settings_save() {
 		),
 		10 * MINUTE_IN_SECONDS
 	);
-	wp_safe_redirect( clientharbor_admin_url( $page ) );
+	$destination = clientharbor_admin_url( $page );
+	if ( 'advanced' === $page ) {
+		$categories = array(
+			'code'         => 'custom-code',
+			'data'         => 'email-privacy',
+			'mail_log'     => 'email-privacy',
+			'productivity' => 'display-editing',
+			'search'       => 'display-editing',
+			'support'      => 'email-privacy',
+			'text'         => 'display-editing',
+		);
+		if ( isset( $categories[ $module ] ) ) {
+			$destination = add_query_arg( 'category', $categories[ $module ], $destination );
+		}
+	}
+	wp_safe_redirect( $destination );
 	exit;
 }
 add_action( 'admin_post_clientharbor_save_settings', 'clientharbor_handle_settings_save' );

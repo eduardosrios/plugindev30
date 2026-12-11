@@ -89,7 +89,7 @@ function clientharbor_uninstall_owned_data() {
 		);
 		$batch_count = count( $users );
 		foreach ( $users as $user_id ) {
-			foreach ( array( 'clientharbor_feedback_', 'clientharbor_page_feedback_', 'clientharbor_support_result_' ) as $prefix ) {
+			foreach ( array( 'clientharbor_feedback_', 'clientharbor_page_feedback_', 'clientharbor_support_result_', 'clientharbor_portability_feedback_' ) as $prefix ) {
 				delete_transient( $prefix . $user_id );
 			}
 			foreach ( $record_ids as $record_id ) {

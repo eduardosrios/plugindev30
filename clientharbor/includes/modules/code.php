@@ -418,7 +418,7 @@ function clientharbor_code_row( $index, $entry ) {
 	) as $key => $label ) {
 		$id = 'clientharbor-code-' . $index . '-' . $key;
 		echo '<p><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label><textarea class="large-text code" rows="7" id="' . esc_attr( $id ) . '" name="' . esc_attr( $prefix . '[' . $key . ']' ) . '">' . esc_textarea( $entry[ $key ] ) . '</textarea></p><label><input type="hidden" name="' . esc_attr( $prefix . '[' . $key . '_enabled]' ) . '" value="0"><input type="checkbox" name="' . esc_attr( $prefix . '[' . $key . '_enabled]' ) . '" value="1" ' . checked( $entry[ $key . '_enabled' ], true, false ) . '> ';
-		/* translators: %s: CSS or JavaScript. */
+		/* translators: %s: Feature or asset name. */
 		echo esc_html( sprintf( __( 'Enable %s', 'clientharbor' ), $label ) ) . '</label>';
 	}
 	echo '<p><button type="button" class="button" data-clientharbor-remove-row>' . esc_html__( 'Remove Entry', 'clientharbor' ) . '</button></p></fieldset>';

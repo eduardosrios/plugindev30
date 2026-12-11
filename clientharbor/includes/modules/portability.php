@@ -924,10 +924,13 @@ function clientharbor_portability_record_snapshot( $id, $builder ) {
 	if ( is_wp_error( $record ) ) {
 		return $record;
 	}
-	$source = $builder ? clientharbor_elementor_snapshot_source( $id ) : null;
+	$source    = $builder ? clientharbor_elementor_snapshot_source( $id ) : null;
+	$revisions = array_map( 'intval', array_keys( wp_get_post_revisions( $id, array( 'check_enabled' => false ) ) ) );
+	sort( $revisions );
 	return is_wp_error( $source ) ? $source : array(
-		'record'  => $record,
-		'builder' => $source,
+		'record'    => $record,
+		'builder'   => $source,
+		'revisions' => $revisions,
 	);
 }
 
@@ -969,7 +972,7 @@ function clientharbor_portability_rollback( $journal ) {
 			continue;
 		}
 		$current = clientharbor_portability_record_snapshot( $change['id'], $change['builder'] );
-		if ( is_wp_error( $current ) || is_wp_error( $change['after'] ) || $current['record'] !== $change['after']['record'] || ( $change['builder'] && $current['builder']['fingerprint'] !== $change['after']['builder']['fingerprint'] ) ) {
+		if ( is_wp_error( $current ) || is_wp_error( $change['after'] ) || $current['record'] !== $change['after']['record'] || $current['revisions'] !== $change['after']['revisions'] || ( $change['builder'] && $current['builder']['fingerprint'] !== $change['after']['builder']['fingerprint'] ) ) {
 			$restored = false;
 			continue;
 		}
@@ -986,8 +989,32 @@ function clientharbor_portability_rollback( $journal ) {
 				continue;
 			}
 		}
-		$result = clientharbor_save_record( $change['before']['record'] );
-		if ( is_wp_error( $result ) || clientharbor_get_record( $change['id'] ) !== $change['before']['record'] ) {
+		$record_id      = $change['id'];
+		$revision_guard = static function ( $count, $post ) use ( $record_id ) {
+			return (int) $post->ID === $record_id ? 0 : $count;
+		};
+		add_filter( 'wp_revisions_to_keep', $revision_guard, PHP_INT_MAX, 2 );
+		try {
+			$result = clientharbor_save_record( $change['before']['record'] );
+		} finally {
+			remove_filter( 'wp_revisions_to_keep', $revision_guard, PHP_INT_MAX );
+		}
+		if ( is_wp_error( $result ) || clientharbor_get_record( $record_id ) !== $change['before']['record'] ) {
+			$restored = false;
+			continue;
+		}
+		// Remove only revisions recorded as this operation's own after-image.
+		foreach ( array_diff( $change['after']['revisions'], $change['before']['revisions'] ) as $revision_id ) {
+			$revision = get_post( $revision_id );
+			if ( ! $revision ) {
+				continue;
+			}
+			if ( 'revision' !== $revision->post_type || (int) $revision->post_parent !== $record_id || ! wp_delete_post_revision( $revision_id ) ) {
+				$restored = false;
+			}
+		}
+		$final = clientharbor_portability_record_snapshot( $record_id, $change['builder'] );
+		if ( is_wp_error( $final ) || $final['revisions'] !== $change['before']['revisions'] ) {
 			$restored = false;
 		}
 	}
@@ -1169,6 +1196,72 @@ function clientharbor_portability_browser_mapping() {
 }
 
 /**
+ * Reads a manager's immutable private preview and optionally consumes it.
+ *
+ * Exact-value deletion must succeed before apply, preventing a second consumer.
+ * Expired or malformed state is never returned to a view or an import writer.
+ *
+ * @since 1.0.0
+ * @param string $ticket Random twenty-four-character preview ticket.
+ * @param bool   $consume Optional. Delete the exact state before use. Default false.
+ * @return array|false Frozen preview state, or false when unavailable.
+ */
+function clientharbor_portability_read_preview( $ticket, $consume = false ) {
+	if ( ! clientharbor_can_manage() || ! is_string( $ticket ) || ! preg_match( '/^[a-zA-Z0-9]{24}$/D', $ticket ) ) {
+		return false;
+	}
+	$user_id = get_current_user_id();
+	$key     = 'clientharbor_import_' . $ticket;
+	$state   = get_user_meta( $user_id, $key, true );
+	if ( ! is_array( $state ) || ! isset( $state['expires'], $state['payload'], $state['selection'], $state['mapping'], $state['mode'] ) || ! is_int( $state['expires'] ) || time() >= $state['expires'] || ! is_array( $state['payload'] ) || ! is_array( $state['selection'] ) || ! is_array( $state['mapping'] ) || ! in_array( $state['mode'], array( 'update', 'skip' ), true ) || ! array_key_exists( 'plan', $state ) || ( null !== $state['plan'] && ! is_array( $state['plan'] ) ) ) {
+		delete_user_meta( $user_id, $key, wp_slash( $state ) );
+		return false;
+	}
+	if ( $consume && ! delete_user_meta( $user_id, $key, wp_slash( $state ) ) ) {
+		return false;
+	}
+	return $state;
+}
+
+/**
+ * Saves an expiring private preview in uninstall-owned manager metadata.
+ *
+ * Pruning inspects at most one hundred existing owned tickets per preview.
+ * WordPress metadata APIs preserve exact source bytes and verify persistence.
+ *
+ * @since 1.0.0
+ * @param string $ticket Random twenty-four-character preview ticket.
+ * @param array  $state Validated server-side payload, choices, mapping and plan.
+ * @return bool Whether the exact private state was saved.
+ */
+function clientharbor_portability_store_preview( $ticket, $state ) {
+	if ( ! clientharbor_can_manage() || ! is_string( $ticket ) || ! preg_match( '/^[a-zA-Z0-9]{24}$/D', $ticket ) || ! is_array( $state ) ) {
+		return false;
+	}
+	$user_id   = get_current_user_id();
+	$inspected = 0;
+	foreach ( array_keys( get_user_meta( $user_id ) ) as $existing_key ) {
+		if ( preg_match( '/^clientharbor_import_([a-zA-Z0-9]{24})$/D', $existing_key, $matches ) ) {
+			clientharbor_portability_read_preview( $matches[1] );
+			++$inspected;
+			if ( 100 <= $inspected ) {
+				break;
+			}
+		}
+	}
+	$key              = 'clientharbor_import_' . $ticket;
+	$state['expires'] = time() + 10 * MINUTE_IN_SECONDS;
+	$stored           = add_user_meta( $user_id, $key, wp_slash( $state ), true );
+	if ( false !== $stored && get_user_meta( $user_id, $key, true ) === $state ) {
+		return true;
+	}
+	if ( false !== $stored ) {
+		delete_user_meta( $user_id, $key, wp_slash( $state ) );
+	}
+	return false;
+}
+
+/**
  * Stores private manager feedback without exposing the imported source.
  *
  * @since 1.0.0
@@ -1225,12 +1318,10 @@ function clientharbor_portability_handle() {
 		if ( ! is_string( $ticket ) || ! preg_match( '/^[a-zA-Z0-9]{24}$/D', $ticket ) ) {
 			wp_die( esc_html__( 'Preview this import again before applying it.', 'clientharbor' ), '', array( 'response' => 400 ) );
 		}
-		$transient = 'clientharbor_import_' . get_current_user_id() . '_' . $ticket;
-		$state     = get_transient( $transient );
+		$state = clientharbor_portability_read_preview( $ticket, true );
 		if ( ! is_array( $state ) || ! isset( $state['plan'] ) || ! is_array( $state['plan'] ) ) {
 			clientharbor_portability_redirect( __( 'This import preview expired. Preview the JSON again.', 'clientharbor' ), true );
 		}
-		delete_transient( $transient );
 		$result = clientharbor_apply_import( $state['payload'], $state['selection'], $state['mapping'], $state['mode'], $state['plan']['fingerprint'] );
 		if ( is_wp_error( $result ) ) {
 			clientharbor_portability_redirect( $result->get_error_message(), true );
@@ -1287,17 +1378,19 @@ function clientharbor_portability_handle() {
 	$plan_error = is_wp_error( $plan ) ? $plan->get_error_message() : '';
 	$plan       = is_wp_error( $plan ) ? null : $plan;
 	$ticket     = wp_generate_password( 24, false, false );
-	set_transient(
-		'clientharbor_import_' . get_current_user_id() . '_' . $ticket,
+	$stored     = clientharbor_portability_store_preview(
+		$ticket,
 		array(
 			'payload'   => $payload,
 			'selection' => $selection,
 			'mapping'   => $mapping,
 			'mode'      => $mode,
 			'plan'      => $plan,
-		),
-		10 * MINUTE_IN_SECONDS
+		)
 	);
+	if ( ! $stored ) {
+		clientharbor_portability_redirect( __( 'The private preview could not be saved. Preview the JSON again before importing.', 'clientharbor' ), true );
+	}
 	if ( '' !== $plan_error ) {
 		clientharbor_portability_redirect( $plan_error, true, $ticket );
 	}

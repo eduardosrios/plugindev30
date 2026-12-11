@@ -1,0 +1,5245 @@
+# Copyright (C) 2026 Eduardo Silveira Rios
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-11T04:34:31-03:00\n"
+"Project-Id-Version: ClientHarbor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clientharbor\n"
+"X-Domain: clientharbor\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: clientharbor.php:3
+#: admin/shell.php:57
+#: admin/shell.php:58
+#: admin/shell.php:162
+msgid "ClientHarbor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: clientharbor.php:4
+#: clientharbor.php:10
+msgid "https://codecanyon.net/user/webdesigntrade"
+msgstr ""
+
+#. Description of the plugin
+#: clientharbor.php:5
+msgid "Build focused client dashboards, admin pages and branded WordPress workspaces."
+msgstr ""
+
+#. Author of the plugin
+#: clientharbor.php:9
+msgid "Eduardo Silveira Rios"
+msgstr ""
+
+#: admin/shell.php:22
+#: includes/modules/dashboard.php:57
+msgid "Dashboards"
+msgstr ""
+
+#: admin/shell.php:23
+#: admin/views/admin-pages.php:32
+#: includes/modules/data.php:83
+msgid "Admin Pages"
+msgstr ""
+
+#: admin/shell.php:24
+#: admin/views/navigation.php:33
+msgid "Menus & Toolbar"
+msgstr ""
+
+#: admin/shell.php:25
+#: admin/views/branding.php:21
+msgid "Branding"
+msgstr ""
+
+#: admin/shell.php:26
+msgid "Client Experience"
+msgstr ""
+
+#: admin/shell.php:27
+#: admin/views/advanced.php:23
+#: admin/views/instructions.php:43
+msgid "Advanced"
+msgstr ""
+
+#: admin/shell.php:28
+#: admin/views/tools.php:15
+msgid "Tools"
+msgstr ""
+
+#: admin/shell.php:29
+#: admin/shell.php:186
+#: admin/views/instructions.php:45
+msgid "Export/Import"
+msgstr ""
+
+#: admin/shell.php:30
+#: admin/views/instructions.php:16
+msgid "Instructions"
+msgstr ""
+
+#: admin/shell.php:43
+#: admin/shell.php:159
+msgid "Support"
+msgstr ""
+
+#: admin/shell.php:129
+msgid "Support (opens in a new tab)"
+msgstr ""
+
+#: admin/shell.php:142
+msgid "You do not have permission to manage ClientHarbor."
+msgstr ""
+
+#: admin/shell.php:142
+msgid "Access denied"
+msgstr ""
+
+#: admin/shell.php:148
+msgid "This ClientHarbor page is unavailable."
+msgstr ""
+
+#: admin/shell.php:148
+msgid "Page unavailable"
+msgstr ""
+
+#: admin/shell.php:151
+#: admin/views/admin-pages.php:145
+msgid "Unsaved changes"
+msgstr ""
+
+#: admin/shell.php:151
+#: admin/views/modules.php:31
+msgid "Saving..."
+msgstr ""
+
+#: admin/shell.php:155
+msgid "Custom dashboards and admin pages for your clients."
+msgstr ""
+
+#: admin/shell.php:158
+msgid "Docs"
+msgstr ""
+
+#: admin/shell.php:158
+#: admin/shell.php:159
+#: admin/shell.php:174
+#: admin/shell.php:224
+#: admin/shell.php:225
+#: admin/shell.php:228
+#: admin/views/instructions.php:19
+msgid " (opens in a new tab)"
+msgstr ""
+
+#: admin/shell.php:186
+msgid "Transfer selected ClientHarbor settings and content with a review before changes are applied."
+msgstr ""
+
+#. translators: 1: linked icon author, 2: linked icon library.
+#: admin/shell.php:223
+#, php-format
+msgid "Dashboard icon designed by %1$s from %2$s."
+msgstr ""
+
+#: admin/shell.php:228
+msgid "Asset credits"
+msgstr ""
+
+#: admin/shell.php:242
+msgid "This workflow is currently unavailable. Your saved configuration has not been changed."
+msgstr ""
+
+#: admin/views/admin-pages.php:23
+#: includes/modules/dashboard.php:266
+msgid "WordPress block editor"
+msgstr ""
+
+#: admin/views/admin-pages.php:24
+#: includes/modules/dashboard.php:267
+msgid "Elementor"
+msgstr ""
+
+#: admin/views/admin-pages.php:25
+#: admin/views/admin-pages.php:106
+msgid "HTML content"
+msgstr ""
+
+#: admin/views/admin-pages.php:26
+msgid "Link destination"
+msgstr ""
+
+#: admin/views/admin-pages.php:27
+msgid "Embedded destination"
+msgstr ""
+
+#: admin/views/admin-pages.php:32
+msgid "Create private guides and useful destinations for the clients who need them."
+msgstr ""
+
+#: admin/views/admin-pages.php:33
+#: admin/views/admin-pages.php:73
+msgid "Add Admin Page"
+msgstr ""
+
+#: admin/views/admin-pages.php:39
+msgid "No admin pages yet"
+msgstr ""
+
+#: admin/views/admin-pages.php:39
+msgid "Add a page below, save it, then open its original content editor. Pages start inactive and unassigned."
+msgstr ""
+
+#: admin/views/admin-pages.php:41
+msgid "Saved admin pages"
+msgstr ""
+
+#: admin/views/admin-pages.php:42
+#: admin/views/admin-pages.php:74
+#: admin/views/experience.php:160
+#: includes/modules/dashboard.php:71
+#: includes/modules/widgets.php:562
+msgid "Title"
+msgstr ""
+
+#: admin/views/admin-pages.php:42
+#: includes/modules/dashboard.php:58
+msgid "State"
+msgstr ""
+
+#: admin/views/admin-pages.php:42
+#: admin/views/experience.php:89
+#: admin/views/instructions.php:41
+#: includes/modules/branding.php:606
+#: includes/modules/dashboard.php:72
+#: includes/modules/navigation.php:975
+msgid "Audience"
+msgstr ""
+
+#: admin/views/admin-pages.php:42
+msgid "Placement"
+msgstr ""
+
+#: admin/views/admin-pages.php:42
+#: includes/modules/dashboard.php:58
+msgid "Actions"
+msgstr ""
+
+#: admin/views/admin-pages.php:44
+#: includes/modules/dashboard.php:61
+msgid "Active"
+msgstr ""
+
+#: admin/views/admin-pages.php:44
+#: admin/views/experience.php:195
+#: includes/modules/dashboard.php:61
+#: includes/modules/tools.php:232
+msgid "Inactive"
+msgstr ""
+
+#: admin/views/admin-pages.php:47
+#: admin/views/admin-pages.php:113
+#: admin/views/experience.php:91
+#: includes/modules/branding.php:606
+#: includes/modules/dashboard.php:73
+msgid "All authenticated users"
+msgstr ""
+
+#: admin/views/admin-pages.php:61
+msgid "Unassigned"
+msgstr ""
+
+#: admin/views/admin-pages.php:64
+msgid "Top-level menu (selected parent unavailable)"
+msgstr ""
+
+#: admin/views/admin-pages.php:64
+msgid "Edit page"
+msgstr ""
+
+#: admin/views/admin-pages.php:64
+#: admin/views/instructions.php:42
+msgid "Preview"
+msgstr ""
+
+#: admin/views/admin-pages.php:64
+#: admin/views/admin-pages.php:97
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/views/admin-pages.php:73
+msgid "Edit Admin Page"
+msgstr ""
+
+#: admin/views/admin-pages.php:75
+msgid "Page slug"
+msgstr ""
+
+#: admin/views/admin-pages.php:75
+msgid "Use a unique name with lowercase letters, numbers and hyphens. This keeps the page’s admin destination recognizable."
+msgstr ""
+
+#: admin/views/admin-pages.php:77
+msgid "Copy content from an existing layout"
+msgstr ""
+
+#: admin/views/admin-pages.php:77
+msgid "Start with empty content"
+msgstr ""
+
+#: admin/views/admin-pages.php:83
+msgid "Copies the original content into a new inactive page. The source, its audience and its assignments are unchanged. The copied editor takes precedence over the editor choice below."
+msgstr ""
+
+#: admin/views/admin-pages.php:85
+msgid "Content editor"
+msgstr ""
+
+#: admin/views/admin-pages.php:89
+msgid "Save the page before opening its original editor. Create a new page when changing editors would replace existing source."
+msgstr ""
+
+#: admin/views/admin-pages.php:93
+#: includes/modules/dashboard.php:285
+msgid "Edit in WordPress"
+msgstr ""
+
+#: admin/views/admin-pages.php:95
+#: includes/modules/dashboard.php:289
+msgid "Edit with Elementor"
+msgstr ""
+
+#: admin/views/admin-pages.php:97
+msgid "Preview saved content"
+msgstr ""
+
+#: admin/views/admin-pages.php:99
+msgid "Save this page to create its private content record and enable the editor."
+msgstr ""
+
+#: admin/views/admin-pages.php:101
+msgid "Use paragraphs, headings, lists, images, linked buttons, columns, groups, local video and [clientharbor_support_form]."
+msgstr ""
+
+#: admin/views/admin-pages.php:103
+msgid "Enable Elementor to edit or display this layout. Original source and page settings are retained."
+msgstr ""
+
+#: admin/views/admin-pages.php:103
+msgid "Manage plugins"
+msgstr ""
+
+#: admin/views/admin-pages.php:106
+msgid "Use safe page content. Executable custom code belongs to the separate privileged controls."
+msgstr ""
+
+#: admin/views/admin-pages.php:107
+#: includes/modules/navigation.php:1071
+msgid "Destination URL"
+msgstr ""
+
+#: admin/views/admin-pages.php:107
+msgid "A link keeps the destination’s own permissions. Embedded pages always offer a direct link when the destination refuses a frame."
+msgstr ""
+
+#: admin/views/admin-pages.php:110
+msgid "Audience and state"
+msgstr ""
+
+#: admin/views/admin-pages.php:111
+msgid "Active page"
+msgstr ""
+
+#: admin/views/admin-pages.php:112
+msgid "An inactive page remains private and does not appear in client navigation."
+msgstr ""
+
+#: admin/views/admin-pages.php:114
+msgid "Otherwise select roles, users, or both. When both are selected, the user must match both groups. An empty audience grants no access."
+msgstr ""
+
+#: admin/views/admin-pages.php:120
+#: includes/modules/dashboard.php:77
+msgid "Individual users"
+msgstr ""
+
+#: admin/views/admin-pages.php:126
+msgid "Menu placement"
+msgstr ""
+
+#: admin/views/admin-pages.php:127
+msgid "Location"
+msgstr ""
+
+#: admin/views/admin-pages.php:129
+msgid "Selected parent unavailable — use top-level fallback"
+msgstr ""
+
+#: admin/views/admin-pages.php:134
+msgid "If the selected parent is unavailable to a viewer, the page uses its own top-level menu."
+msgstr ""
+
+#: admin/views/admin-pages.php:135
+msgid "Menu position"
+msgstr ""
+
+#: admin/views/admin-pages.php:136
+msgid "Dashicon class"
+msgstr ""
+
+#: admin/views/admin-pages.php:136
+msgid "For example, dashicons-admin-page or dashicons-welcome-learn-more."
+msgstr ""
+
+#: admin/views/admin-pages.php:138
+msgid "Page display"
+msgstr ""
+
+#: admin/views/admin-pages.php:139
+msgid "Use full available width"
+msgstr ""
+
+#: admin/views/admin-pages.php:140
+msgid "Hide the page title"
+msgstr ""
+
+#: admin/views/admin-pages.php:141
+msgid "Hide informational and success notices"
+msgstr ""
+
+#: admin/views/admin-pages.php:142
+msgid "Errors and important warnings remain visible."
+msgstr ""
+
+#: admin/views/admin-pages.php:143
+msgid "Content padding (pixels)"
+msgstr ""
+
+#: admin/views/admin-pages.php:145
+#: includes/core.php:180
+msgid "Save Changes"
+msgstr ""
+
+#: admin/views/admin-pages.php:150
+msgid "Move this admin page to Trash and remove its client destination."
+msgstr ""
+
+#: admin/views/admin-pages.php:150
+msgid "Delete Admin Page"
+msgstr ""
+
+#: admin/views/advanced.php:16
+msgid "Modules"
+msgstr ""
+
+#: admin/views/advanced.php:17
+msgid "Audience & Recovery"
+msgstr ""
+
+#: admin/views/advanced.php:18
+#: includes/modules/code.php:351
+#: includes/modules/data.php:97
+#: includes/modules/tools.php:36
+msgid "Custom Code"
+msgstr ""
+
+#: admin/views/advanced.php:19
+#: includes/modules/data.php:94
+#: includes/modules/tools.php:37
+msgid "Display & Editing"
+msgstr ""
+
+#: admin/views/advanced.php:20
+msgid "Email & Privacy"
+msgstr ""
+
+#: admin/views/advanced.php:23
+msgid "Manage secondary settings by category. Changing category does not save your changes."
+msgstr ""
+
+#: admin/views/advanced.php:25
+msgid "Advanced categories"
+msgstr ""
+
+#: admin/views/advanced.php:46
+msgid "Settings in this category are currently unavailable. Your saved values have not been changed."
+msgstr ""
+
+#: admin/views/branding.php:22
+msgid "Apply your client identity to the admin workspace and native login. Preview unsaved changes before publishing them."
+msgstr ""
+
+#: admin/views/branding.php:23
+msgid "Branding settings"
+msgstr ""
+
+#: admin/views/branding.php:24
+msgid "Admin Appearance"
+msgstr ""
+
+#: admin/views/branding.php:25
+msgid "Login Appearance"
+msgstr ""
+
+#: admin/views/branding.php:26
+msgid "Login & Routing"
+msgstr ""
+
+#: admin/views/branding.php:33
+msgid "Enable admin appearance"
+msgstr ""
+
+#: admin/views/branding.php:35
+msgid "Identity"
+msgstr ""
+
+#: admin/views/branding.php:37
+msgid "Admin logo"
+msgstr ""
+
+#: admin/views/branding.php:38
+msgid "Compact logo"
+msgstr ""
+
+#: admin/views/branding.php:39
+msgid "Toolbar logo"
+msgstr ""
+
+#: admin/views/branding.php:40
+msgid "Editor logo"
+msgstr ""
+
+#: admin/views/branding.php:41
+msgid "Dark appearance logo"
+msgstr ""
+
+#: admin/views/branding.php:42
+msgid "Admin favicon"
+msgstr ""
+
+#: admin/views/branding.php:43
+#: admin/views/branding.php:101
+msgid "Logo width (px)"
+msgstr ""
+
+#: admin/views/branding.php:44
+msgid "Agency name"
+msgstr ""
+
+#: admin/views/branding.php:45
+msgid "Agency website"
+msgstr ""
+
+#: admin/views/branding.php:46
+msgid "Displayed product name"
+msgstr ""
+
+#: admin/views/branding.php:47
+msgid "Displayed product description"
+msgstr ""
+
+#: admin/views/branding.php:48
+msgid "Toolbar greeting"
+msgstr ""
+
+#: admin/views/branding.php:49
+msgid "Admin footer"
+msgstr ""
+
+#: admin/views/branding.php:50
+msgid "Displayed footer metadata"
+msgstr ""
+
+#: admin/views/branding.php:56
+msgid "Palette & Typography"
+msgstr ""
+
+#: admin/views/branding.php:58
+msgid "Original palette preset"
+msgstr ""
+
+#: admin/views/branding.php:59
+msgid "Primary color"
+msgstr ""
+
+#: admin/views/branding.php:60
+msgid "Secondary color"
+msgstr ""
+
+#: admin/views/branding.php:61
+msgid "Use gradient for client accents"
+msgstr ""
+
+#: admin/views/branding.php:62
+msgid "Page background"
+msgstr ""
+
+#: admin/views/branding.php:63
+msgid "Panel background"
+msgstr ""
+
+#: admin/views/branding.php:64
+msgid "Text color"
+msgstr ""
+
+#: admin/views/branding.php:65
+msgid "Menu background"
+msgstr ""
+
+#: admin/views/branding.php:66
+msgid "Menu text"
+msgstr ""
+
+#: admin/views/branding.php:67
+#: admin/views/branding.php:136
+msgid "Local font"
+msgstr ""
+
+#: admin/views/branding.php:68
+#: admin/views/branding.php:137
+msgid "Font size (px)"
+msgstr ""
+
+#: admin/views/branding.php:69
+msgid "Menu width (px)"
+msgstr ""
+
+#: admin/views/branding.php:70
+msgid "Show menu separators"
+msgstr ""
+
+#: admin/views/branding.php:71
+msgid "Show menu shadow"
+msgstr ""
+
+#: admin/views/branding.php:77
+msgid "Light & Dark Appearance"
+msgstr ""
+
+#: admin/views/branding.php:79
+msgid "Appearance policy"
+msgstr ""
+
+#: admin/views/branding.php:80
+msgid "Dark starts at site time"
+msgstr ""
+
+#: admin/views/branding.php:81
+msgid "Dark ends at site time"
+msgstr ""
+
+#: admin/views/branding.php:82
+msgid "Admin appearance audience"
+msgstr ""
+
+#: admin/views/branding.php:88
+msgid "System follows browser preference. Scheduled uses the site timezone, including schedules crossing midnight. User choice adds Light, Dark and System to the signed-in toolbar. The ClientHarbor settings header always stays blue."
+msgstr ""
+
+#: admin/views/branding.php:95
+msgid "Native Login Identity"
+msgstr ""
+
+#: admin/views/branding.php:97
+msgid "Enable custom login appearance"
+msgstr ""
+
+#: admin/views/branding.php:98
+msgid "Login logo"
+msgstr ""
+
+#: admin/views/branding.php:99
+msgid "Logo link"
+msgstr ""
+
+#: admin/views/branding.php:100
+msgid "Logo title"
+msgstr ""
+
+#: admin/views/branding.php:102
+msgid "Logo height (px)"
+msgstr ""
+
+#: admin/views/branding.php:103
+msgid "Login heading"
+msgstr ""
+
+#: admin/views/branding.php:104
+msgid "Login introduction"
+msgstr ""
+
+#: admin/views/branding.php:110
+msgid "Background & Layout"
+msgstr ""
+
+#: admin/views/branding.php:112
+msgid "Local background image"
+msgstr ""
+
+#: admin/views/branding.php:113
+msgid "Background color"
+msgstr ""
+
+#: admin/views/branding.php:114
+msgid "Image overlay color"
+msgstr ""
+
+#: admin/views/branding.php:115
+msgid "Image overlay opacity (%)"
+msgstr ""
+
+#: admin/views/branding.php:116
+msgid "Login layout"
+msgstr ""
+
+#: admin/views/branding.php:117
+msgid "Split panel heading"
+msgstr ""
+
+#: admin/views/branding.php:118
+msgid "Split panel introduction"
+msgstr ""
+
+#: admin/views/branding.php:124
+msgid "Form & Buttons"
+msgstr ""
+
+#: admin/views/branding.php:126
+msgid "Button color"
+msgstr ""
+
+#: admin/views/branding.php:127
+msgid "Form background"
+msgstr ""
+
+#: admin/views/branding.php:128
+msgid "Form text"
+msgstr ""
+
+#: admin/views/branding.php:129
+msgid "Input border color"
+msgstr ""
+
+#: admin/views/branding.php:130
+msgid "Form width (px)"
+msgstr ""
+
+#: admin/views/branding.php:131
+msgid "Form padding (px)"
+msgstr ""
+
+#: admin/views/branding.php:132
+msgid "Field spacing (px)"
+msgstr ""
+
+#: admin/views/branding.php:133
+msgid "Corner radius (px)"
+msgstr ""
+
+#: admin/views/branding.php:134
+msgid "Form border width (px)"
+msgstr ""
+
+#: admin/views/branding.php:135
+msgid "Show form shadow"
+msgstr ""
+
+#: admin/views/branding.php:138
+msgid "Button height (px)"
+msgstr ""
+
+#: admin/views/branding.php:139
+msgid "Show Back to site"
+msgstr ""
+
+#: admin/views/branding.php:140
+msgid "Show native privacy link"
+msgstr ""
+
+#: admin/views/branding.php:141
+msgid "Show native language selector"
+msgstr ""
+
+#: admin/views/branding.php:142
+msgid "Login footer"
+msgstr ""
+
+#: admin/views/branding.php:148
+msgid "The shared appearance policy also controls login. WordPress errors, password recovery, Remember Me and authentication controls retain their native behavior. Disabling login appearance stops its custom styles and scripts."
+msgstr ""
+
+#: admin/views/branding.php:154
+msgid "Enable client routing"
+msgstr ""
+
+#: admin/views/branding.php:155
+msgid "Preserve requested local deep links"
+msgstr ""
+
+#: admin/views/branding.php:156
+msgid "Custom login path segment"
+msgstr ""
+
+#: admin/views/branding.php:157
+msgid "Logged-out admin requests"
+msgstr ""
+
+#: admin/views/branding.php:159
+msgid "Leave the custom path empty to keep the ordinary WordPress path. Only local destinations are accepted. Lower rule priority numbers run first; saved order breaks ties. Roles and selected users intersect when both are populated. Permission to open the destination is still required."
+msgstr ""
+
+#: admin/views/branding.php:160
+msgid "Saved login address:"
+msgstr ""
+
+#: admin/views/branding.php:172
+msgid "Add Routing Rule"
+msgstr ""
+
+#: admin/views/branding.php:194
+msgid "Appearance preview"
+msgstr ""
+
+#: admin/views/branding.php:195
+msgid "Preview of unsaved changes"
+msgstr ""
+
+#: admin/views/branding.php:196
+msgid "Illustrative preview. No credentials, email or changes are submitted."
+msgstr ""
+
+#: admin/views/branding.php:197
+msgid "Width"
+msgstr ""
+
+#: admin/views/branding.php:197
+msgid "Desktop"
+msgstr ""
+
+#: admin/views/branding.php:197
+msgid "Mobile"
+msgstr ""
+
+#: admin/views/branding.php:198
+#: includes/modules/branding.php:496
+msgid "Appearance"
+msgstr ""
+
+#: admin/views/branding.php:198
+msgid "Current policy"
+msgstr ""
+
+#: admin/views/branding.php:198
+#: includes/modules/branding.php:501
+#: includes/modules/branding.php:658
+msgid "Light"
+msgstr ""
+
+#: admin/views/branding.php:198
+#: includes/modules/branding.php:502
+#: includes/modules/branding.php:659
+msgid "Dark"
+msgstr ""
+
+#: admin/views/branding.php:199
+msgid "Sample state"
+msgstr ""
+
+#: admin/views/branding.php:199
+#: assets/branding/editor.js:63
+#: assets/branding/editor.js:77
+msgid "Log In"
+msgstr ""
+
+#: admin/views/branding.php:199
+msgid "Login error"
+msgstr ""
+
+#: admin/views/branding.php:199
+msgid "Lost password"
+msgstr ""
+
+#: admin/views/branding.php:199
+msgid "Reset password"
+msgstr ""
+
+#: admin/views/branding.php:199
+msgid "Check your email"
+msgstr ""
+
+#: admin/views/branding.php:200
+msgid "Inert preview of unsaved appearance"
+msgstr ""
+
+#: admin/views/branding.php:201
+msgid "Preview only. Save Changes publishes the selected settings group."
+msgstr ""
+
+#: admin/views/experience.php:92
+#: includes/modules/branding.php:606
+msgid "Selected roles"
+msgstr ""
+
+#: admin/views/experience.php:99
+#: includes/modules/branding.php:610
+msgid "Selected users"
+msgstr ""
+
+#: admin/views/experience.php:106
+msgid "When both lists are selected, a user must match a selected role and an exact selected user. No selection denies access unless All authenticated users is selected."
+msgstr ""
+
+#: admin/views/experience.php:158
+msgid "Admin tip"
+msgstr ""
+
+#: admin/views/experience.php:158
+msgid "Help tab"
+msgstr ""
+
+#: admin/views/experience.php:161
+msgid "Content (safe links, images and lists allowed)"
+msgstr ""
+
+#: admin/views/experience.php:162
+msgid "Show on"
+msgstr ""
+
+#: admin/views/experience.php:168
+msgid "Expires (site time; leave blank for no expiry)"
+msgstr ""
+
+#: admin/views/experience.php:170
+msgid "Allow each user to dismiss this tip"
+msgstr ""
+
+#: admin/views/experience.php:173
+#: includes/modules/navigation.php:1053
+#: includes/modules/widgets.php:495
+#: includes/modules/widgets.php:654
+msgid "Move up"
+msgstr ""
+
+#: admin/views/experience.php:174
+#: includes/modules/navigation.php:1053
+#: includes/modules/widgets.php:495
+#: includes/modules/widgets.php:654
+msgid "Move down"
+msgstr ""
+
+#: admin/views/experience.php:175
+#: includes/modules/widgets.php:654
+msgid "Remove"
+msgstr ""
+
+#: admin/views/experience.php:180
+msgid "Add tip"
+msgstr ""
+
+#: admin/views/experience.php:180
+msgid "Add help tab"
+msgstr ""
+
+#: admin/views/experience.php:193
+msgid "No assigned page"
+msgstr ""
+
+#: admin/views/experience.php:199
+msgid "Client guidance"
+msgstr ""
+
+#: admin/views/experience.php:200
+msgid "Add contextual Help tabs, a sidebar and targeted tips to the existing WordPress workspace."
+msgstr ""
+
+#: admin/views/experience.php:203
+msgid "Enable client guidance"
+msgstr ""
+
+#: admin/views/experience.php:205
+msgid "Getting started page"
+msgstr ""
+
+#: admin/views/experience.php:205
+msgid "Write numbered onboarding steps and useful links in an existing admin page. Its authorized content appears in the selected welcome placement; use the same permitted page for a first-login destination when needed."
+msgstr ""
+
+#: admin/views/experience.php:206
+msgid "Use the assigned start page after first login"
+msgstr ""
+
+#: admin/views/experience.php:206
+msgid "Off by default. An explicit first-login redirect rule takes priority; every destination still requires page audience and native access."
+msgstr ""
+
+#: admin/views/experience.php:207
+msgid "Client help page"
+msgstr ""
+
+#: admin/views/experience.php:207
+msgid "Clients receive a link only when this page is active and its audience allows them."
+msgstr ""
+
+#: admin/views/experience.php:208
+msgid "Preserve WordPress and plugin help tabs"
+msgstr ""
+
+#: admin/views/experience.php:210
+msgid "Help sidebar"
+msgstr ""
+
+#: admin/views/experience.php:211
+msgid "Persistent admin message"
+msgstr ""
+
+#: admin/views/experience.php:211
+msgid "Shown to this audience across admin pages until removed. Tips below can target specific destinations and expire."
+msgstr ""
+
+#: admin/views/experience.php:218
+msgid "Client support form"
+msgstr ""
+
+#: admin/views/experience.php:219
+msgid "Place [clientharbor_support_form] inside an authorized dashboard or admin-page layout. Recipients always come from these settings."
+msgstr ""
+
+#: admin/views/experience.php:222
+msgid "Enable the support form"
+msgstr ""
+
+#: admin/views/experience.php:223
+#: includes/modules/mail-log.php:319
+msgid "Recipient"
+msgstr ""
+
+#: admin/views/experience.php:223
+msgid "Leave blank to use the site administrator email address."
+msgstr ""
+
+#: admin/views/experience.php:224
+msgid "Introduction"
+msgstr ""
+
+#: admin/views/experience.php:225
+msgid "Show Name field"
+msgstr ""
+
+#: admin/views/experience.php:226
+msgid "Show Email field"
+msgstr ""
+
+#: admin/views/experience.php:227
+msgid "Show Subject field"
+msgstr ""
+
+#: admin/views/experience.php:228
+msgid "Name placeholder"
+msgstr ""
+
+#: admin/views/experience.php:229
+msgid "Email placeholder"
+msgstr ""
+
+#: admin/views/experience.php:230
+msgid "Subject placeholder"
+msgstr ""
+
+#: admin/views/experience.php:231
+msgid "Message placeholder"
+msgstr ""
+
+#: admin/views/experience.php:232
+msgid "Send an automatic receipt to the signed-in account email"
+msgstr ""
+
+#: admin/views/experience.php:232
+msgid "A different email typed into the form does not receive an automatic reply."
+msgstr ""
+
+#: admin/views/experience.php:233
+msgid "Automatic receipt subject"
+msgstr ""
+
+#: admin/views/experience.php:234
+msgid "Automatic receipt message"
+msgstr ""
+
+#: admin/views/experience.php:252
+msgid "Email sender identity"
+msgstr ""
+
+#: admin/views/experience.php:258
+msgid "Sender identity"
+msgstr ""
+
+#: admin/views/experience.php:262
+#: admin/views/modules.php:41
+msgid "Disabled"
+msgstr ""
+
+#: admin/views/experience.php:263
+msgid "Site defaults"
+msgstr ""
+
+#: admin/views/experience.php:264
+#: includes/modules/branding.php:654
+msgid "Custom"
+msgstr ""
+
+#: admin/views/experience.php:267
+msgid "From name"
+msgstr ""
+
+#: admin/views/experience.php:268
+msgid "From address"
+msgstr ""
+
+#: admin/views/experience.php:269
+msgid "Reply-to address"
+msgstr ""
+
+#: admin/views/experience.php:270
+msgid "Replace explicit per-message sender identity"
+msgstr ""
+
+#: admin/views/experience.php:270
+msgid "Leave off to preserve a sender deliberately supplied by another message."
+msgstr ""
+
+#: admin/views/experience.php:275
+msgid "Mail history privacy"
+msgstr ""
+
+#: admin/views/experience.php:278
+msgid "Record outbound mail history"
+msgstr ""
+
+#: admin/views/experience.php:282
+msgid "Maximum retained records"
+msgstr ""
+
+#: admin/views/experience.php:284
+msgid "Between 10 and 1,000 records. Older records are removed when history is written or viewed."
+msgstr ""
+
+#: admin/views/experience.php:293
+msgid "Retention in days"
+msgstr ""
+
+#: admin/views/experience.php:301
+msgid "Retain message detail"
+msgstr ""
+
+#: admin/views/experience.php:301
+msgid "Off records only recipients, subject, time and transport status. Message detail can contain private information; enable only when needed."
+msgstr ""
+
+#: admin/views/experience.php:317
+msgid "Live connectivity has not been verified."
+msgstr ""
+
+#: admin/views/experience.php:318
+msgid "The test was accepted by the mail transport. Inbox receipt has not been confirmed."
+msgstr ""
+
+#: admin/views/experience.php:319
+msgid "The test was not accepted. Review the provider configuration before trying again."
+msgstr ""
+
+#: admin/views/experience.php:323
+msgid "Branded email wrapper"
+msgstr ""
+
+#: admin/views/experience.php:324
+msgid "Wrap ordinary site mail in a reusable safe HTML layout. Explicit plain or multipart messages retain their original presentation. Wrapped mail includes a plain alternative."
+msgstr ""
+
+#: admin/views/experience.php:327
+msgid "Enable the email wrapper"
+msgstr ""
+
+#: admin/views/experience.php:328
+msgid "Email HTML"
+msgstr ""
+
+#: admin/views/experience.php:328
+msgid "Use {{message}} exactly once in the body. Available tokens: {{site_name}}, {{site_url}} and {{date}}. Scripts and executable markup are removed."
+msgstr ""
+
+#: admin/views/experience.php:335
+msgid "Preview unsaved email (new tab)"
+msgstr ""
+
+#: admin/views/experience.php:340
+msgid "Restore only the original email layout and disable wrapping."
+msgstr ""
+
+#: admin/views/experience.php:341
+msgid "Restore email layout"
+msgstr ""
+
+#: admin/views/experience.php:345
+msgid "SendGrid SMTP"
+msgstr ""
+
+#: admin/views/experience.php:346
+msgid "Optional transport for site mail. An API key with mail-sending permission and provider-side sender setup are required. Disabling this leaves the existing WordPress mail transport available."
+msgstr ""
+
+#: admin/views/experience.php:349
+msgid "Enable SendGrid SMTP"
+msgstr ""
+
+#: admin/views/experience.php:350
+msgid "SMTP server"
+msgstr ""
+
+#: admin/views/experience.php:354
+msgid "SMTP port"
+msgstr ""
+
+#: admin/views/experience.php:356
+msgid "587 or 2525 uses STARTTLS; 465 uses implicit TLS."
+msgstr ""
+
+#: admin/views/experience.php:365
+msgid "Encryption"
+msgstr ""
+
+#: admin/views/experience.php:369
+msgid "STARTTLS"
+msgstr ""
+
+#: admin/views/experience.php:370
+msgid "Implicit TLS"
+msgstr ""
+
+#: admin/views/experience.php:373
+msgid "Use SMTP authentication (required)"
+msgstr ""
+
+#: admin/views/experience.php:374
+msgid "SMTP username"
+msgstr ""
+
+#: admin/views/experience.php:380
+msgid "Replace API key"
+msgstr ""
+
+#: admin/views/experience.php:381
+msgid "An API key is configured. Its value is never shown or exported."
+msgstr ""
+
+#: admin/views/experience.php:381
+msgid "No API key is configured. Selected SMTP sending requires setup; other plugin features remain available."
+msgstr ""
+
+#: admin/views/experience.php:382
+msgid "Clear the stored API key"
+msgstr ""
+
+#: admin/views/experience.php:383
+msgid "Save SMTP credential"
+msgstr ""
+
+#: admin/views/experience.php:389
+msgid "Test recipient"
+msgstr ""
+
+#: admin/views/experience.php:390
+msgid "Send test email"
+msgstr ""
+
+#: admin/views/experience.php:411
+msgid "Private mail history"
+msgstr ""
+
+#: admin/views/experience.php:412
+msgid "Accepted means the site mail service accepted the message. It does not confirm delivery or inbox placement. History is available only to site managers and is excluded from settings exports."
+msgstr ""
+
+#: admin/views/experience.php:413
+msgid "Configure history and privacy in Advanced → Email & Privacy"
+msgstr ""
+
+#: admin/views/experience.php:417
+#: includes/modules/mail-log.php:319
+msgid "Transport status"
+msgstr ""
+
+#: admin/views/experience.php:418
+msgid "All statuses"
+msgstr ""
+
+#: admin/views/experience.php:419
+msgid "Accepted by transport"
+msgstr ""
+
+#: admin/views/experience.php:420
+#: admin/views/experience.php:437
+msgid "Failed handoff"
+msgstr ""
+
+#: admin/views/experience.php:422
+msgid "Search subject or retained message"
+msgstr ""
+
+#: admin/views/experience.php:423
+msgid "Filter history"
+msgstr ""
+
+#: admin/views/experience.php:429
+msgid "No matching mail history. Recording is off by default."
+msgstr ""
+
+#: admin/views/experience.php:435
+msgid "Select this record"
+msgstr ""
+
+#: admin/views/experience.php:436
+msgid "Recipients:"
+msgstr ""
+
+#: admin/views/experience.php:437
+msgid "Transport status:"
+msgstr ""
+
+#: admin/views/experience.php:437
+msgid "Accepted; receipt unconfirmed"
+msgstr ""
+
+#: admin/views/experience.php:444
+msgid "Export selected CSV"
+msgstr ""
+
+#: admin/views/experience.php:444
+msgid "Delete selected records"
+msgstr ""
+
+#: admin/views/experience.php:445
+msgid "I confirm clearing all ClientHarbor mail history."
+msgstr ""
+
+#: admin/views/experience.php:445
+msgid "Clear history"
+msgstr ""
+
+#: admin/views/experience.php:479
+msgid "Reset dismissed tips for"
+msgstr ""
+
+#: admin/views/experience.php:484
+msgid "Restore only this account’s dismissed ClientHarbor tips. No account or other settings will be changed."
+msgstr ""
+
+#: admin/views/experience.php:485
+msgid "Reset dismissed tips"
+msgstr ""
+
+#: admin/views/instructions.php:17
+msgid "Create a useful client workspace, choose who can see it, and keep a safe route back to your agency settings."
+msgstr ""
+
+#: admin/views/instructions.php:19
+msgid "Read the full guide"
+msgstr ""
+
+#: admin/views/instructions.php:23
+msgid "Create a client dashboard"
+msgstr ""
+
+#: admin/views/instructions.php:25
+msgid "Open Dashboards and add a dashboard. Give it a clear title and choose its content type."
+msgstr ""
+
+#: admin/views/instructions.php:26
+msgid "Add useful content such as a welcome message, links, video or the support form. Preview the content before activating it."
+msgstr ""
+
+#: admin/views/instructions.php:27
+msgid "Set Audience to the existing roles or users who should receive it, then save and activate the dashboard when ready."
+msgstr ""
+
+#: admin/views/instructions.php:31
+msgid "Add an admin page"
+msgstr ""
+
+#: admin/views/instructions.php:33
+msgid "Open Admin Pages and add a page. Enter its title, a unique page slug and content."
+msgstr ""
+
+#: admin/views/instructions.php:34
+msgid "Choose its menu location and Audience. Save the page, preview it and activate it when it is ready for clients."
+msgstr ""
+
+#: admin/views/instructions.php:35
+msgid "Use Menus & Toolbar to arrange the selected destinations. Hiding a native menu does not grant or remove its underlying WordPress capabilities."
+msgstr ""
+
+#: admin/views/instructions.php:39
+msgid "Understand the important choices"
+msgstr ""
+
+#: admin/views/instructions.php:41
+msgid "Any selected role may match. If individual users are also selected, an account must match both a selected role and a selected user. All authenticated users is an explicit choice. An empty restricted audience grants no client access."
+msgstr ""
+
+#: admin/views/instructions.php:42
+msgid "Preview lets you review content. It does not activate a dashboard, publish a page or prove what another account can access."
+msgstr ""
+
+#: admin/views/instructions.php:43
+msgid "Change category without losing entered values. Use the form’s Save Changes action to save its settings; changing category does not save."
+msgstr ""
+
+#: admin/views/instructions.php:44
+msgid "Support form"
+msgstr ""
+
+#: admin/views/instructions.php:44
+msgid "Configure the recipient in Client Experience. A successful send result means the mail transport accepted the request; it does not guarantee inbox receipt."
+msgstr ""
+
+#: admin/views/instructions.php:45
+msgid "Review selected scopes and the validation result before applying an import. Secrets and private mail history are not configuration exports."
+msgstr ""
+
+#: admin/views/instructions.php:49
+msgid "Recover your workspace"
+msgstr ""
+
+#: admin/views/instructions.php:50
+msgid "As a site administrator, open ClientHarbor → Tools to inspect an account’s effective rules or use the available presentation recovery operation. Review the confirmation before restoring settings. Recovery does not grant new WordPress capabilities or delete unrelated data."
+msgstr ""
+
+#: admin/views/instructions.php:51
+msgid "Open Tools"
+msgstr ""
+
+#: admin/views/modules.php:15
+msgid "Switch existing features on or off. Saved content, audience rules and configuration are retained. With JavaScript, each switch saves immediately; otherwise use its Save button."
+msgstr ""
+
+#: admin/views/modules.php:31
+msgid "The result could not be confirmed. Reload before trying again."
+msgstr ""
+
+#. translators: %s: Feature or asset name.
+#: admin/views/modules.php:37
+#: includes/modules/code.php:422
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+#: admin/views/modules.php:39
+msgid "Changing Custom Code also requires permission to author unfiltered HTML."
+msgstr ""
+
+#: admin/views/modules.php:41
+msgid "Enabled"
+msgstr ""
+
+#: admin/views/modules.php:42
+msgid "Save Feature"
+msgstr ""
+
+#: admin/views/modules.php:46
+msgid "This feature is currently unavailable. Its saved configuration was retained."
+msgstr ""
+
+#. translators: %s: Feature name.
+#: admin/views/modules.php:48
+#, php-format
+msgid "Configure %s"
+msgstr ""
+
+#: admin/views/navigation.php:21
+msgid "Top level"
+msgstr ""
+
+#: admin/views/navigation.php:33
+msgid "Organize the real destinations your clients can use. Visibility never grants WordPress permissions."
+msgstr ""
+
+#: admin/views/navigation.php:35
+#: includes/modules/data.php:84
+msgid "Admin Menus"
+msgstr ""
+
+#: admin/views/navigation.php:36
+msgid "Hide only changes navigation. Deny blocks direct requests to that admin destination; it does not change publishing capabilities or APIs. A hidden parent’s permitted children stay reachable. Tools always preserves manager recovery."
+msgstr ""
+
+#: admin/views/navigation.php:39
+msgid "Enable menu changes"
+msgstr ""
+
+#: admin/views/navigation.php:41
+msgid "Keep the normal menu for agency managers"
+msgstr ""
+
+#: admin/views/navigation.php:46
+msgid "Exception accounts"
+msgstr ""
+
+#: admin/views/navigation.php:47
+msgid "Allow each account to opt out of presentation changes in Profile"
+msgstr ""
+
+#: admin/views/navigation.php:52
+msgid "Vertical"
+msgstr ""
+
+#: admin/views/navigation.php:53
+msgid "Horizontal"
+msgstr ""
+
+#: admin/views/navigation.php:55
+msgid "Client admin menu layout"
+msgstr ""
+
+#: admin/views/navigation.php:57
+msgid "Start the vertical menu folded"
+msgstr ""
+
+#: admin/views/navigation.php:62
+msgid "Native behavior"
+msgstr ""
+
+#: admin/views/navigation.php:63
+msgid "Two-step: first open, then follow the parent"
+msgstr ""
+
+#: admin/views/navigation.php:64
+msgid "Accordion: one submenu open at a time"
+msgstr ""
+
+#: admin/views/navigation.php:65
+msgid "Toggle: keep other open submenus"
+msgstr ""
+
+#: admin/views/navigation.php:67
+msgid "Submenu behavior"
+msgstr ""
+
+#: admin/views/navigation.php:73
+msgid "Keep the parent destination"
+msgstr ""
+
+#: admin/views/navigation.php:74
+msgid "Open the first permitted child"
+msgstr ""
+
+#: admin/views/navigation.php:75
+msgid "Toggle the submenu"
+msgstr ""
+
+#: admin/views/navigation.php:77
+msgid "Parent click action"
+msgstr ""
+
+#: admin/views/navigation.php:83
+msgid "Icons and text"
+msgstr ""
+
+#: admin/views/navigation.php:84
+msgid "Icons with accessible names"
+msgstr ""
+
+#: admin/views/navigation.php:85
+msgid "Text"
+msgstr ""
+
+#: admin/views/navigation.php:87
+msgid "Horizontal menu labels"
+msgstr ""
+
+#: admin/views/navigation.php:93
+msgid "No extra account row"
+msgstr ""
+
+#: admin/views/navigation.php:94
+msgid "My avatar"
+msgstr ""
+
+#: admin/views/navigation.php:95
+msgid "My display name"
+msgstr ""
+
+#: admin/views/navigation.php:96
+msgid "My email address"
+msgstr ""
+
+#: admin/views/navigation.php:97
+msgid "Log out link"
+msgstr ""
+
+#: admin/views/navigation.php:99
+msgid "Account display in client menu"
+msgstr ""
+
+#: admin/views/navigation.php:102
+msgid "Registered Menus and Custom Entries"
+msgstr ""
+
+#: admin/views/navigation.php:103
+msgid "Expand an entry to rename, hide, move or style it. Choose another top-level parent to demote a menu, or Top level to promote a child. Missing registered entries retain saved customizations until the destination returns."
+msgstr ""
+
+#: admin/views/navigation.php:105
+msgid "Sort alphabetically"
+msgstr ""
+
+#: admin/views/navigation.php:116
+msgid "Currently unavailable registered menu"
+msgstr ""
+
+#: admin/views/navigation.php:120
+msgid "Choose a Registered Menu to Customize"
+msgstr ""
+
+#: admin/views/navigation.php:122
+msgid "Customize"
+msgstr ""
+
+#: admin/views/navigation.php:146
+msgid "Add Menu Entry"
+msgstr ""
+
+#: admin/views/navigation.php:148
+msgid "Save Menu Changes"
+msgstr ""
+
+#: admin/views/navigation.php:151
+#: includes/modules/data.php:85
+#: includes/modules/portability.php:22
+#: includes/modules/tools.php:32
+msgid "Toolbar"
+msgstr ""
+
+#: admin/views/navigation.php:152
+msgid "Edit supported registered toolbar items or add nested links. Parent IDs are shown with registered entries. These changes never alter theme menu locations."
+msgstr ""
+
+#: admin/views/navigation.php:156
+msgid "Enable toolbar changes"
+msgstr ""
+
+#: admin/views/navigation.php:158
+msgid "Keep the normal toolbar for agency managers"
+msgstr ""
+
+#: admin/views/navigation.php:159
+msgid "Also apply to the authenticated public-site toolbar"
+msgstr ""
+
+#: admin/views/navigation.php:160
+msgid "Hide the toolbar for the selected audience"
+msgstr ""
+
+#: admin/views/navigation.php:161
+msgid "Show the configured agency toolbar logo"
+msgstr ""
+
+#: admin/views/navigation.php:192
+msgid "Add Toolbar Link"
+msgstr ""
+
+#: admin/views/navigation.php:210
+msgid "Save Toolbar Changes"
+msgstr ""
+
+#: admin/views/portability.php:24
+msgid "Export selected workspace"
+msgstr ""
+
+#: admin/views/portability.php:25
+msgid "Choose configuration groups and owned content. JSON includes selected original layouts and references. It excludes SMTP credentials, mail history, account passwords, sessions and generated builder files. Media files are not copied."
+msgstr ""
+
+#: admin/views/portability.php:30
+msgid "Settings groups"
+msgstr ""
+
+#: admin/views/portability.php:35
+msgid "Dashboards and admin pages"
+msgstr ""
+
+#: admin/views/portability.php:37
+msgid "Create a dashboard or admin page to include original content."
+msgstr ""
+
+#: admin/views/portability.php:43
+msgid "Download JSON"
+msgstr ""
+
+#: admin/views/portability.php:48
+msgid "Import and preview"
+msgstr ""
+
+#: admin/views/portability.php:49
+msgid "Load a JSON file or paste its contents. Preview validates selected content before any workspace change. Existing slugs can be updated or skipped; importing never deletes other workspace items or creates users, roles or media."
+msgstr ""
+
+#: admin/views/portability.php:54
+msgid "JSON file"
+msgstr ""
+
+#: admin/views/portability.php:55
+msgid "Workspace JSON"
+msgstr ""
+
+#: admin/views/portability.php:57
+msgid "Existing owned slugs"
+msgstr ""
+
+#: admin/views/portability.php:57
+msgid "Update selected existing items"
+msgstr ""
+
+#: admin/views/portability.php:57
+msgid "Skip existing items"
+msgstr ""
+
+#: admin/views/portability.php:60
+msgid "Selected import scopes"
+msgstr ""
+
+#: admin/views/portability.php:86
+msgid "Explicit existing account mappings"
+msgstr ""
+
+#: admin/views/portability.php:87
+msgid "No source account ID is reused. Select an existing local account for every referenced person. Missing roles or accounts clear the affected audience and keep the affected content inactive."
+msgstr ""
+
+#: admin/views/portability.php:89
+#: admin/views/portability.php:98
+msgid "Unresolved — keep inactive"
+msgstr ""
+
+#: admin/views/portability.php:95
+msgid "Existing local media mappings"
+msgstr ""
+
+#: admin/views/portability.php:96
+msgid "Media must already exist in this site’s Media Library. Missing files are cleared and affected content stays inactive. No remote file is fetched or copied."
+msgstr ""
+
+#: admin/views/portability.php:105
+msgid "Validate and preview"
+msgstr ""
+
+#: admin/views/portability.php:111
+msgid "Validated import preview"
+msgstr ""
+
+#: admin/views/portability.php:112
+msgid "This result applies to the saved preview below. Editing the JSON, scope choices or mappings requires Validate and preview again. Preview expires after ten minutes. Changed target content requires a new preview."
+msgstr ""
+
+#: admin/views/portability.php:113
+msgid "Planned import outcomes"
+msgstr ""
+
+#: admin/views/portability.php:116
+msgid "Create owned items"
+msgstr ""
+
+#: admin/views/portability.php:117
+msgid "Update owned items"
+msgstr ""
+
+#: admin/views/portability.php:118
+msgid "Replace selected settings groups"
+msgstr ""
+
+#: admin/views/portability.php:119
+msgid "Skipped scopes/items"
+msgstr ""
+
+#: admin/views/portability.php:120
+msgid "Affected items kept inactive for review"
+msgstr ""
+
+#: admin/views/portability.php:134
+msgid "Apply this validated preview"
+msgstr ""
+
+#: admin/views/tools.php:15
+msgid "Inspect an account, recover your own view, or explicitly reset selected settings and examples. Review each operation before applying it."
+msgstr ""
+
+#: admin/views/tools.php:29
+msgid "ClientHarbor tools are unavailable"
+msgstr ""
+
+#: admin/views/tools.php:30
+msgid "Access inspection, presentation recovery, examples and support-log tools cannot run until their services are available. No changes have been made."
+msgstr ""
+
+#: includes/builders/elementor.php:46
+msgid "Use a supported Elementor layout within 20 nested levels."
+msgstr ""
+
+#: includes/builders/elementor.php:52
+msgid "This Elementor layout contains an invalid element or exceeds 500 elements."
+msgstr ""
+
+#: includes/builders/elementor.php:55
+msgid "Keep unique element IDs and the original container, section and column structure."
+msgstr ""
+
+#: includes/builders/elementor.php:60
+msgid "Use Heading, Text Editor, Image, Button or the ClientHarbor support Shortcode in this private layout."
+msgstr ""
+
+#: includes/builders/elementor.php:68
+msgid "A saved Elementor element is unavailable. Restore Elementor before editing this source."
+msgstr ""
+
+#: includes/builders/elementor.php:73
+msgid "This Elementor element contains an unsupported setting."
+msgstr ""
+
+#: includes/builders/elementor.php:85
+msgid "Place child elements inside an Elementor container or column."
+msgstr ""
+
+#: includes/builders/elementor.php:88
+msgid "Use section heading levels 2 through 6 in this layout."
+msgstr ""
+
+#: includes/builders/elementor.php:91
+msgid "Choose this layout's image from the local Media Library."
+msgstr ""
+
+#: includes/builders/elementor.php:94
+msgid "Use only [clientharbor_support_form] without attributes in this layout."
+msgstr ""
+
+#: includes/builders/elementor.php:119
+msgid "Dynamic templates and executable custom content are not supported in this layout."
+msgstr ""
+
+#: includes/builders/elementor.php:122
+msgid "Use local images, colors and gradients for this layout's background."
+msgstr ""
+
+#: includes/builders/elementor.php:125
+msgid "Choose a classic or gradient background for this private layout."
+msgstr ""
+
+#: includes/builders/elementor.php:128
+msgid "Choose a supported size unit."
+msgstr ""
+
+#: includes/builders/elementor.php:131
+msgid "Use a size value without extra CSS declarations."
+msgstr ""
+
+#: includes/builders/elementor.php:134
+msgid "Choose background and content images from this site's Media Library."
+msgstr ""
+
+#: includes/builders/elementor.php:146
+msgid "Use the dedicated Shortcode widget for the ClientHarbor support form. Other shortcodes are not supported."
+msgstr ""
+
+#: includes/builders/elementor.php:150
+msgid "Use safe rich text and supported Elementor controls for this layout."
+msgstr ""
+
+#: includes/builders/elementor.php:153
+msgid "Use a valid local or explicit web link destination."
+msgstr ""
+
+#: includes/builders/elementor.php:157
+msgid "A builder control has an invalid value."
+msgstr ""
+
+#: includes/builders/elementor.php:175
+msgid "You cannot edit this private layout."
+msgstr ""
+
+#: includes/builders/elementor.php:179
+msgid "Choose Elementor as this layout’s content editor before editing its source."
+msgstr ""
+
+#: includes/builders/elementor.php:189
+msgid "The layout settings are invalid."
+msgstr ""
+
+#: includes/builders/elementor.php:210
+msgid "This layout uses Elementor. Ask your site administrator to enable Elementor to display it again."
+msgstr ""
+
+#: includes/builders/elementor.php:218
+msgid "This Elementor source is invalid or larger than 1 MB."
+msgstr ""
+
+#: includes/builders/elementor.php:222
+msgid "The saved Elementor source could not be read. Reopen the original editor to repair it."
+msgstr ""
+
+#: includes/builders/elementor.php:305
+msgid "The requested layout is unavailable."
+msgstr ""
+
+#: includes/builders/elementor.php:311
+msgid "You cannot preview this layout."
+msgstr ""
+
+#: includes/builders/elementor.php:315
+#: includes/builders/elementor.php:347
+msgid "This layout is unavailable for your account."
+msgstr ""
+
+#: includes/builders/elementor.php:343
+#: includes/modules/admin-pages.php:507
+#: includes/modules/admin-pages.php:575
+msgid "You cannot preview this private layout."
+msgstr ""
+
+#: includes/builders/elementor.php:367
+msgid "The Elementor layout is empty. Reopen its original editor, add content and save it."
+msgstr ""
+
+#: includes/builders/elementor.php:499
+msgid "Enable Elementor before validating original document settings."
+msgstr ""
+
+#: includes/builders/elementor.php:503
+msgid "The original Elementor document is unavailable."
+msgstr ""
+
+#: includes/builders/elementor.php:510
+msgid "The original Elementor page settings are invalid."
+msgstr ""
+
+#: includes/builders/elementor.php:516
+msgid "This document contains an unsupported page setting."
+msgstr ""
+
+#: includes/builders/elementor.php:519
+msgid "Use the default document template for a private admin layout."
+msgstr ""
+
+#: includes/builders/elementor.php:562
+msgid "Choose an owned Elementor layout to export."
+msgstr ""
+
+#: includes/builders/elementor.php:587
+msgid "Use a supported version 1 Elementor source payload with Elementor enabled."
+msgstr ""
+
+#: includes/builders/elementor.php:608
+msgid "Choose an owned editable Elementor layout as the target."
+msgstr ""
+
+#: includes/builders/elementor.php:636
+msgid "Elementor could not save this document."
+msgstr ""
+
+#: includes/builders/elementor.php:648
+msgid "The builder save failed and its original source could not be fully restored. Review this layout before continuing."
+msgstr ""
+
+#: includes/builders/elementor.php:655
+msgid "The builder save failed. Its original source and settings were restored."
+msgstr ""
+
+#: includes/builders/elementor.php:725
+msgid "Choose an owned layout for source recovery."
+msgstr ""
+
+#: includes/builders/elementor.php:761
+msgid "The layout changed after this operation. Its newer source was preserved."
+msgstr ""
+
+#: includes/builders/elementor.php:765
+msgid "The original source snapshot is invalid."
+msgstr ""
+
+#: includes/builders/elementor.php:789
+msgid "The original source metadata is invalid."
+msgstr ""
+
+#: includes/builders/elementor.php:825
+msgid "The original source restoration could not be verified."
+msgstr ""
+
+#: includes/builders/elementor.php:827
+msgid "The original source could not be fully restored."
+msgstr ""
+
+#: includes/builders/elementor.php:849
+msgid "A builder control has the wrong value type. Correct it in the original editor before saving."
+msgstr ""
+
+#: includes/builders/elementor.php:852
+msgid "Choose one of the original control's supported options."
+msgstr ""
+
+#: includes/builders/elementor.php:855
+msgid "Use the original link control to set this destination."
+msgstr ""
+
+#: includes/builders/elementor.php:858
+msgid "Use the original size control to set this value."
+msgstr ""
+
+#: includes/builders/elementor.php:861
+msgid "Use the original spacing control to set this value."
+msgstr ""
+
+#: includes/builders/elementor.php:864
+msgid "A style control contains an unsupported CSS value."
+msgstr ""
+
+#: includes/core.php:85
+#: includes/core.php:211
+msgid "You cannot change these settings."
+msgstr ""
+
+#: includes/core.php:88
+msgid "Choose valid settings to save."
+msgstr ""
+
+#: includes/core.php:96
+msgid "The settings could not be validated."
+msgstr ""
+
+#: includes/core.php:103
+msgid "The settings could not be saved. Try again."
+msgstr ""
+
+#: includes/core.php:216
+msgid "The settings form was incomplete. No settings were changed. Reduce the number of entries or increase the server input limit, then try again."
+msgstr ""
+
+#: includes/core.php:233
+msgid "Settings saved."
+msgstr ""
+
+#: includes/core.php:267
+#: includes/modules/support.php:33
+msgid "Choose a valid audience."
+msgstr ""
+
+#: includes/core.php:273
+msgid "An audience role no longer exists."
+msgstr ""
+
+#: includes/core.php:279
+msgid "An audience account no longer exists."
+msgstr ""
+
+#: includes/core.php:363
+msgid "Choose a valid workspace item."
+msgstr ""
+
+#: includes/core.php:367
+msgid "This workspace item is unavailable."
+msgstr ""
+
+#: includes/core.php:376
+msgid "You cannot edit this workspace item."
+msgstr ""
+
+#: includes/core.php:379
+msgid "You cannot view this workspace item."
+msgstr ""
+
+#: includes/core.php:482
+msgid "You cannot save this workspace item."
+msgstr ""
+
+#: includes/core.php:492
+msgid "The workspace contains an unsupported field."
+msgstr ""
+
+#: includes/core.php:496
+msgid "Enter a title and valid content type."
+msgstr ""
+
+#: includes/core.php:500
+#: includes/modules/navigation.php:47
+msgid "Choose a valid on or off value."
+msgstr ""
+
+#: includes/core.php:505
+msgid "Enter valid whole-number layout values."
+msgstr ""
+
+#: includes/core.php:509
+msgid "Choose one to four columns and valid spacing."
+msgstr ""
+
+#: includes/core.php:516
+msgid "Choose an audience before activating this item."
+msgstr ""
+
+#: includes/core.php:521
+msgid "Enter valid navigation values."
+msgstr ""
+
+#: includes/core.php:526
+msgid "Choose a different item slug."
+msgstr ""
+
+#: includes/core.php:530
+msgid "That item slug is already in use."
+msgstr ""
+
+#: includes/core.php:549
+msgid "The widget editor is unavailable."
+msgstr ""
+
+#: includes/core.php:562
+msgid "The content could not be validated."
+msgstr ""
+
+#: includes/core.php:615
+msgid "The workspace details could not be saved. Review the item before retrying."
+msgstr ""
+
+#: includes/core.php:638
+msgid "This item could not be removed."
+msgstr ""
+
+#: includes/core.php:717
+msgid "This content is currently unavailable."
+msgstr ""
+
+#: includes/core.php:736
+msgid "Workspace Content"
+msgstr ""
+
+#: includes/core.php:737
+msgid "Workspace Item"
+msgstr ""
+
+#: includes/core.php:769
+msgid "You cannot access workspace source."
+msgstr ""
+
+#: includes/core.php:786
+msgid "You cannot change workspace source."
+msgstr ""
+
+#: includes/modules/admin-pages.php:23
+msgid "The Admin Pages setting is unsupported."
+msgstr ""
+
+#: includes/modules/admin-pages.php:27
+msgid "Choose whether Admin Pages is enabled."
+msgstr ""
+
+#: includes/modules/admin-pages.php:67
+msgid "Top-level menu"
+msgstr ""
+
+#: includes/modules/admin-pages.php:185
+#: includes/modules/admin-pages.php:213
+msgid "This admin page is unavailable for your account."
+msgstr ""
+
+#: includes/modules/admin-pages.php:238
+msgid "This page’s destination is unavailable."
+msgstr ""
+
+#: includes/modules/admin-pages.php:240
+msgid "Open destination"
+msgstr ""
+
+#: includes/modules/admin-pages.php:244
+msgid "If the destination does not allow embedding, open it directly."
+msgstr ""
+
+#: includes/modules/admin-pages.php:255
+msgid "You cannot manage admin pages."
+msgstr ""
+
+#: includes/modules/admin-pages.php:285
+msgid "Complete the page title, editor and placement fields."
+msgstr ""
+
+#: includes/modules/admin-pages.php:290
+msgid "Use a valid page, menu position and margin."
+msgstr ""
+
+#: includes/modules/admin-pages.php:294
+msgid "Choose a supported editor, menu placement, position from 1–999 and margin from 0–96 pixels."
+msgstr ""
+
+#: includes/modules/admin-pages.php:298
+msgid "Use the page form's state and display checkboxes."
+msgstr ""
+
+#: includes/modules/admin-pages.php:304
+msgid "Select existing roles and users for the audience."
+msgstr ""
+
+#: includes/modules/admin-pages.php:308
+msgid "Choose an existing role."
+msgstr ""
+
+#: includes/modules/admin-pages.php:313
+#: includes/modules/support.php:93
+msgid "Choose an existing user."
+msgstr ""
+
+#: includes/modules/admin-pages.php:335
+msgid "Enter valid page content."
+msgstr ""
+
+#: includes/modules/admin-pages.php:349
+msgid "You cannot save admin pages."
+msgstr ""
+
+#: includes/modules/admin-pages.php:354
+msgid "The page form was incomplete. No page was changed. Reduce the selected entries or increase the server input limit, then try again."
+msgstr ""
+
+#: includes/modules/admin-pages.php:365
+msgid "The requested admin page is unavailable."
+msgstr ""
+
+#: includes/modules/admin-pages.php:367
+msgid "Create a new page to use a different content editor. The original source has been preserved."
+msgstr ""
+
+#: includes/modules/admin-pages.php:373
+msgid "Choose an existing layout only when creating a new page."
+msgstr ""
+
+#: includes/modules/admin-pages.php:383
+msgid "Admin page saved. Edit its content, preview it, or open the active page."
+msgstr ""
+
+#: includes/modules/admin-pages.php:405
+msgid "You cannot delete admin pages."
+msgstr ""
+
+#: includes/modules/admin-pages.php:410
+msgid "Choose an existing admin page."
+msgstr ""
+
+#: includes/modules/admin-pages.php:411
+msgid "Confirm the owned page before deleting it."
+msgstr ""
+
+#: includes/modules/admin-pages.php:416
+msgid "Admin page moved to Trash."
+msgstr ""
+
+#: includes/modules/admin-pages.php:511
+msgid "Choose an existing layout."
+msgstr ""
+
+#: includes/modules/admin-pages.php:526
+#: includes/modules/admin-pages.php:585
+msgid "This layout cannot be previewed yet."
+msgstr ""
+
+#: includes/modules/admin-pages.php:537
+msgid "Manager preview. This does not publish the layout or change its audience."
+msgstr ""
+
+#: includes/modules/branding.php:92
+msgid "An unknown appearance setting was submitted."
+msgstr ""
+
+#: includes/modules/branding.php:148
+msgid "Check the appearance field value, format and allowed range."
+msgstr ""
+
+#: includes/modules/branding.php:201
+msgid "Text and background colors need a contrast ratio of at least 4.5:1. Adjust the palette before saving."
+msgstr ""
+
+#: includes/modules/branding.php:204
+msgid "Choose different dark appearance start and end times."
+msgstr ""
+
+#: includes/modules/branding.php:503
+#: includes/modules/branding.php:655
+msgid "System"
+msgstr ""
+
+#: includes/modules/branding.php:533
+msgid "You cannot change this appearance preference."
+msgstr ""
+
+#: includes/modules/branding.php:538
+msgid "Choose Light, Dark or System."
+msgstr ""
+
+#: includes/modules/branding.php:565
+msgid "Choose an explicit audience."
+msgstr ""
+
+#: includes/modules/branding.php:570
+msgid "Choose roles and users from the audience controls."
+msgstr ""
+
+#: includes/modules/branding.php:578
+msgid "Choose an existing user account."
+msgstr ""
+
+#: includes/modules/branding.php:584
+msgid "Choose valid existing roles."
+msgstr ""
+
+#: includes/modules/branding.php:619
+msgid "When All authenticated users is off, any selected role matches. If roles and users are both selected, both lists must match. An empty constrained audience matches nobody."
+msgstr ""
+
+#: includes/modules/branding.php:648
+msgid "Choose Image"
+msgstr ""
+
+#: includes/modules/branding.php:648
+msgid "Remove Image"
+msgstr ""
+
+#: includes/modules/branding.php:651
+msgid "Workspace"
+msgstr ""
+
+#: includes/modules/branding.php:652
+msgid "Slate"
+msgstr ""
+
+#: includes/modules/branding.php:653
+msgid "High Contrast"
+msgstr ""
+
+#: includes/modules/branding.php:656
+msgid "Serif"
+msgstr ""
+
+#: includes/modules/branding.php:657
+msgid "Monospace"
+msgstr ""
+
+#: includes/modules/branding.php:660
+msgid "Scheduled"
+msgstr ""
+
+#: includes/modules/branding.php:661
+msgid "User choice"
+msgstr ""
+
+#: includes/modules/branding.php:662
+msgid "Centered"
+msgstr ""
+
+#: includes/modules/branding.php:663
+msgid "Split"
+msgstr ""
+
+#: includes/modules/branding.php:664
+msgid "Login page"
+msgstr ""
+
+#: includes/modules/branding.php:665
+msgid "Site home"
+msgstr ""
+
+#: includes/modules/code.php:77
+msgid "Use CSS rules without HTML tags, imports or executable legacy declarations."
+msgstr ""
+
+#: includes/modules/code.php:108
+msgid "Check the CSS opening and closing braces."
+msgstr ""
+
+#: includes/modules/code.php:120
+msgid "Use ordinary selectors and optional @media/@supports groups. Global rules and CSS nesting are not supported."
+msgstr ""
+
+#: includes/modules/code.php:125
+msgid "Check the CSS selector list."
+msgstr ""
+
+#: includes/modules/code.php:136
+msgid "Complete each CSS rule and close its quotes and braces."
+msgstr ""
+
+#: includes/modules/code.php:152
+msgid "Saving or activating custom code requires both settings management and unfiltered HTML permission."
+msgstr ""
+
+#: includes/modules/code.php:161
+msgid "Choose an explicit custom-code On or Off value."
+msgstr ""
+
+#: includes/modules/code.php:169
+msgid "Use at most 50 explicitly scoped code entries."
+msgstr ""
+
+#: includes/modules/code.php:174
+msgid "Choose an explicit scope and supply raw CSS/JavaScript without HTML script tags."
+msgstr ""
+
+#: includes/modules/code.php:180
+msgid "Choose an existing owned record and a valid saved widget identity."
+msgstr ""
+
+#: includes/modules/code.php:197
+msgid "The selected owned record or widget is unavailable."
+msgstr ""
+
+#: includes/modules/code.php:208
+msgid "Choose explicit CSS and JavaScript enablement."
+msgstr ""
+
+#: includes/modules/code.php:224
+msgid "An unknown custom-code field was submitted."
+msgstr ""
+
+#: includes/modules/code.php:239
+msgid "SVG icons require trusted author permission and plain geometric markup without scripts or external references."
+msgstr ""
+
+#: includes/modules/code.php:247
+msgid "Supply a complete SVG icon."
+msgstr ""
+
+#: includes/modules/code.php:263
+msgid "ClientHarbor retained custom code but stopped executing it because its saved author or the current site policy no longer permits it. Review Custom Code in Advanced."
+msgstr ""
+
+#: includes/modules/code.php:351
+msgid "Trusted code is disabled by default. Each entry has an explicit surface; saved-author permission and current site policy are checked again before execution."
+msgstr ""
+
+#: includes/modules/code.php:353
+msgid "Your current account cannot save or activate executable code. Existing code is retained."
+msgstr ""
+
+#: includes/modules/code.php:357
+msgid "Enable custom code"
+msgstr ""
+
+#: includes/modules/code.php:362
+msgid "Add Code Entry"
+msgstr ""
+
+#: includes/modules/code.php:364
+msgid "Preview Code in New Tab"
+msgstr ""
+
+#: includes/modules/code.php:391
+msgid "Scoped code entry"
+msgstr ""
+
+#: includes/modules/code.php:393
+msgid "Surface"
+msgstr ""
+
+#: includes/modules/code.php:394
+msgid "Owned record ID"
+msgstr ""
+
+#: includes/modules/code.php:395
+msgid "Saved widget ID"
+msgstr ""
+
+#: includes/modules/code.php:402
+msgid "Admin"
+msgstr ""
+
+#: includes/modules/code.php:403
+msgid "Login"
+msgstr ""
+
+#: includes/modules/code.php:404
+msgid "Owned Page"
+msgstr ""
+
+#: includes/modules/code.php:405
+msgid "Widget"
+msgstr ""
+
+#: includes/modules/code.php:416
+msgid "CSS"
+msgstr ""
+
+#: includes/modules/code.php:417
+msgid "JavaScript"
+msgstr ""
+
+#: includes/modules/code.php:424
+msgid "Remove Entry"
+msgstr ""
+
+#: includes/modules/code.php:450
+msgid "You cannot preview executable code."
+msgstr ""
+
+#: includes/modules/code.php:461
+msgid "Unsaved Custom Code Preview"
+msgstr ""
+
+#: includes/modules/code.php:461
+msgid "Illustrative author preview. No settings were saved. The root parameter helps select this sample; trusted JavaScript has access to this entire document."
+msgstr ""
+
+#: includes/modules/code.php:464
+msgid "Sample content"
+msgstr ""
+
+#: includes/modules/code.php:464
+msgid "Use :scope for the root CSS selector or root for the JavaScript container parameter."
+msgstr ""
+
+#: includes/modules/code.php:464
+msgid "Sample Action"
+msgstr ""
+
+#: includes/modules/dashboard.php:57
+msgid "Create a focused start screen, choose its audience, then activate it."
+msgstr ""
+
+#: includes/modules/dashboard.php:58
+#: includes/modules/demos.php:373
+#: includes/modules/help.php:44
+#: includes/modules/portability.php:19
+#: includes/modules/tools.php:309
+#: assets/branding/editor.js:67
+msgid "Dashboard"
+msgstr ""
+
+#: includes/modules/dashboard.php:61
+#: includes/modules/productivity.php:523
+#: includes/modules/productivity.php:536
+msgid "Edit"
+msgstr ""
+
+#: includes/modules/dashboard.php:64
+msgid "No dashboards yet. Create your first dashboard below."
+msgstr ""
+
+#: includes/modules/dashboard.php:67
+msgid "Edit Dashboard"
+msgstr ""
+
+#: includes/modules/dashboard.php:67
+msgid "Add Dashboard"
+msgstr ""
+
+#: includes/modules/dashboard.php:81
+msgid "Selected roles and users must both match when both groups are selected. Leave a new dashboard inactive until its audience is ready."
+msgstr ""
+
+#: includes/modules/dashboard.php:82
+msgid "Activate dashboard replacement"
+msgstr ""
+
+#: includes/modules/dashboard.php:83
+msgid "Assignment priority"
+msgstr ""
+
+#: includes/modules/dashboard.php:83
+msgid "Lower numbers match first."
+msgstr ""
+
+#: includes/modules/dashboard.php:85
+msgid "Widgets"
+msgstr ""
+
+#: includes/modules/dashboard.php:97
+msgid "Add Widget"
+msgstr ""
+
+#: includes/modules/dashboard.php:99
+msgid "Save Dashboard"
+msgstr ""
+
+#: includes/modules/dashboard.php:136
+msgid "You cannot change dashboards."
+msgstr ""
+
+#: includes/modules/dashboard.php:141
+msgid "Invalid dashboard submission."
+msgstr ""
+
+#: includes/modules/dashboard.php:149
+msgid "The dashboard form was incomplete. Reload and submit it again."
+msgstr ""
+
+#: includes/modules/dashboard.php:152
+msgid "Choose a valid dashboard content mode."
+msgstr ""
+
+#: includes/modules/dashboard.php:162
+msgid "Choose valid audience accounts."
+msgstr ""
+
+#: includes/modules/dashboard.php:217
+msgid "Your Workspace"
+msgstr ""
+
+#: includes/modules/dashboard.php:259
+msgid "Some trusted widget content is inactive because its saved author no longer has the required permissions. Its source is retained. Review and save it with an authorized account before re-enabling it."
+msgstr ""
+
+#: includes/modules/dashboard.php:263
+msgid "Layout and Editor"
+msgstr ""
+
+#: includes/modules/dashboard.php:263
+msgid "Content mode"
+msgstr ""
+
+#: includes/modules/dashboard.php:265
+msgid "Dashboard widgets"
+msgstr ""
+
+#: includes/modules/dashboard.php:270
+msgid "Desktop columns"
+msgstr ""
+
+#: includes/modules/dashboard.php:275
+msgid "Force the agency widget order (otherwise preserve each account’s personal order)"
+msgstr ""
+
+#: includes/modules/dashboard.php:276
+msgid "Use the available dashboard width"
+msgstr ""
+
+#: includes/modules/dashboard.php:277
+msgid "Hide the workspace heading"
+msgstr ""
+
+#: includes/modules/dashboard.php:278
+msgid "Hide dismissible informational notices on this dashboard"
+msgstr ""
+
+#: includes/modules/dashboard.php:281
+msgid "Workspace spacing (0–100 pixels)"
+msgstr ""
+
+#: includes/modules/dashboard.php:283
+msgid "Preview Dashboard"
+msgstr ""
+
+#: includes/modules/dashboard.php:291
+msgid "Elementor is unavailable. Source and settings are retained."
+msgstr ""
+
+#: includes/modules/dashboard.php:295
+msgid "Save the dashboard before opening its selected editor or preview."
+msgstr ""
+
+#: includes/modules/dashboard.php:295
+msgid "Start from an existing editor layout"
+msgstr ""
+
+#: includes/modules/dashboard.php:295
+msgid "Start without copying"
+msgstr ""
+
+#: includes/modules/dashboard.php:300
+msgid "A copied layout creates a new inactive dashboard and preserves its selected editor source."
+msgstr ""
+
+#: includes/modules/dashboard.php:425
+msgid "Your widget order was saved."
+msgstr ""
+
+#: includes/modules/dashboard.php:426
+msgid "The change could not be saved. Reload and try again."
+msgstr ""
+
+#: includes/modules/dashboard.php:427
+msgid "Close video"
+msgstr ""
+
+#: includes/modules/dashboard.php:428
+msgid "Choose local media"
+msgstr ""
+
+#: includes/modules/dashboard.php:429
+msgid "Use this media"
+msgstr ""
+
+#: includes/modules/dashboard.php:430
+#: includes/modules/widgets.php:545
+msgid "Drag widget"
+msgstr ""
+
+#: includes/modules/data.php:21
+msgid "Choose a supported data retention setting."
+msgstr ""
+
+#: includes/modules/data.php:28
+msgid "Choose whether to delete ClientHarbor data when uninstalling."
+msgstr ""
+
+#: includes/modules/data.php:47
+msgid "Data Retention"
+msgstr ""
+
+#: includes/modules/data.php:48
+msgid "Deactivating ClientHarbor always keeps your settings and content. By default, deleting the plugin also keeps its data so you can reinstall it."
+msgstr ""
+
+#: includes/modules/data.php:51
+msgid "Delete ClientHarbor data when uninstalling"
+msgstr ""
+
+#: includes/modules/data.php:52
+msgid "Enable this only if you want deleting the plugin to permanently remove its owned settings, dashboards, admin pages and other saved ClientHarbor data. This choice does not delete WordPress accounts or media."
+msgstr ""
+
+#: includes/modules/data.php:53
+msgid "Save Data Retention"
+msgstr ""
+
+#: includes/modules/data.php:82
+msgid "Custom Dashboards"
+msgstr ""
+
+#: includes/modules/data.php:82
+msgid "Show assigned dashboards. Turning this off restores the ordinary WordPress dashboard."
+msgstr ""
+
+#: includes/modules/data.php:83
+msgid "Show active admin pages to their assigned audiences."
+msgstr ""
+
+#: includes/modules/data.php:84
+msgid "Apply saved menu presentation and destination restrictions."
+msgstr ""
+
+#: includes/modules/data.php:85
+msgid "Apply saved toolbar links and visibility choices."
+msgstr ""
+
+#: includes/modules/data.php:86
+msgid "Admin Branding"
+msgstr ""
+
+#: includes/modules/data.php:86
+msgid "Apply saved admin appearance to its selected audience."
+msgstr ""
+
+#: includes/modules/data.php:87
+msgid "Login Page"
+msgstr ""
+
+#: includes/modules/data.php:87
+msgid "Apply saved appearance to native login and password recovery."
+msgstr ""
+
+#: includes/modules/data.php:88
+msgid "Redirects & Login Address"
+msgstr ""
+
+#: includes/modules/data.php:88
+msgid "Use saved login destinations and the optional custom login address."
+msgstr ""
+
+#: includes/modules/data.php:89
+msgid "Help & Getting Started"
+msgstr ""
+
+#: includes/modules/data.php:89
+msgid "Show saved guidance and eligible Getting Started links."
+msgstr ""
+
+#: includes/modules/data.php:90
+msgid "Support Form"
+msgstr ""
+
+#: includes/modules/data.php:90
+msgid "Allow support requests from eligible dashboard and admin-page forms."
+msgstr ""
+
+#: includes/modules/data.php:91
+msgid "Email Appearance"
+msgstr ""
+
+#: includes/modules/data.php:91
+msgid "Wrap eligible site messages in the saved email layout."
+msgstr ""
+
+#: includes/modules/data.php:92
+msgid "SMTP Delivery"
+msgstr ""
+
+#: includes/modules/data.php:92
+msgid "Send site mail through the configured SendGrid account."
+msgstr ""
+
+#: includes/modules/data.php:93
+msgid "Mail History"
+msgstr ""
+
+#: includes/modules/data.php:93
+msgid "Record private outbound mail history under the saved retention policy."
+msgstr ""
+
+#: includes/modules/data.php:94
+msgid "Apply selected editing and list-view changes."
+msgstr ""
+
+#: includes/modules/data.php:95
+msgid "Text Replacement"
+msgstr ""
+
+#: includes/modules/data.php:95
+msgid "Apply saved exact label replacements on selected admin screens."
+msgstr ""
+
+#: includes/modules/data.php:96
+msgid "Admin Search"
+msgstr ""
+
+#: includes/modules/data.php:96
+msgid "Find currently permitted destinations and optional personal recents."
+msgstr ""
+
+#: includes/modules/data.php:97
+msgid "Run selected saved code only while its author remains authorized."
+msgstr ""
+
+#: includes/modules/data.php:112
+#: includes/modules/data.php:151
+#: includes/modules/data.php:153
+msgid "You cannot change these features."
+msgstr ""
+
+#: includes/modules/data.php:116
+msgid "Choose an available feature and explicit on or off state."
+msgstr ""
+
+#: includes/modules/data.php:120
+msgid "This feature is unavailable. Its saved settings were retained."
+msgstr ""
+
+#: includes/modules/data.php:123
+msgid "This feature changed in another request. Reload before changing it again."
+msgstr ""
+
+#: includes/modules/data.php:129
+msgid "Enabled. Saved audience rules and individual options still apply."
+msgstr ""
+
+#: includes/modules/data.php:129
+msgid "Disabled. Saved content and configuration were retained."
+msgstr ""
+
+#: includes/modules/data.php:131
+msgid "Enabled, but sending requires a SendGrid API key and sender setup. Configure SMTP before sending mail."
+msgstr ""
+
+#: includes/modules/data.php:134
+msgid "Enabled. Enable an assigned dashboard or admin page to make its support form available."
+msgstr ""
+
+#: includes/modules/data.php:159
+#: includes/modules/data.php:161
+msgid "This request expired. Reload and try again."
+msgstr ""
+
+#: includes/modules/data.php:166
+msgid "The request was incomplete. Reload and try again."
+msgstr ""
+
+#: includes/modules/demos.php:22
+msgid "Welcome to your workspace"
+msgstr ""
+
+#: includes/modules/demos.php:23
+msgid "Start by reviewing your profile. Your agency can add the dashboard, shortcuts and guidance that fit your responsibilities."
+msgstr ""
+
+#: includes/modules/demos.php:24
+msgid "Review your profile"
+msgstr ""
+
+#: includes/modules/demos.php:25
+msgid "Contact your agency"
+msgstr ""
+
+#: includes/modules/demos.php:26
+msgid "Describe the task you need help with and include the page or setting involved. Your agency must configure the support recipient before this example is activated."
+msgstr ""
+
+#: includes/modules/demos.php:32
+msgid "Demo – Client Welcome"
+msgstr ""
+
+#: includes/modules/demos.php:38
+msgid "Start here"
+msgstr ""
+
+#: includes/modules/demos.php:39
+msgid "Welcome to your client workspace. Review your profile and use the guidance your agency provides."
+msgstr ""
+
+#: includes/modules/demos.php:45
+msgid "Your profile"
+msgstr ""
+
+#: includes/modules/demos.php:54
+msgid "Demo – Publishing Shortcuts"
+msgstr ""
+
+#: includes/modules/demos.php:60
+msgid "Prepare your next update"
+msgstr ""
+
+#: includes/modules/demos.php:61
+msgid "Review existing posts before publishing an update. Choose an audience with the WordPress publishing permissions required by the shortcut."
+msgstr ""
+
+#: includes/modules/demos.php:67
+msgid "Review posts"
+msgstr ""
+
+#: includes/modules/demos.php:76
+msgid "Demo – Getting Started"
+msgstr ""
+
+#: includes/modules/demos.php:84
+msgid "Demo – Contact Your Agency"
+msgstr ""
+
+#: includes/modules/demos.php:122
+msgid "More than one workspace item claims this example. No item will be overwritten."
+msgstr ""
+
+#: includes/modules/demos.php:126
+msgid "This example slug belongs to another workspace item. That item will be preserved."
+msgstr ""
+
+#: includes/modules/demos.php:130
+msgid "An unrelated record uses this example slug. It will be preserved."
+msgstr ""
+
+#: includes/modules/demos.php:136
+msgid "This example has a changed slug. It will be preserved rather than reset or removed."
+msgstr ""
+
+#: includes/modules/demos.php:139
+msgid "Example ownership could not be verified."
+msgstr ""
+
+#: includes/modules/demos.php:153
+msgid "Choose an authorized example operation."
+msgstr ""
+
+#: includes/modules/demos.php:165
+msgid "Not installed."
+msgstr ""
+
+#: includes/modules/demos.php:165
+msgid "Create as an inactive example."
+msgstr ""
+
+#: includes/modules/demos.php:171
+msgid "Already removed."
+msgstr ""
+
+#: includes/modules/demos.php:173
+msgid "The removed example has unexpected active state. It will not be restored automatically."
+msgstr ""
+
+#: includes/modules/demos.php:176
+msgid "Restore the owned example with inactive defaults."
+msgstr ""
+
+#: includes/modules/demos.php:179
+msgid "Already installed; existing edits are preserved."
+msgstr ""
+
+#: includes/modules/demos.php:182
+msgid "Replace only this owned example with inactive defaults."
+msgstr ""
+
+#: includes/modules/demos.php:182
+msgid "Deactivate and move only this owned example to Trash."
+msgstr ""
+
+#: includes/modules/demos.php:208
+msgid "Example setup requires the native editor and widget validators. No examples were changed."
+msgstr ""
+
+#: includes/modules/demos.php:235
+msgid "An example changed after validation. Its operation was skipped."
+msgstr ""
+
+#: includes/modules/demos.php:256
+msgid "The removed example changed state. It was not restored."
+msgstr ""
+
+#: includes/modules/demos.php:266
+msgid "The removed example content could not be validated for restoration."
+msgstr ""
+
+#: includes/modules/demos.php:277
+msgid "The owned example could not be restored from Trash."
+msgstr ""
+
+#: includes/modules/demos.php:290
+msgid "The example could not be identified safely after saving. The saved item remains inactive."
+msgstr ""
+
+#: includes/modules/demos.php:306
+msgid "You cannot change ClientHarbor examples."
+msgstr ""
+
+#: includes/modules/demos.php:312
+msgid "Confirm the example operation before continuing."
+msgstr ""
+
+#. translators: 1: created count, 2: restored count, 3: reset count, 4: removed count, 5: skipped count, 6: failure count.
+#: includes/modules/demos.php:320
+#, php-format
+msgid "Examples: %1$d created, %2$d restored, %3$d reset, %4$d removed, %5$d skipped, %6$d failed. Installed and reset examples are inactive."
+msgstr ""
+
+#: includes/modules/demos.php:350
+msgid "Install Missing Examples"
+msgstr ""
+
+#: includes/modules/demos.php:351
+msgid "Reset Owned Examples"
+msgstr ""
+
+#: includes/modules/demos.php:352
+msgid "Remove Owned Examples"
+msgstr ""
+
+#: includes/modules/demos.php:356
+msgid "Four inactive examples"
+msgstr ""
+
+#: includes/modules/demos.php:357
+msgid "Explore two dashboards and two admin pages in the existing editors. Newly installed, restored or reset examples are inactive with no assigned audience. Setup never replaces a client workspace or sends email. Choose the audience and activate an example yourself when it is ready."
+msgstr ""
+
+#. translators: 1: examples to create, 2: examples to restore, 3: examples to skip.
+#: includes/modules/demos.php:363
+#, php-format
+msgid "Install preview: %1$d to create, %2$d to restore, %3$d to skip."
+msgstr ""
+
+#: includes/modules/demos.php:371
+msgid "Example"
+msgstr ""
+
+#: includes/modules/demos.php:371
+#: includes/modules/tools.php:307
+#: includes/modules/widgets.php:550
+msgid "Type"
+msgstr ""
+
+#: includes/modules/demos.php:371
+msgid "Install preview"
+msgstr ""
+
+#: includes/modules/demos.php:373
+#: includes/modules/tools.php:309
+msgid "Admin Page"
+msgstr ""
+
+#: includes/modules/demos.php:376
+msgid "Install preserves existing edits. Reset replaces only owned examples with their starting content. Remove deactivates those examples and moves them to Trash. Renamed examples and unrelated workspace items are preserved."
+msgstr ""
+
+#: includes/modules/demos.php:381
+msgid "Replace only the owned examples with inactive defaults."
+msgstr ""
+
+#: includes/modules/demos.php:381
+msgid "Remove only the exact owned examples."
+msgstr ""
+
+#: includes/modules/demos.php:381
+msgid "Install or restore missing owned examples as inactive."
+msgstr ""
+
+#: includes/modules/editor.php:181
+msgid "This layout contains unsupported HTML. Use the supported editor controls and save again."
+msgstr ""
+
+#: includes/modules/editor.php:187
+msgid "Use supported content blocks. Forms must use the ClientHarbor support form block."
+msgstr ""
+
+#: includes/modules/editor.php:191
+msgid "Interactive directives and executable HTML attributes are not supported in native layouts."
+msgstr ""
+
+#: includes/modules/editor.php:197
+msgid "Choose images and video from this site’s Media Library and use a valid link destination."
+msgstr ""
+
+#: includes/modules/editor.php:205
+msgid "Choose responsive images from this site's Media Library."
+msgstr ""
+
+#: includes/modules/editor.php:210
+msgid "Use a linked Button block. Image lightboxes are not enabled for these layouts."
+msgstr ""
+
+#: includes/modules/editor.php:213
+msgid "Use local video with controls, metadata preload, and autoplay and loop turned off."
+msgstr ""
+
+#: includes/modules/editor.php:216
+msgid "Layout headings must use levels 2 through 6."
+msgstr ""
+
+#: includes/modules/editor.php:363
+msgid "Keep this layout within 500 blocks and 20 nested levels."
+msgstr ""
+
+#: includes/modules/editor.php:367
+msgid "Add text inside a supported block rather than outside the block structure."
+msgstr ""
+
+#: includes/modules/editor.php:371
+msgid "This layout contains a block that is not available in ClientHarbor. Replace it with a supported block."
+msgstr ""
+
+#: includes/modules/editor.php:385
+msgid "Keep buttons, columns and list items inside their matching parent blocks."
+msgstr ""
+
+#: includes/modules/editor.php:390
+msgid "This block contains an unsupported attribute or source reference."
+msgstr ""
+
+#: includes/modules/editor.php:394
+msgid "A block setting has an invalid value. Reopen its controls and correct it before saving."
+msgstr ""
+
+#: includes/modules/editor.php:399
+msgid "This block uses a setting outside the supported layout behavior."
+msgstr ""
+
+#: includes/modules/editor.php:402
+msgid "Only [clientharbor_support_form] without attributes is supported here."
+msgstr ""
+
+#: includes/modules/editor.php:431
+msgid "Choose an owned dashboard or admin page."
+msgstr ""
+
+#: includes/modules/editor.php:434
+msgid "Keep this layout source below 500 KB."
+msgstr ""
+
+#: includes/modules/editor.php:460
+msgid "You cannot edit these private layouts."
+msgstr ""
+
+#: includes/modules/editor.php:498
+msgid "Save the original supported layout source."
+msgstr ""
+
+#: includes/modules/editor.php:739
+msgid "Copy a saved layout into a new inactive dashboard or admin page."
+msgstr ""
+
+#: includes/modules/editor.php:743
+msgid "Choose a saved WordPress or Elementor layout to reuse."
+msgstr ""
+
+#: includes/modules/email-wrapper.php:75
+msgid "The email markup must be text within 64 KB."
+msgstr ""
+
+#: includes/modules/email-wrapper.php:79
+msgid "Include the {{message}} token exactly once in the email body."
+msgstr ""
+
+#: includes/modules/email-wrapper.php:174
+msgid "You cannot preview email templates."
+msgstr ""
+
+#: includes/modules/email-wrapper.php:185
+msgid "Sample client message"
+msgstr ""
+
+#: includes/modules/email-wrapper.php:185
+msgid "This is a preview of unsaved changes. It does not send an email. Your real message content will appear here."
+msgstr ""
+
+#: includes/modules/email-wrapper.php:197
+msgid "You cannot reset email appearance."
+msgstr ""
+
+#: includes/modules/email-wrapper.php:201
+msgid "Confirm restoring only the original email layout."
+msgstr ""
+
+#: includes/modules/help.php:45
+#: includes/modules/navigation.php:1101
+msgid "Posts"
+msgstr ""
+
+#: includes/modules/help.php:46
+#: includes/modules/navigation.php:1102
+msgid "Pages"
+msgstr ""
+
+#: includes/modules/help.php:47
+#: includes/modules/navigation.php:1103
+msgid "Profile"
+msgstr ""
+
+#: includes/modules/help.php:48
+#: includes/modules/navigation.php:1104
+msgid "Plugins"
+msgstr ""
+
+#: includes/modules/help.php:49
+msgid "ClientHarbor pages"
+msgstr ""
+
+#: includes/modules/help.php:64
+msgid "Use no more than twenty entries in each help group."
+msgstr ""
+
+#: includes/modules/help.php:69
+msgid "A help entry is invalid."
+msgstr ""
+
+#: includes/modules/help.php:82
+msgid "Help titles and content must be text."
+msgstr ""
+
+#: includes/modules/help.php:90
+msgid "Give each help entry a short title and content within the supported size."
+msgstr ""
+
+#: includes/modules/help.php:97
+msgid "Choose supported admin destinations for each help entry."
+msgstr ""
+
+#: includes/modules/help.php:103
+#: includes/modules/help.php:111
+msgid "Enter a valid expiry date in site time."
+msgstr ""
+
+#: includes/modules/help.php:117
+msgid "Choose a valid dismissal setting."
+msgstr ""
+
+#: includes/modules/help.php:122
+msgid "Help entries must have distinct identities."
+msgstr ""
+
+#: includes/modules/help.php:142
+msgid "The help entries are invalid."
+msgstr ""
+
+#: includes/modules/help.php:178
+msgid "Choose an existing ClientHarbor admin page for client guidance."
+msgstr ""
+
+#: includes/modules/help.php:281
+msgid "Dismiss this tip"
+msgstr ""
+
+#: includes/modules/help.php:301
+msgid "You cannot dismiss this tip."
+msgstr ""
+
+#: includes/modules/help.php:319
+msgid "You cannot reset client guidance."
+msgstr ""
+
+#: includes/modules/help.php:324
+msgid "Choose an existing account and confirm resetting only its dismissed help tips."
+msgstr ""
+
+#: includes/modules/help.php:342
+msgid "This guidance is unavailable."
+msgstr ""
+
+#: includes/modules/help.php:357
+#: includes/modules/support.php:244
+msgid "Admin pages are disabled."
+msgstr ""
+
+#: includes/modules/help.php:368
+msgid "No guidance page is available."
+msgstr ""
+
+#: includes/modules/help.php:375
+msgid "The guidance page is unavailable to this account."
+msgstr ""
+
+#: includes/modules/help.php:405
+msgid "Getting started"
+msgstr ""
+
+#: includes/modules/help.php:415
+msgid "Open your help page"
+msgstr ""
+
+#: includes/modules/login.php:70
+msgid "Choose readable form text and an input border with enough contrast against the form background."
+msgstr ""
+
+#: includes/modules/mail-log.php:62
+msgid "ClientHarbor mail history"
+msgstr ""
+
+#: includes/modules/mail-log.php:260
+msgid "Select valid ClientHarbor mail records before exporting or deleting."
+msgstr ""
+
+#: includes/modules/mail-log.php:296
+msgid "You cannot manage mail history."
+msgstr ""
+
+#: includes/modules/mail-log.php:302
+msgid "Choose a supported mail history operation."
+msgstr ""
+
+#: includes/modules/mail-log.php:310
+msgid "Confirm that you want to clear only ClientHarbor mail history."
+msgstr ""
+
+#: includes/modules/mail-log.php:319
+msgid "Date UTC"
+msgstr ""
+
+#: includes/modules/mail-log.php:319
+#: includes/modules/support.php:298
+#: includes/modules/support.php:442
+msgid "Subject"
+msgstr ""
+
+#: includes/modules/mail-log.php:319
+msgid "Error code"
+msgstr ""
+
+#: includes/modules/mail-log.php:319
+msgid "Message detail"
+msgstr ""
+
+#: includes/modules/navigation.php:61
+msgid "Choose an existing audience."
+msgstr ""
+
+#: includes/modules/navigation.php:67
+msgid "Choose valid audience values."
+msgstr ""
+
+#: includes/modules/navigation.php:82
+msgid "Choose an existing account."
+msgstr ""
+
+#: includes/modules/navigation.php:315
+msgid "An unsupported navigation setting was submitted."
+msgstr ""
+
+#: includes/modules/navigation.php:333
+msgid "Choose valid existing roles and exception accounts."
+msgstr ""
+
+#: includes/modules/navigation.php:345
+msgid "Choose a supported menu display option."
+msgstr ""
+
+#: includes/modules/navigation.php:349
+msgid "Use no more than two hundred menu entries."
+msgstr ""
+
+#: includes/modules/navigation.php:356
+msgid "A menu entry is invalid."
+msgstr ""
+
+#: includes/modules/navigation.php:360
+msgid "A menu entry contains an unsupported field."
+msgstr ""
+
+#: includes/modules/navigation.php:365
+msgid "Menu labels, destinations and content must be text."
+msgstr ""
+
+#: includes/modules/navigation.php:373
+msgid "Each menu entry needs a distinct identity and valid behavior."
+msgstr ""
+
+#: includes/modules/navigation.php:376
+msgid "The original registered menu identity is invalid."
+msgstr ""
+
+#: includes/modules/navigation.php:379
+msgid "Use a menu order between -10000 and 10000."
+msgstr ""
+
+#: includes/modules/navigation.php:385
+msgid "Choose a valid audience, icon and menu color."
+msgstr ""
+
+#: includes/modules/navigation.php:395
+msgid "Enter a complete HTTP or HTTPS destination."
+msgstr ""
+
+#: includes/modules/navigation.php:404
+msgid "Choose a top-level parent. Admin menus support one level of children."
+msgstr ""
+
+#: includes/modules/navigation.php:812
+msgid "You cannot access this admin destination."
+msgstr ""
+
+#: includes/modules/navigation.php:814
+msgid "This admin destination is unavailable for your account."
+msgstr ""
+
+#: includes/modules/navigation.php:829
+#: includes/modules/search.php:131
+msgid "This destination is unavailable."
+msgstr ""
+
+#: includes/modules/navigation.php:837
+msgid "Open destination in a new tab"
+msgstr ""
+
+#: includes/modules/navigation.php:839
+msgid "If the destination refuses embedding, use the link above."
+msgstr ""
+
+#: includes/modules/navigation.php:975
+msgid "Choose All authenticated accounts, or existing roles and accounts. When both lists are selected, an account must match both."
+msgstr ""
+
+#: includes/modules/navigation.php:976
+msgid "All authenticated accounts"
+msgstr ""
+
+#: includes/modules/navigation.php:985
+msgid "Existing roles"
+msgstr ""
+
+#: includes/modules/navigation.php:986
+msgid "Existing accounts"
+msgstr ""
+
+#: includes/modules/navigation.php:1001
+msgid "New Menu Entry"
+msgstr ""
+
+#: includes/modules/navigation.php:1012
+msgid "Link"
+msgstr ""
+
+#: includes/modules/navigation.php:1013
+msgid "Framed Destination"
+msgstr ""
+
+#: includes/modules/navigation.php:1014
+msgid "Embedded Content"
+msgstr ""
+
+#: includes/modules/navigation.php:1015
+msgid "Section Label"
+msgstr ""
+
+#: includes/modules/navigation.php:1016
+msgid "Separator"
+msgstr ""
+
+#: includes/modules/navigation.php:1018
+msgid "Entry type"
+msgstr ""
+
+#: includes/modules/navigation.php:1021
+msgid "Menu label (blank keeps the native label)"
+msgstr ""
+
+#: includes/modules/navigation.php:1026
+msgid "Show"
+msgstr ""
+
+#: includes/modules/navigation.php:1027
+msgid "Hide only — direct access stays available"
+msgstr ""
+
+#: includes/modules/navigation.php:1028
+msgid "Deny this admin destination"
+msgstr ""
+
+#: includes/modules/navigation.php:1030
+msgid "Visibility and access"
+msgstr ""
+
+#: includes/modules/navigation.php:1032
+msgid "Placement (choose top level to promote a child)"
+msgstr ""
+
+#: includes/modules/navigation.php:1033
+msgid "Menu order"
+msgstr ""
+
+#: includes/modules/navigation.php:1034
+msgid "Destination URL for a custom link or frame"
+msgstr ""
+
+#: includes/modules/navigation.php:1035
+msgid "Dashicon name"
+msgstr ""
+
+#: includes/modules/navigation.php:1036
+#: includes/modules/navigation.php:1074
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/modules/navigation.php:1037
+msgid "Page heading"
+msgstr ""
+
+#: includes/modules/navigation.php:1038
+msgid "Browser window title"
+msgstr ""
+
+#: includes/modules/navigation.php:1039
+msgid "Optional menu style class"
+msgstr ""
+
+#: includes/modules/navigation.php:1040
+msgid "Optional label color (hex)"
+msgstr ""
+
+#: includes/modules/navigation.php:1041
+msgid "Embedded rich content"
+msgstr ""
+
+#: includes/modules/navigation.php:1053
+msgid "Remove customization"
+msgstr ""
+
+#: includes/modules/navigation.php:1065
+msgid "New Toolbar Link"
+msgstr ""
+
+#: includes/modules/navigation.php:1069
+msgid "Toolbar label"
+msgstr ""
+
+#: includes/modules/navigation.php:1070
+msgid "Parent toolbar item ID (blank for top level)"
+msgstr ""
+
+#: includes/modules/navigation.php:1072
+msgid "Toolbar order"
+msgstr ""
+
+#: includes/modules/navigation.php:1073
+msgid "Hide this toolbar item"
+msgstr ""
+
+#: includes/modules/navigation.php:1088
+msgid "New Text Replacement"
+msgstr ""
+
+#: includes/modules/navigation.php:1090
+msgid "Exact original text"
+msgstr ""
+
+#: includes/modules/navigation.php:1091
+msgid "Replacement text"
+msgstr ""
+
+#: includes/modules/navigation.php:1092
+msgid "Translation domain (default is WordPress core)"
+msgstr ""
+
+#: includes/modules/navigation.php:1093
+msgid "Exact translation context (usually blank)"
+msgstr ""
+
+#: includes/modules/navigation.php:1105
+msgid "ClientHarbor settings"
+msgstr ""
+
+#: includes/modules/navigation.php:1107
+msgid "Admin surface"
+msgstr ""
+
+#: includes/modules/navigation.php:1204
+msgid "Log out"
+msgstr ""
+
+#: includes/modules/navigation.php:1224
+msgid "Admin Menu Preference"
+msgstr ""
+
+#: includes/modules/navigation.php:1224
+msgid "Use the normal menu presentation for my account"
+msgstr ""
+
+#: includes/modules/navigation.php:1224
+msgid "This preference does not override explicitly denied destinations or WordPress permissions."
+msgstr ""
+
+#: includes/modules/personalization.php:55
+msgid "An unsupported dashboard setting was submitted."
+msgstr ""
+
+#: includes/modules/personalization.php:63
+msgid "Choose a responsive breakpoint from 480 to 1200 pixels."
+msgstr ""
+
+#: includes/modules/personalization.php:66
+msgid "Choose a bounded list of registered widgets."
+msgstr ""
+
+#: includes/modules/personalization.php:72
+msgid "Choose valid native widget identities."
+msgstr ""
+
+#: includes/modules/personalization.php:76
+msgid "Choose valid welcome content and placement."
+msgstr ""
+
+#: includes/modules/personalization.php:141
+msgid "Personal ordering is unavailable for this dashboard."
+msgstr ""
+
+#: includes/modules/personalization.php:144
+msgid "This dashboard needs a manager to review its widgets."
+msgstr ""
+
+#: includes/modules/personalization.php:149
+msgid "The widget order is invalid."
+msgstr ""
+
+#: includes/modules/personalization.php:152
+msgid "Reload the dashboard before changing its order."
+msgstr ""
+
+#: includes/modules/personalization.php:159
+msgid "Your widget order could not be saved. Reload and try again."
+msgstr ""
+
+#: includes/modules/personalization.php:238
+#: assets/branding/editor.js:67
+msgid "Welcome"
+msgstr ""
+
+#: includes/modules/personalization.php:240
+msgid "Dismiss welcome"
+msgstr ""
+
+#: includes/modules/personalization.php:255
+msgid "This welcome cannot be dismissed."
+msgstr ""
+
+#: includes/modules/personalization.php:262
+msgid "Your welcome dismissal could not be saved. Reload and try again."
+msgstr ""
+
+#: includes/modules/personalization.php:277
+msgid "Dashboard Organization"
+msgstr ""
+
+#: includes/modules/personalization.php:277
+msgid "These controls apply only to accounts with an active assigned dashboard. Unselected native widgets remain available."
+msgstr ""
+
+#: includes/modules/personalization.php:279
+msgid "Stack dashboard columns below this width (pixels)"
+msgstr ""
+
+#: includes/modules/personalization.php:285
+msgid "currently unavailable"
+msgstr ""
+
+#: includes/modules/personalization.php:287
+msgid "Hide selected registered widgets"
+msgstr ""
+
+#: includes/modules/personalization.php:288
+msgid "Visit the WordPress Dashboard to discover current widget registrations"
+msgstr ""
+
+#: includes/modules/personalization.php:293
+msgid "Retain the native welcome"
+msgstr ""
+
+#: includes/modules/personalization.php:294
+msgid "Hide welcome content"
+msgstr ""
+
+#: includes/modules/personalization.php:295
+msgid "Replace with selected welcome content"
+msgstr ""
+
+#: includes/modules/personalization.php:297
+msgid "Welcome behavior"
+msgstr ""
+
+#: includes/modules/personalization.php:303
+msgid "Configured Getting Started content"
+msgstr ""
+
+#: includes/modules/personalization.php:304
+#: includes/modules/personalization.php:317
+msgid "Welcome rich text"
+msgstr ""
+
+#: includes/modules/personalization.php:306
+msgid "Welcome source"
+msgstr ""
+
+#: includes/modules/personalization.php:312
+msgid "Above the dashboard layout"
+msgstr ""
+
+#: includes/modules/personalization.php:313
+msgid "Within the dashboard layout"
+msgstr ""
+
+#: includes/modules/personalization.php:315
+msgid "Welcome placement"
+msgstr ""
+
+#: includes/modules/personalization.php:318
+msgid "Allow each account to dismiss this welcome"
+msgstr ""
+
+#: includes/modules/personalization.php:320
+msgid "Save Dashboard Organization"
+msgstr ""
+
+#: includes/modules/portability.php:20
+msgid "Admin pages"
+msgstr ""
+
+#: includes/modules/portability.php:21
+msgid "Navigation"
+msgstr ""
+
+#: includes/modules/portability.php:23
+msgid "Search"
+msgstr ""
+
+#: includes/modules/portability.php:24
+msgid "Admin branding"
+msgstr ""
+
+#: includes/modules/portability.php:25
+msgid "Login branding"
+msgstr ""
+
+#: includes/modules/portability.php:26
+msgid "Login and routes"
+msgstr ""
+
+#: includes/modules/portability.php:27
+msgid "Editing controls"
+msgstr ""
+
+#: includes/modules/portability.php:28
+#: includes/modules/tools.php:38
+msgid "Text substitutions"
+msgstr ""
+
+#: includes/modules/portability.php:29
+msgid "Help and onboarding"
+msgstr ""
+
+#: includes/modules/portability.php:30
+msgid "Support form and sender"
+msgstr ""
+
+#: includes/modules/portability.php:31
+msgid "Email appearance"
+msgstr ""
+
+#: includes/modules/portability.php:32
+msgid "SMTP configuration without credential"
+msgstr ""
+
+#: includes/modules/portability.php:33
+msgid "Mail history preferences without history"
+msgstr ""
+
+#: includes/modules/portability.php:34
+msgid "Trusted custom code"
+msgstr ""
+
+#: includes/modules/portability.php:46
+msgid "Use a complete supported ClientHarbor workspace JSON file with valid selected scopes and mappings."
+msgstr ""
+
+#: includes/modules/portability.php:92
+msgid "Unavailable source account"
+msgstr ""
+
+#: includes/modules/portability.php:202
+msgid "You cannot export this workspace."
+msgstr ""
+
+#: includes/modules/portability.php:403
+msgid "An audience role or explicit account mapping is unavailable. Its content stays inactive with an empty audience."
+msgstr ""
+
+#: includes/modules/portability.php:450
+msgid "A media reference is unresolved. Its file reference was cleared and affected content stays inactive."
+msgstr ""
+
+#: includes/modules/portability.php:456
+msgid "An undeclared media reference was cleared. Review the inactive content and choose a local Media Library file."
+msgstr ""
+
+#: includes/modules/portability.php:482
+msgid "A Media Library reference is unresolved. The affected content stays inactive; no file was downloaded."
+msgstr ""
+
+#: includes/modules/portability.php:489
+msgid "A responsive media reference is unresolved. The affected content stays inactive."
+msgstr ""
+
+#: includes/modules/portability.php:521
+msgid "An external builder global-style reference was cleared. The affected layout stays inactive until its local styles are reviewed."
+msgstr ""
+
+#: includes/modules/portability.php:531
+msgid "An owned page or code target is unavailable. Its reference was cleared."
+msgstr ""
+
+#: includes/modules/portability.php:542
+msgid "An image mapping is unavailable. Its image was cleared and affected content stays inactive."
+msgstr ""
+
+#: includes/modules/portability.php:557
+msgid "A navigation exception account is unresolved. Navigation stays disabled until reviewed."
+msgstr ""
+
+#: includes/modules/portability.php:584
+msgid "An undeclared builder image was cleared. Review the inactive content."
+msgstr ""
+
+#: includes/modules/portability.php:693
+msgid "Importing custom code requires settings management, unfiltered HTML permission and a site policy that permits it."
+msgstr ""
+
+#: includes/modules/portability.php:743
+msgid "You cannot import this workspace."
+msgstr ""
+
+#: includes/modules/portability.php:768
+msgid "A selected slug belongs to a trashed workspace item. Restore or rename it before importing."
+msgstr ""
+
+#: includes/modules/portability.php:824
+msgid "An existing slug belongs to a different kind of workspace item."
+msgstr ""
+
+#: includes/modules/portability.php:1041
+msgid "The selected workspace changed after preview. Preview again before importing."
+msgstr ""
+
+#: includes/modules/portability.php:1071
+#: includes/modules/portability.php:1143
+msgid "A workspace writer could not finish the import."
+msgstr ""
+
+#: includes/modules/portability.php:1153
+msgid "Import failed. Every touched workspace value was restored; no selected changes were kept."
+msgstr ""
+
+#: includes/modules/portability.php:1153
+msgid "Import failed. Newer or unavailable values prevented a complete rollback. Newer changes were preserved; review the selected workspace before retrying."
+msgstr ""
+
+#: includes/modules/portability.php:1296
+msgid "You cannot transfer this workspace."
+msgstr ""
+
+#: includes/modules/portability.php:1302
+msgid "The transfer form was incomplete. No workspace values were changed."
+msgstr ""
+
+#: includes/modules/portability.php:1319
+msgid "Preview this import again before applying it."
+msgstr ""
+
+#: includes/modules/portability.php:1323
+msgid "This import preview expired. Preview the JSON again."
+msgstr ""
+
+#. translators: 1: created items, 2: updated items, 3: selected settings, 4: skipped items, 5: unresolved items.
+#: includes/modules/portability.php:1332
+#, php-format
+msgid "Import complete: %1$d created, %2$d updated, %3$d settings groups applied, %4$d skipped, %5$d kept inactive for review."
+msgstr ""
+
+#: includes/modules/portability.php:1344
+msgid "Choose or paste a complete JSON file no larger than 2 MB."
+msgstr ""
+
+#: includes/modules/portability.php:1348
+msgid "The JSON could not be read. No workspace values were changed."
+msgstr ""
+
+#: includes/modules/portability.php:1392
+msgid "The private preview could not be saved. Preview the JSON again before importing."
+msgstr ""
+
+#: includes/modules/portability.php:1397
+msgid "Preview is ready. Review selected scopes, mappings and inactive items before applying."
+msgstr ""
+
+#: includes/modules/portability.php:1415
+msgid "Choose a JSON file no larger than 2 MB."
+msgstr ""
+
+#: includes/modules/portability.php:1416
+msgid "This file could not be read. Paste its JSON instead."
+msgstr ""
+
+#: includes/modules/portability.php:1417
+msgid "JSON loaded locally. Preview it before applying any changes."
+msgstr ""
+
+#: includes/modules/productivity.php:61
+msgid "An unsupported client editing setting was submitted."
+msgstr ""
+
+#: includes/modules/productivity.php:94
+msgid "Choose supported editing controls."
+msgstr ""
+
+#: includes/modules/productivity.php:99
+msgid "Choose valid block and installed-plugin selections."
+msgstr ""
+
+#: includes/modules/productivity.php:103
+msgid "A selected block is no longer registered."
+msgstr ""
+
+#: includes/modules/productivity.php:109
+msgid "A selected installed plugin is unavailable."
+msgstr ""
+
+#: includes/modules/productivity.php:247
+msgid "Thumbnail"
+msgstr ""
+
+#: includes/modules/productivity.php:248
+msgid "Content ID"
+msgstr ""
+
+#: includes/modules/productivity.php:249
+msgid "URL Path"
+msgstr ""
+
+#: includes/modules/productivity.php:275
+msgid "No thumbnail"
+msgstr ""
+
+#: includes/modules/productivity.php:332
+msgid "Term ID"
+msgstr ""
+
+#: includes/modules/productivity.php:363
+msgid "Parent Comment"
+msgstr ""
+
+#: includes/modules/productivity.php:382
+msgid "Top-level comment"
+msgstr ""
+
+#: includes/modules/productivity.php:418
+msgid "Last Login"
+msgstr ""
+
+#: includes/modules/productivity.php:436
+msgid "Not recorded"
+msgstr ""
+
+#: includes/modules/productivity.php:480
+msgid "Client Editing"
+msgstr ""
+
+#: includes/modules/productivity.php:480
+msgid "Simplify selected native editing screens. These choices do not change capabilities or hide errors and security warnings."
+msgstr ""
+
+#: includes/modules/productivity.php:482
+msgid "Enable client editing changes"
+msgstr ""
+
+#: includes/modules/productivity.php:485
+msgid "Keep the normal view for agency managers"
+msgstr ""
+
+#: includes/modules/productivity.php:486
+msgid "Hide screen Help on selected editing screens"
+msgstr ""
+
+#: includes/modules/productivity.php:487
+msgid "Hide Screen Options"
+msgstr ""
+
+#: includes/modules/productivity.php:488
+msgid "Hide the profile color-scheme picker"
+msgstr ""
+
+#: includes/modules/productivity.php:489
+msgid "Hide optional profile biography, website and editor preferences"
+msgstr ""
+
+#: includes/modules/productivity.php:490
+msgid "Hide dismissible information and success notices"
+msgstr ""
+
+#: includes/modules/productivity.php:491
+msgid "Remove the post/page code-editor choice"
+msgstr ""
+
+#: includes/modules/productivity.php:492
+msgid "Use preset post/page editor colors"
+msgstr ""
+
+#: includes/modules/productivity.php:493
+msgid "Show post/page thumbnails"
+msgstr ""
+
+#: includes/modules/productivity.php:494
+msgid "Show post/page Content ID"
+msgstr ""
+
+#: includes/modules/productivity.php:495
+msgid "Show post/page URL Path"
+msgstr ""
+
+#: includes/modules/productivity.php:496
+msgid "Show category/tag Term ID"
+msgstr ""
+
+#: includes/modules/productivity.php:497
+msgid "Show comment parent context"
+msgstr ""
+
+#: includes/modules/productivity.php:498
+msgid "Use editorial status colors on post/page lists"
+msgstr ""
+
+#: includes/modules/productivity.php:499
+msgid "Record selected accounts’ last successful login; show it only to managers"
+msgstr ""
+
+#: includes/modules/productivity.php:500
+msgid "Hide displayed installed-plugin versions"
+msgstr ""
+
+#: includes/modules/productivity.php:501
+msgid "Hide displayed installed-plugin descriptions"
+msgstr ""
+
+#: includes/modules/productivity.php:510
+msgid "Excerpt"
+msgstr ""
+
+#: includes/modules/productivity.php:511
+msgid "Trackbacks"
+msgstr ""
+
+#: includes/modules/productivity.php:512
+msgid "Custom Fields"
+msgstr ""
+
+#: includes/modules/productivity.php:513
+msgid "Discussion"
+msgstr ""
+
+#: includes/modules/productivity.php:514
+msgid "Slug"
+msgstr ""
+
+#: includes/modules/productivity.php:515
+msgid "Author"
+msgstr ""
+
+#: includes/modules/productivity.php:517
+msgid "Hide nonessential metaboxes"
+msgstr ""
+
+#: includes/modules/productivity.php:524
+msgid "Quick Edit"
+msgstr ""
+
+#: includes/modules/productivity.php:525
+#: includes/modules/productivity.php:537
+msgid "Trash"
+msgstr ""
+
+#: includes/modules/productivity.php:526
+msgid "View"
+msgstr ""
+
+#: includes/modules/productivity.php:527
+#: includes/modules/productivity.php:538
+msgid "Restore"
+msgstr ""
+
+#: includes/modules/productivity.php:528
+#: includes/modules/productivity.php:539
+msgid "Delete"
+msgstr ""
+
+#: includes/modules/productivity.php:530
+msgid "Hide post/page row actions"
+msgstr ""
+
+#: includes/modules/productivity.php:541
+msgid "Hide post/page bulk actions"
+msgstr ""
+
+#: includes/modules/productivity.php:547
+msgid "Available post/page blocks (none selected preserves the current choices)"
+msgstr ""
+
+#: includes/modules/productivity.php:552
+msgid "Hide selected installed-plugin rows"
+msgstr ""
+
+#: includes/modules/routes.php:22
+msgid "Choose a valid local destination without spaces or control characters."
+msgstr ""
+
+#: includes/modules/routes.php:31
+msgid "Authentication destinations must stay on this site."
+msgstr ""
+
+#: includes/modules/routes.php:37
+msgid "Choose a destination inside this WordPress site without traversal segments."
+msgstr ""
+
+#: includes/modules/routes.php:42
+msgid "A login destination cannot point back to the login page."
+msgstr ""
+
+#: includes/modules/routes.php:47
+msgid "Choose a landing page rather than an authentication action."
+msgstr ""
+
+#: includes/modules/routes.php:63
+msgid "Use one lowercase login path segment with letters, numbers and single hyphens."
+msgstr ""
+
+#: includes/modules/routes.php:86
+msgid "That login path is reserved or already used. Choose another path."
+msgstr ""
+
+#: includes/modules/routes.php:91
+msgid "That login path is a registered endpoint. Choose another path."
+msgstr ""
+
+#: includes/modules/routes.php:110
+msgid "An unknown routing setting was submitted."
+msgstr ""
+
+#: includes/modules/routes.php:114
+msgid "Choose an explicit routing On or Off value."
+msgstr ""
+
+#: includes/modules/routes.php:125
+msgid "Choose the login page or site home for logged-out admin requests."
+msgstr ""
+
+#: includes/modules/routes.php:133
+msgid "Use at most 50 routing rules."
+msgstr ""
+
+#: includes/modules/routes.php:138
+msgid "Each rule needs a valid event, audience and destination."
+msgstr ""
+
+#: includes/modules/routes.php:142
+msgid "Choose the rule audience."
+msgstr ""
+
+#: includes/modules/routes.php:149
+msgid "Use a priority from 0 to 999 and a valid existing capability name."
+msgstr ""
+
+#: includes/modules/routes.php:159
+msgid "Choose a capability registered for an existing role."
+msgstr ""
+
+#: includes/modules/routes.php:495
+msgid "Routing rule"
+msgstr ""
+
+#: includes/modules/routes.php:495
+msgid "Event"
+msgstr ""
+
+#: includes/modules/routes.php:497
+msgid "After login"
+msgstr ""
+
+#: includes/modules/routes.php:498
+msgid "After first login"
+msgstr ""
+
+#: includes/modules/routes.php:499
+msgid "After logout"
+msgstr ""
+
+#: includes/modules/routes.php:500
+msgid "After registration"
+msgstr ""
+
+#: includes/modules/routes.php:501
+msgid "Admin landing page"
+msgstr ""
+
+#: includes/modules/routes.php:507
+msgid "Local destination URL"
+msgstr ""
+
+#: includes/modules/routes.php:508
+msgid "Priority (lower runs first)"
+msgstr ""
+
+#: includes/modules/routes.php:509
+msgid "Required existing capability (optional)"
+msgstr ""
+
+#: includes/modules/routes.php:514
+msgid "Remove Rule"
+msgstr ""
+
+#: includes/modules/search.php:42
+msgid "An unsupported search setting was submitted."
+msgstr ""
+
+#: includes/modules/search.php:53
+msgid "Choose an audience and one to twenty recent destinations."
+msgstr ""
+
+#: includes/modules/search.php:150
+msgid "Find an admin destination"
+msgstr ""
+
+#: includes/modules/search.php:150
+msgid "Find a page or setting"
+msgstr ""
+
+#: includes/modules/search.php:158
+msgid "No permitted destinations match."
+msgstr ""
+
+#: includes/modules/search.php:160
+msgid "Recent destinations"
+msgstr ""
+
+#: includes/modules/search.php:167
+msgid "Filter the admin menu"
+msgstr ""
+
+#: includes/modules/search.php:183
+msgid "Find Destinations"
+msgstr ""
+
+#: includes/modules/search.php:183
+msgid "Search current permitted menu labels and settings pages. Recent destinations belong only to the current account."
+msgstr ""
+
+#: includes/modules/search.php:185
+msgid "Enable destination search"
+msgstr ""
+
+#: includes/modules/search.php:187
+msgid "Show the visible menu filter"
+msgstr ""
+
+#: includes/modules/search.php:188
+msgid "Remember recent destinations for each account"
+msgstr ""
+
+#: includes/modules/search.php:189
+msgid "Maximum recent destinations"
+msgstr ""
+
+#: includes/modules/smtp.php:56
+msgid "Use authentication and STARTTLS on port 587 or 2525, or implicit TLS on port 465."
+msgstr ""
+
+#: includes/modules/smtp.php:150
+msgid "You cannot change SMTP credentials."
+msgstr ""
+
+#: includes/modules/smtp.php:154
+msgid "The SMTP credential request has invalid fields."
+msgstr ""
+
+#: includes/modules/smtp.php:159
+msgid "The SMTP credential must not contain whitespace or markup."
+msgstr ""
+
+#: includes/modules/smtp.php:165
+msgid "The SMTP credential contains unsupported whitespace or characters."
+msgstr ""
+
+#: includes/modules/smtp.php:181
+msgid "You cannot send SMTP tests."
+msgstr ""
+
+#: includes/modules/smtp.php:185
+msgid "Enter an email address without line breaks."
+msgstr ""
+
+#: includes/modules/smtp.php:190
+msgid "Enable SMTP, configure its credential and enter a valid test recipient."
+msgstr ""
+
+#: includes/modules/smtp.php:192
+msgid "ClientHarbor SMTP test"
+msgstr ""
+
+#: includes/modules/smtp.php:192
+msgid "This test was requested in ClientHarbor settings. A successful handoff does not confirm delivery to the recipient inbox."
+msgstr ""
+
+#: includes/modules/smtp.php:214
+msgid "ClientHarbor needs verified SendGrid SMTP setup for its selected mail transport. Live sending and inbox delivery require configuration and manual review."
+msgstr ""
+
+#: includes/modules/smtp.php:215
+msgid "Review email settings"
+msgstr ""
+
+#: includes/modules/support.php:23
+msgid "An unsupported setting was submitted."
+msgstr ""
+
+#: includes/modules/support.php:28
+msgid "Choose an enabled or disabled state."
+msgstr ""
+
+#: includes/modules/support.php:38
+msgid "Enter a whole number within the displayed range."
+msgstr ""
+
+#: includes/modules/support.php:42
+msgid "A number is outside the allowed range."
+msgstr ""
+
+#: includes/modules/support.php:46
+msgid "Choose one of the available values."
+msgstr ""
+
+#: includes/modules/support.php:50
+msgid "Enter text within the supported size."
+msgstr ""
+
+#: includes/modules/support.php:54
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/modules/support.php:83
+msgid "Choose a valid audience mode."
+msgstr ""
+
+#: includes/modules/support.php:88
+msgid "Choose existing roles and users."
+msgstr ""
+
+#: includes/modules/support.php:142
+msgid "We received your message"
+msgstr ""
+
+#: includes/modules/support.php:143
+msgid "Thank you for contacting us. Your message has been handed to the site mail service. The team will reply separately."
+msgstr ""
+
+#: includes/modules/support.php:186
+msgid "Custom sender identity needs a valid From address."
+msgstr ""
+
+#: includes/modules/support.php:239
+msgid "Custom dashboards are disabled."
+msgstr ""
+
+#: includes/modules/support.php:261
+msgid "The support form is unavailable."
+msgstr ""
+
+#: includes/modules/support.php:292
+#: includes/modules/support.php:434
+msgid "Name"
+msgstr ""
+
+#: includes/modules/support.php:295
+#: includes/modules/support.php:438
+msgid "Email"
+msgstr ""
+
+#: includes/modules/support.php:300
+#: includes/modules/support.php:443
+msgid "Message (required)"
+msgstr ""
+
+#: includes/modules/support.php:301
+msgid "Send message"
+msgstr ""
+
+#: includes/modules/support.php:315
+msgid "The support destination is invalid."
+msgstr ""
+
+#: includes/modules/support.php:322
+msgid "This support form is not available to your account."
+msgstr ""
+
+#: includes/modules/support.php:328
+msgid "The message contains invalid fields."
+msgstr ""
+
+#: includes/modules/support.php:340
+msgid "Check the message fields and try again."
+msgstr ""
+
+#: includes/modules/support.php:342
+msgid "Please wait a moment before sending another message."
+msgstr ""
+
+#: includes/modules/support.php:345
+msgid "Client support request"
+msgstr ""
+
+#: includes/modules/support.php:348
+msgid "Your message was accepted by the site mail service. Inbox delivery has not been confirmed."
+msgstr ""
+
+#: includes/modules/support.php:348
+msgid "The mail service could not accept your message. Please try again later."
+msgstr ""
+
+#: includes/modules/support.php:426
+msgid "Support form preview"
+msgstr ""
+
+#: includes/modules/support.php:427
+msgid "Preview only — no message will be sent."
+msgstr ""
+
+#: includes/modules/support.php:430
+msgid "Sample support fields"
+msgstr ""
+
+#: includes/modules/support.php:503
+msgid "Use no more than twenty entries in a group."
+msgstr ""
+
+#: includes/modules/support.php:504
+msgid "Entry added. Save Changes to keep it."
+msgstr ""
+
+#: includes/modules/support.php:505
+msgid "Entry removed. Save Changes to keep it."
+msgstr ""
+
+#: includes/modules/support.php:506
+msgid "Entry moved. Save Changes to keep the order."
+msgstr ""
+
+#: includes/modules/text.php:64
+msgid "An unsupported text setting was submitted."
+msgstr ""
+
+#: includes/modules/text.php:75
+msgid "Choose an audience and no more than forty text replacements."
+msgstr ""
+
+#: includes/modules/text.php:89
+msgid "A text replacement is invalid."
+msgstr ""
+
+#: includes/modules/text.php:94
+msgid "Use short plain-text labels without markup or control characters."
+msgstr ""
+
+#: includes/modules/text.php:101
+msgid "Choose a specific admin label, domain and surface. Legal and license text cannot be replaced."
+msgstr ""
+
+#: includes/modules/text.php:106
+msgid "Keep the original format placeholders unchanged in the replacement."
+msgstr ""
+
+#: includes/modules/text.php:179
+msgid "Admin Text"
+msgstr ""
+
+#: includes/modules/text.php:179
+msgid "Replace exact plain-text labels on a chosen admin screen and translation domain. Quotes and spaces are preserved. Public, login and legal text is unchanged."
+msgstr ""
+
+#: includes/modules/text.php:181
+msgid "Enable scoped admin text replacements"
+msgstr ""
+
+#: includes/modules/text.php:182
+msgid "Keep original labels for agency managers"
+msgstr ""
+
+#: includes/modules/text.php:188
+msgid "Add Text Replacement"
+msgstr ""
+
+#: includes/modules/tokens.php:22
+msgid "Choose a valid account for placeholders."
+msgstr ""
+
+#: includes/modules/tokens.php:26
+msgid "Account placeholders require an available signed-in account."
+msgstr ""
+
+#: includes/modules/tokens.php:56
+msgid "Choose a supported placeholder context."
+msgstr ""
+
+#: includes/modules/tokens.php:75
+msgid "Complete all URL placeholders before using this destination."
+msgstr ""
+
+#: includes/modules/tokens.php:83
+msgid "Use a complete HTTP or HTTPS destination."
+msgstr ""
+
+#: includes/modules/tokens.php:122
+msgid "First name"
+msgstr ""
+
+#: includes/modules/tokens.php:123
+msgid "Last name"
+msgstr ""
+
+#: includes/modules/tokens.php:124
+msgid "Display name"
+msgstr ""
+
+#: includes/modules/tokens.php:125
+msgid "Account email"
+msgstr ""
+
+#: includes/modules/tokens.php:126
+msgid "Account ID"
+msgstr ""
+
+#: includes/modules/tokens.php:127
+msgid "Site name"
+msgstr ""
+
+#: includes/modules/tokens.php:128
+msgid "Site URL"
+msgstr ""
+
+#: includes/modules/tokens.php:130
+msgid "Available placeholders"
+msgstr ""
+
+#: includes/modules/tokens.php:130
+msgid "Use these in supported text, rich content and redirect fields. Unknown text placeholders stay visible. URL placeholders must resolve. CSS classes describe accounts; they do not control access."
+msgstr ""
+
+#: includes/modules/tokens.php:132
+msgid "Copy"
+msgstr ""
+
+#: includes/modules/toolbar.php:45
+msgid "An unsupported toolbar setting was submitted."
+msgstr ""
+
+#: includes/modules/toolbar.php:57
+msgid "Choose an audience and no more than eighty toolbar entries."
+msgstr ""
+
+#: includes/modules/toolbar.php:74
+msgid "A toolbar entry is invalid."
+msgstr ""
+
+#: includes/modules/toolbar.php:79
+msgid "Toolbar labels and targets must be text."
+msgstr ""
+
+#: includes/modules/toolbar.php:87
+msgid "Toolbar entries must have distinct valid identities."
+msgstr ""
+
+#: includes/modules/toolbar.php:96
+msgid "Enter a whole-number toolbar order."
+msgstr ""
+
+#: includes/modules/toolbar.php:103
+msgid "Give each custom toolbar link a complete destination."
+msgstr ""
+
+#: includes/modules/toolbar.php:112
+msgid "Choose a noncircular toolbar hierarchy of at most five levels."
+msgstr ""
+
+#: includes/modules/toolbar.php:202
+msgid "Agency"
+msgstr ""
+
+#: includes/modules/tools.php:31
+msgid "Menus"
+msgstr ""
+
+#: includes/modules/tools.php:33
+msgid "Admin appearance"
+msgstr ""
+
+#: includes/modules/tools.php:34
+msgid "Login appearance"
+msgstr ""
+
+#: includes/modules/tools.php:35
+msgid "Login and client routing"
+msgstr ""
+
+#: includes/modules/tools.php:61
+msgid "You cannot reset these settings."
+msgstr ""
+
+#: includes/modules/tools.php:64
+msgid "Select the presentation settings you want to reset."
+msgstr ""
+
+#: includes/modules/tools.php:70
+msgid "Choose each available presentation module at most once."
+msgstr ""
+
+#: includes/modules/tools.php:78
+msgid "The selected settings defaults could not be validated. Nothing was reset."
+msgstr ""
+
+#. translators: 1: number of modules already reset, 2: safe validation or persistence error.
+#: includes/modules/tools.php:90
+#, php-format
+msgid "Reset stopped after %1$d modules. %2$s"
+msgstr ""
+
+#: includes/modules/tools.php:130
+msgid "You cannot run ClientHarbor tools."
+msgstr ""
+
+#: includes/modules/tools.php:138
+msgid "Choose an explicit recovery On or Off value."
+msgstr ""
+
+#: includes/modules/tools.php:142
+msgid "Your recovery preference could not be saved. Try again."
+msgstr ""
+
+#: includes/modules/tools.php:144
+msgid "Personal recovery is on. Owned presentation is suppressed for your account; client permissions are unchanged."
+msgstr ""
+
+#: includes/modules/tools.php:144
+msgid "Personal recovery is off. Your saved presentation can apply again."
+msgstr ""
+
+#: includes/modules/tools.php:147
+msgid "Choose a supported Tools action."
+msgstr ""
+
+#: includes/modules/tools.php:150
+msgid "Confirm the selected settings reset before continuing."
+msgstr ""
+
+#. translators: %d: number of selected modules reset.
+#: includes/modules/tools.php:161
+#, php-format
+msgid "%d selected module was reset. Content, mail settings and protected credentials were retained."
+msgid_plural "%d selected modules were reset. Content, mail settings and protected credentials were retained."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/modules/tools.php:179
+msgid "Personal recovery"
+msgstr ""
+
+#: includes/modules/tools.php:180
+msgid "Temporarily suppress ClientHarbor presentation, custom code and redirects while you are signed in with this account. Stored settings and other accounts are unchanged. Recovery never grants permissions."
+msgstr ""
+
+#: includes/modules/tools.php:185
+msgid "Keep personal recovery on for my account"
+msgstr ""
+
+#: includes/modules/tools.php:186
+msgid "Save Recovery Preference"
+msgstr ""
+
+#: includes/modules/tools.php:202
+msgid "Choose an existing account to inspect."
+msgstr ""
+
+#: includes/modules/tools.php:206
+msgid "The selected account no longer exists."
+msgstr ""
+
+#: includes/modules/tools.php:218
+msgid "Ordinary WordPress dashboard"
+msgstr ""
+
+#: includes/modules/tools.php:218
+msgid "No dashboard access: the WordPress read permission is missing."
+msgstr ""
+
+#: includes/modules/tools.php:223
+msgid "Custom dashboard suppressed by recovery. WordPress permissions are unchanged."
+msgstr ""
+
+#: includes/modules/tools.php:225
+msgid "Dashboard inspection is unavailable until the dashboard service is loaded."
+msgstr ""
+
+#: includes/modules/tools.php:227
+msgid "Ordinary WordPress dashboard: Custom Dashboards is disabled."
+msgstr ""
+
+#: includes/modules/tools.php:227
+msgid "Custom Dashboards is disabled. The WordPress read permission is also missing."
+msgstr ""
+
+#: includes/modules/tools.php:232
+msgid "Audience matches"
+msgstr ""
+
+#: includes/modules/tools.php:232
+msgid "Audience does not match"
+msgstr ""
+
+#: includes/modules/tools.php:234
+msgid "Suppressed by recovery"
+msgstr ""
+
+#: includes/modules/tools.php:236
+msgid "Dashboard service unavailable"
+msgstr ""
+
+#: includes/modules/tools.php:238
+msgid "Custom Dashboards is disabled"
+msgstr ""
+
+#: includes/modules/tools.php:240
+msgid "Admin Pages service unavailable"
+msgstr ""
+
+#: includes/modules/tools.php:242
+msgid "Admin Pages is disabled"
+msgstr ""
+
+#: includes/modules/tools.php:246
+msgid "Assigned dashboard"
+msgstr ""
+
+#: includes/modules/tools.php:279
+msgid "Inspect an account"
+msgstr ""
+
+#: includes/modules/tools.php:280
+msgid "Review dashboard assignment, content audience matches and permitted navigation without signing in as that account. Inspecting your own account reflects recovery on this Tools page. Content and private messages are not displayed."
+msgstr ""
+
+#: includes/modules/tools.php:283
+msgid "Existing account"
+msgstr ""
+
+#: includes/modules/tools.php:290
+msgid "Choose an account"
+msgstr ""
+
+#: includes/modules/tools.php:295
+msgid "Inspect Account"
+msgstr ""
+
+#: includes/modules/tools.php:305
+msgid "Roles:"
+msgstr ""
+
+#: includes/modules/tools.php:306
+msgid "Dashboard:"
+msgstr ""
+
+#: includes/modules/tools.php:307
+msgid "Workspace item"
+msgstr ""
+
+#: includes/modules/tools.php:307
+msgid "Effective audience"
+msgstr ""
+
+#: includes/modules/tools.php:312
+msgid "Permitted navigation"
+msgstr ""
+
+#: includes/modules/tools.php:314
+msgid "Navigation inspection is unavailable until the navigation service is loaded."
+msgstr ""
+
+#: includes/modules/tools.php:316
+msgid "No destinations were returned by the current navigation policy."
+msgstr ""
+
+#: includes/modules/tools.php:341
+msgid "Reset selected presentation settings"
+msgstr ""
+
+#: includes/modules/tools.php:342
+msgid "Restore only the modules you select to their default settings. This clears their custom settings, including saved custom-code entries when selected. Dashboard/page content, mail settings, private history, protected credentials and unrelated WordPress/plugin settings are retained."
+msgstr ""
+
+#: includes/modules/tools.php:344
+msgid "No presentation settings are currently available to reset."
+msgstr ""
+
+#: includes/modules/tools.php:349
+msgid "Settings to reset"
+msgstr ""
+
+#: includes/modules/tools.php:355
+msgid "Resetting Custom Code also requires unfiltered HTML permission. It is unavailable for your current account."
+msgstr ""
+
+#: includes/modules/tools.php:357
+msgid "I understand that the selected custom settings will be replaced with their defaults."
+msgstr ""
+
+#: includes/modules/tools.php:358
+msgid "Reset Selected Settings"
+msgstr ""
+
+#: includes/modules/tools.php:373
+msgid "Clear private mail history"
+msgstr ""
+
+#: includes/modules/tools.php:374
+msgid "Permanently delete only ClientHarbor mail-history records. This does not change mail settings or delete other plugins’ logs."
+msgstr ""
+
+#: includes/modules/tools.php:379
+msgid "I confirm permanent deletion of ClientHarbor mail history."
+msgstr ""
+
+#: includes/modules/tools.php:380
+msgid "Clear ClientHarbor Mail History"
+msgstr ""
+
+#: includes/modules/tools.php:383
+msgid "The mail-history service is unavailable. No history can be cleared here."
+msgstr ""
+
+#: includes/modules/widgets.php:153
+msgid "Use supported HTML that can remain inside its widget."
+msgstr ""
+
+#: includes/modules/widgets.php:166
+msgid "A widget contains unsupported fields."
+msgstr ""
+
+#: includes/modules/widgets.php:170
+msgid "Use valid bounded widget text."
+msgstr ""
+
+#: includes/modules/widgets.php:178
+msgid "Use valid whole-number widget values."
+msgstr ""
+
+#: includes/modules/widgets.php:192
+msgid "Choose supported widget content and placement."
+msgstr ""
+
+#: includes/modules/widgets.php:195
+msgid "Use a height from 0 to 1000 and one to ten feed items."
+msgstr ""
+
+#: includes/modules/widgets.php:211
+msgid "Use up to 50 dashboard widgets."
+msgstr ""
+
+#: includes/modules/widgets.php:223
+msgid "Each widget needs its own saved identity."
+msgstr ""
+
+#: includes/modules/widgets.php:244
+msgid "Choose a supported core icon."
+msgstr ""
+
+#: includes/modules/widgets.php:247
+msgid "Choose an existing local image."
+msgstr ""
+
+#: includes/modules/widgets.php:250
+msgid "Choose a local shortcut image."
+msgstr ""
+
+#: includes/modules/widgets.php:254
+msgid "Trusted HTML, scripts and SVG require settings management and unfiltered HTML permission."
+msgstr ""
+
+#: includes/modules/widgets.php:272
+msgid "Use the supported [clientharbor_support_form] shortcode without attributes."
+msgstr ""
+
+#: includes/modules/widgets.php:274
+msgid "Enter JavaScript without script or PHP tags."
+msgstr ""
+
+#: includes/modules/widgets.php:280
+msgid "Choose an RSS URL from this WordPress site."
+msgstr ""
+
+#: includes/modules/widgets.php:282
+msgid "Choose a valid YouTube video or a local uploaded video."
+msgstr ""
+
+#: includes/modules/widgets.php:285
+msgid "Choose an existing local uploaded video."
+msgstr ""
+
+#: includes/modules/widgets.php:299
+msgid "This site feed is unavailable."
+msgstr ""
+
+#: includes/modules/widgets.php:303
+msgid "The feed must remain on its selected local URL."
+msgstr ""
+
+#: includes/modules/widgets.php:325
+msgid "This site feed is unavailable. Check its saved RSS address."
+msgstr ""
+
+#: includes/modules/widgets.php:328
+msgid "No feed items are available yet."
+msgstr ""
+
+#: includes/modules/widgets.php:365
+#: includes/modules/widgets.php:371
+msgid "This video is unavailable."
+msgstr ""
+
+#: includes/modules/widgets.php:377
+msgid "Play video"
+msgstr ""
+
+#: includes/modules/widgets.php:380
+msgid "Open video in a new tab"
+msgstr ""
+
+#: includes/modules/widgets.php:401
+msgid "This widget is currently unavailable."
+msgstr ""
+
+#: includes/modules/widgets.php:409
+msgid "The support form is inactive in preview."
+msgstr ""
+
+#: includes/modules/widgets.php:426
+msgid "This shortcut is unavailable for your account."
+msgstr ""
+
+#: includes/modules/widgets.php:457
+msgid "This script widget is inactive."
+msgstr ""
+
+#: includes/modules/widgets.php:462
+msgid "Workspace customization is active."
+msgstr ""
+
+#: includes/modules/widgets.php:545
+msgid "Dashboard Widget"
+msgstr ""
+
+#: includes/modules/widgets.php:553
+msgid "Rich Text"
+msgstr ""
+
+#: includes/modules/widgets.php:554
+msgid "Icon Shortcut"
+msgstr ""
+
+#: includes/modules/widgets.php:555
+msgid "Trusted HTML"
+msgstr ""
+
+#: includes/modules/widgets.php:556
+msgid "Video"
+msgstr ""
+
+#: includes/modules/widgets.php:557
+msgid "Supported Shortcode"
+msgstr ""
+
+#: includes/modules/widgets.php:558
+msgid "Same-site RSS"
+msgstr ""
+
+#: includes/modules/widgets.php:559
+msgid "Trusted Script"
+msgstr ""
+
+#: includes/modules/widgets.php:563
+msgid "Optional tooltip"
+msgstr ""
+
+#: includes/modules/widgets.php:565
+msgid "Content"
+msgstr ""
+
+#: includes/modules/widgets.php:566
+msgid "Supported shortcode: [clientharbor_support_form], without attributes. Recipients remain agency-configured."
+msgstr ""
+
+#: includes/modules/widgets.php:566
+msgid "Trusted content requires settings management and unfiltered HTML. JavaScript has full document authority. Custom Code must also be enabled; preview never executes scripts."
+msgstr ""
+
+#: includes/modules/widgets.php:567
+msgid "Destination, same-site RSS or YouTube URL"
+msgstr ""
+
+#: includes/modules/widgets.php:569
+msgid "Open shortcut in a new tab"
+msgstr ""
+
+#: includes/modules/widgets.php:574
+msgid "Icon source"
+msgstr ""
+
+#: includes/modules/widgets.php:577
+msgid "Core icon"
+msgstr ""
+
+#: includes/modules/widgets.php:578
+msgid "Local image"
+msgstr ""
+
+#: includes/modules/widgets.php:579
+msgid "Safe SVG"
+msgstr ""
+
+#: includes/modules/widgets.php:582
+msgid "Search or choose a core icon"
+msgstr ""
+
+#: includes/modules/widgets.php:583
+msgid "Geometric SVG markup (trusted authors only)"
+msgstr ""
+
+#: includes/modules/widgets.php:589
+msgid "Video source"
+msgstr ""
+
+#: includes/modules/widgets.php:592
+msgid "Local uploaded video"
+msgstr ""
+
+#: includes/modules/widgets.php:593
+msgid "YouTube"
+msgstr ""
+
+#: includes/modules/widgets.php:596
+msgid "Video description"
+msgstr ""
+
+#: includes/modules/widgets.php:597
+msgid "Open video in a lightbox"
+msgstr ""
+
+#: includes/modules/widgets.php:600
+msgid "Shortcut image attachment"
+msgstr ""
+
+#: includes/modules/widgets.php:601
+msgid "Local video attachment"
+msgstr ""
+
+#: includes/modules/widgets.php:602
+msgid "Optional video preview image"
+msgstr ""
+
+#: includes/modules/widgets.php:606
+msgid "Choose from Media Library"
+msgstr ""
+
+#: includes/modules/widgets.php:609
+msgid "Feed items (1–10)"
+msgstr ""
+
+#: includes/modules/widgets.php:611
+msgid "Show excerpt"
+msgstr ""
+
+#: includes/modules/widgets.php:612
+msgid "Show date"
+msgstr ""
+
+#: includes/modules/widgets.php:613
+msgid "Show author"
+msgstr ""
+
+#: includes/modules/widgets.php:617
+msgid "Enable this trusted script"
+msgstr ""
+
+#: includes/modules/widgets.php:623
+msgid "Position"
+msgstr ""
+
+#: includes/modules/widgets.php:626
+msgid "Main content"
+msgstr ""
+
+#: includes/modules/widgets.php:627
+msgid "Side column"
+msgstr ""
+
+#: includes/modules/widgets.php:634
+msgid "Priority"
+msgstr ""
+
+#: includes/modules/widgets.php:637
+msgid "High"
+msgstr ""
+
+#: includes/modules/widgets.php:638
+msgid "Default"
+msgstr ""
+
+#: includes/modules/widgets.php:639
+msgid "Low"
+msgstr ""
+
+#: includes/modules/widgets.php:642
+msgid "Optional panel height in pixels (0 = natural)"
+msgstr ""
+
+#: includes/modules/widgets.php:647
+msgid "Long content"
+msgstr ""
+
+#: includes/modules/widgets.php:650
+msgid "Keep all content visible"
+msgstr ""
+
+#: includes/modules/widgets.php:651
+msgid "Scroll within the selected height"
+msgstr ""
+
+#: assets/admin/tokens.js:23
+#: assets/admin/tokens.js:28
+msgid "Placeholder selected. Copy it using your keyboard."
+msgstr ""
+
+#: assets/admin/tokens.js:26
+msgid "Placeholder copied."
+msgstr ""
+
+#: assets/branding/editor.js:67
+msgid "Help"
+msgstr ""
+
+#: assets/branding/editor.js:67
+msgid "Client workspace"
+msgstr ""
+
+#: assets/branding/editor.js:67
+msgid "Sample guidance and a useful next action."
+msgstr ""
+
+#: assets/branding/editor.js:67
+msgid "Open Help"
+msgstr ""
+
+#: assets/branding/editor.js:67
+msgid "Sample saved content"
+msgstr ""
+
+#: assets/branding/editor.js:69
+msgid "Lost Password"
+msgstr ""
+
+#: assets/branding/editor.js:70
+msgid "Reset Password"
+msgstr ""
+
+#: assets/branding/editor.js:73
+msgid "Sample message"
+msgstr ""
+
+#: assets/branding/editor.js:73
+msgid "The real page preserves the native WordPress error."
+msgstr ""
+
+#: assets/branding/editor.js:73
+msgid "Check your email. This preview sends nothing."
+msgstr ""
+
+#: assets/branding/editor.js:74
+msgid "New Password"
+msgstr ""
+
+#: assets/branding/editor.js:74
+msgid "Username or Email Address"
+msgstr ""
+
+#: assets/branding/editor.js:75
+msgid "Confirm New Password"
+msgstr ""
+
+#: assets/branding/editor.js:75
+msgid "Password"
+msgstr ""
+
+#: assets/branding/editor.js:76
+msgid "Remember Me"
+msgstr ""
+
+#: assets/branding/editor.js:77
+msgid "Get New Password"
+msgstr ""
+
+#: assets/branding/editor.js:77
+msgid "Save Password"
+msgstr ""
+
+#: assets/branding/editor.js:78
+msgid "Lost your password?"
+msgstr ""
+
+#: assets/branding/editor.js:79
+msgid "Back to site"
+msgstr ""
+
+#: assets/branding/editor.js:80
+msgid "Privacy Policy (when supplied by WordPress)"
+msgstr ""
+
+#: assets/branding/editor.js:104
+msgid "Choose a local image"
+msgstr ""

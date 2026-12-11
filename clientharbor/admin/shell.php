@@ -141,8 +141,9 @@ function clientharbor_render_admin_shell() {
 	if ( ! clientharbor_can_manage() ) {
 		wp_die( esc_html__( 'You do not have permission to manage ClientHarbor.', 'clientharbor' ), esc_html__( 'Access denied', 'clientharbor' ), array( 'response' => 403 ) );
 	}
-	$section    = clientharbor_current_admin_section();
-	$navigation = clientharbor_navigation();
+	$section           = clientharbor_current_admin_section();
+	$navigation        = clientharbor_navigation();
+	$documentation_url = is_readable( CLIENTHARBOR_PATH . 'documentation/index.html' ) ? CLIENTHARBOR_URL . 'documentation/index.html' : $navigation['instructions']['url'];
 	if ( ! isset( $navigation[ $section ] ) || $navigation[ $section ]['external'] ) {
 		wp_die( esc_html__( 'This ClientHarbor page is unavailable.', 'clientharbor' ), esc_html__( 'Page unavailable', 'clientharbor' ), array( 'response' => 404 ) );
 	}
@@ -154,7 +155,7 @@ function clientharbor_render_admin_shell() {
 				<div><p class="clientharbor-product-title">ClientHarbor</p><p class="clientharbor-product-subtitle"><?php esc_html_e( 'Custom dashboards and admin pages for your clients.', 'clientharbor' ); ?></p></div>
 			</div>
 			<div class="clientharbor-header-actions">
-				<a href="<?php echo esc_url( CLIENTHARBOR_URL . 'documentation/index.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'clientharbor' ); ?><span class="screen-reader-text"><?php esc_html_e( ' (opens in a new tab)', 'clientharbor' ); ?></span></a>
+				<a href="<?php echo esc_url( $documentation_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'clientharbor' ); ?><span class="screen-reader-text"><?php esc_html_e( ' (opens in a new tab)', 'clientharbor' ); ?></span></a>
 				<a href="<?php echo esc_url( $navigation['support']['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'clientharbor' ); ?><span class="screen-reader-text"><?php esc_html_e( ' (opens in a new tab)', 'clientharbor' ); ?></span></a>
 			</div>
 		</header>

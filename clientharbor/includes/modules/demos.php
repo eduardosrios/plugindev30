@@ -204,7 +204,7 @@ function clientharbor_manage_demos( $operation ) {
 	if ( is_wp_error( $plan ) ) {
 		return $plan;
 	}
-	if ( 'remove' !== $operation && ( ! function_exists( 'clientharbor_editor_validate_content' ) || ! function_exists( 'clientharbor_validate_core_widgets' ) ) ) {
+	if ( 'remove' !== $operation && ( ! function_exists( 'clientharbor_editor_validate_content' ) || ! function_exists( 'clientharbor_editor_write_context' ) || ! function_exists( 'clientharbor_validate_core_widgets' ) ) ) {
 		return new WP_Error( 'clientharbor_demo_dependency', __( 'Example setup requires the native editor and widget validators. No examples were changed.', 'clientharbor' ) );
 	}
 	foreach ( $plan as $row ) {
@@ -256,7 +256,24 @@ function clientharbor_manage_demos( $operation ) {
 				$counts['failures'][] = __( 'The removed example changed state. It was not restored.', 'clientharbor' );
 				continue;
 			}
-			if ( ! wp_untrash_post( $row['id'] ) ) {
+			$restore_record            = array_replace( clientharbor_record_defaults(), $stored );
+			$restore_record['id']      = $row['id'];
+			$restore_record['title']   = $current->post_title;
+			$restore_record['slug']    = $current->post_name;
+			$restore_record['content'] = $current->post_content;
+			$valid_source              = apply_filters( 'clientharbor_validate_content', $restore_record['content'], $restore_record['content_mode'], $restore_record );
+			if ( is_wp_error( $valid_source ) || $valid_source !== $restore_record['content'] ) {
+				$counts['failures'][] = __( 'The removed example content could not be validated for restoration.', 'clientharbor' );
+				continue;
+			}
+			// Native untrash validates a write while the stored post still has Trash status.
+			$previous_context = clientharbor_editor_write_context( $restore_record );
+			try {
+				$untrashed = wp_untrash_post( $row['id'] );
+			} finally {
+				clientharbor_editor_write_context( $previous_context );
+			}
+			if ( ! $untrashed ) {
 				$counts['failures'][] = __( 'The owned example could not be restored from Trash.', 'clientharbor' );
 				continue;
 			}

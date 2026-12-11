@@ -15,7 +15,9 @@ if ( ! clientharbor_can_manage() ) {
 <div class="clientharbor-page-heading">
 	<h1><?php esc_html_e( 'Instructions', 'clientharbor' ); ?></h1>
 	<p><?php esc_html_e( 'Create a useful client workspace, choose who can see it, and keep a safe route back to your agency settings.', 'clientharbor' ); ?></p>
-	<p><a href="<?php echo esc_url( CLIENTHARBOR_URL . 'documentation/index.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the full guide', 'clientharbor' ); ?><span class="screen-reader-text"><?php esc_html_e( ' (opens in a new tab)', 'clientharbor' ); ?></span></a></p>
+	<?php if ( is_readable( CLIENTHARBOR_PATH . 'documentation/index.html' ) ) : ?>
+		<p><a href="<?php echo esc_url( CLIENTHARBOR_URL . 'documentation/index.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the full guide', 'clientharbor' ); ?><span class="screen-reader-text"><?php esc_html_e( ' (opens in a new tab)', 'clientharbor' ); ?></span></a></p>
+	<?php endif; ?>
 </div>
 <section class="clientharbor-panel clientharbor-instructions-section">
 	<h2><?php esc_html_e( 'Create a client dashboard', 'clientharbor' ); ?></h2>

@@ -17,7 +17,7 @@ if ( is_array( $clientharbor_portability_feedback ) ) {
 	delete_transient( $clientharbor_portability_feedback_key );
 }
 $clientharbor_portability_ticket = filter_input( INPUT_GET, 'preview', FILTER_UNSAFE_RAW );
-$clientharbor_portability_state  = is_string( $clientharbor_portability_ticket ) && preg_match( '/^[a-zA-Z0-9]{24}$/D', $clientharbor_portability_ticket ) ? get_transient( 'clientharbor_import_' . get_current_user_id() . '_' . $clientharbor_portability_ticket ) : false;
+$clientharbor_portability_state  = clientharbor_portability_read_preview( $clientharbor_portability_ticket );
 ?>
 <div class="clientharbor-portability">
 	<section class="clientharbor-panel">

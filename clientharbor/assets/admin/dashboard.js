@@ -73,7 +73,7 @@
             if (document.contains(button)) { button.focus(); }
         });
         list.addEventListener('dragstart', function (event) { var row = event.target.closest('.clientharbor-widget-fields'); if (!event.target.classList.contains('clientharbor-widget-drag')) { event.preventDefault(); return; } suspendEditors(list); dragging = row; event.dataTransfer.setData('text/plain', row.querySelector('input').value); });
-        list.addEventListener('dragover', function (event) { var row = event.target.closest('.clientharbor-widget-fields'); if (dragging && row && row !== dragging) { event.preventDefault(); list.insertBefore(dragging, event.clientY < row.getBoundingClientRect().top + row.offsetHeight / 2 ? row : row.nextSibling); } });
+        list.addEventListener('dragover', function (event) { var row = event.target.closest('.clientharbor-widget-fields'); if (dragging && row && dragging.parentNode === list && row.parentNode === list) { event.preventDefault(); if (row !== dragging) { list.insertBefore(dragging, event.clientY < row.getBoundingClientRect().top + row.offsetHeight / 2 ? row : row.nextSibling); } } });
         list.addEventListener('drop', function (event) { if (dragging) { event.preventDefault(); dragging = null; refreshRows(list); } });
         list.addEventListener('dragend', function () { dragging = null; refreshRows(list); });
         list.closest('form').addEventListener('submit', function () { if (window.tinymce) { window.tinymce.triggerSave(); } });
@@ -102,7 +102,7 @@
             if (sibling) { if (button.getAttribute('data-clientharbor-widget-move') === 'up') { row.parentNode.insertBefore(row, sibling); } else { row.parentNode.insertBefore(sibling, row); } button.focus(); saveOrder(root); }
         });
         root.addEventListener('dragstart', function (event) { if (!event.target.classList.contains('clientharbor-personal-drag')) { event.preventDefault(); return; } dragging = event.target.closest('[data-clientharbor-widget-id]'); event.dataTransfer.setData('text/plain', dragging.id); });
-        root.addEventListener('dragover', function (event) { var row = event.target.closest('[data-clientharbor-widget-id]'); if (dragging && row && row !== dragging && row.parentNode === dragging.parentNode) { event.preventDefault(); row.parentNode.insertBefore(dragging, event.clientY < row.getBoundingClientRect().top + row.offsetHeight / 2 ? row : row.nextSibling); } });
+        root.addEventListener('dragover', function (event) { var row = event.target.closest('[data-clientharbor-widget-id]'); if (dragging && row && row.parentNode === dragging.parentNode) { event.preventDefault(); if (row !== dragging) { row.parentNode.insertBefore(dragging, event.clientY < row.getBoundingClientRect().top + row.offsetHeight / 2 ? row : row.nextSibling); } } });
         root.addEventListener('drop', function (event) { if (dragging) { event.preventDefault(); dragging = null; saveOrder(root); } });
         root.addEventListener('dragend', function () { dragging = null; });
     }

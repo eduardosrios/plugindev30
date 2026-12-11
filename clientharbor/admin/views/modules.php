@@ -34,7 +34,7 @@ if ( ! clientharbor_can_manage() ) {
 			<input type="hidden" name="expected_enabled" value="<?php echo $clientharbor_values['enabled'] ? '1' : '0'; ?>">
 			<?php wp_nonce_field( 'clientharbor_module_' . $clientharbor_module ); ?>
 			<input type="hidden" name="enabled" value="0">
-			<label for="clientharbor-module-<?php echo esc_attr( $clientharbor_module ); ?>"><input id="clientharbor-module-<?php echo esc_attr( $clientharbor_module ); ?>" type="checkbox" name="enabled" value="1" aria-describedby="clientharbor-module-help-<?php echo esc_attr( $clientharbor_module ); ?>" <?php checked( $clientharbor_values['enabled'] ); ?> <?php disabled( ! $clientharbor_can_change ); ?>> <?php echo esc_html( sprintf( /* translators: %s: Feature name. */ __( 'Enable %s', 'clientharbor' ), $clientharbor_details[0] ) ); ?></label>
+			<label for="clientharbor-module-<?php echo esc_attr( $clientharbor_module ); ?>"><input id="clientharbor-module-<?php echo esc_attr( $clientharbor_module ); ?>" type="checkbox" name="enabled" value="1" aria-describedby="clientharbor-module-help-<?php echo esc_attr( $clientharbor_module ); ?>" <?php checked( $clientharbor_values['enabled'] ); ?> <?php disabled( ! $clientharbor_can_change ); ?>> <?php echo esc_html( sprintf( /* translators: %s: Feature or asset name. */ __( 'Enable %s', 'clientharbor' ), $clientharbor_details[0] ) ); ?></label>
 			<?php if ( ! $clientharbor_can_change ) : ?>
 				<p><?php esc_html_e( 'Changing Custom Code also requires permission to author unfiltered HTML.', 'clientharbor' ); ?></p>
 			<?php endif; ?>
