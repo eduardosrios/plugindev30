@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T06:43:51-03:00\n"
+"POT-Creation-Date: 2026-12-11T07:08:04-03:00\n"
 "Project-Id-Version: ClientHarbor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clientharbor\n"
 "X-Domain: clientharbor\n"
@@ -4217,47 +4217,47 @@ msgstr ""
 msgid "Choose a capability registered for an existing role."
 msgstr ""
 
-#: includes/modules/routes.php:495
+#: includes/modules/routes.php:518
 msgid "Routing rule"
 msgstr ""
 
-#: includes/modules/routes.php:495
+#: includes/modules/routes.php:518
 msgid "Event"
 msgstr ""
 
-#: includes/modules/routes.php:497
+#: includes/modules/routes.php:520
 msgid "After login"
 msgstr ""
 
-#: includes/modules/routes.php:498
+#: includes/modules/routes.php:521
 msgid "After first login"
 msgstr ""
 
-#: includes/modules/routes.php:499
+#: includes/modules/routes.php:522
 msgid "After logout"
 msgstr ""
 
-#: includes/modules/routes.php:500
+#: includes/modules/routes.php:523
 msgid "After registration"
 msgstr ""
 
-#: includes/modules/routes.php:501
+#: includes/modules/routes.php:524
 msgid "Admin landing page"
 msgstr ""
 
-#: includes/modules/routes.php:507
+#: includes/modules/routes.php:530
 msgid "Local destination URL"
 msgstr ""
 
-#: includes/modules/routes.php:508
+#: includes/modules/routes.php:531
 msgid "Priority (lower runs first)"
 msgstr ""
 
-#: includes/modules/routes.php:509
+#: includes/modules/routes.php:532
 msgid "Required existing capability (optional)"
 msgstr ""
 
-#: includes/modules/routes.php:514
+#: includes/modules/routes.php:537
 msgid "Remove Rule"
 msgstr ""
 
@@ -4634,6 +4634,10 @@ msgstr ""
 
 #: includes/modules/toolbar.php:202
 msgid "Agency"
+msgstr ""
+
+#: includes/modules/toolbar.php:233
+msgid "Menu"
 msgstr ""
 
 #: includes/modules/tools.php:31

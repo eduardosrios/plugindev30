@@ -1,0 +1,17 @@
+/* Selected admin toolbar hiding and native responsive menu access. */
+html.wp-toolbar {
+    --wp-admin--admin-bar--height: 0px;
+    padding-top: 0;
+    scroll-padding-top: 0;
+}
+#wpadminbar { display: none; height: 0; }
+.clientharbor-admin-menu-opener { display: none; list-style: none; margin: 0; padding: 0; }
+@media screen and (max-width: 782px) {
+    #wpbody { padding-top: 0; }
+    .auto-fold #adminmenu { top: 0; }
+    .clientharbor-admin-menu-opener { display: block; padding: 10px 0; }
+    .clientharbor-admin-menu-opener #wp-admin-bar-menu-toggle { display: block; margin: 0; }
+    .clientharbor-admin-menu-toggle { align-items: center; background: #fff; border: 1px solid #8c8f94; border-radius: 4px; box-sizing: border-box; color: #1d2327; display: inline-flex; font-size: 14px; font-weight: 600; justify-content: center; min-height: 44px; min-width: 64px; padding: 8px 14px; text-decoration: none; }
+    .clientharbor-admin-menu-toggle:hover { background: #f0f0f1; color: #1d2327; }
+    .clientharbor-admin-menu-toggle:focus { outline: 2px solid #1047dc; outline-offset: 2px; }
+}

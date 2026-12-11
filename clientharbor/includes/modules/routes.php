@@ -294,25 +294,49 @@ function clientharbor_routes_logout( $redirect, $requested, $user ) {
 }
 
 /**
- * Remembers only a successfully created native account for registration routing.
+ * Arms one native registration-success redirect after an account is created.
  *
  * @since 1.0.0
+ * @global string $action Current native login action.
  * @param int $user_id Newly registered account ID.
  */
 function clientharbor_routes_registered( $user_id ) {
+	global $action;
+	if ( ! is_int( $user_id ) || $user_id < 1 || 'register' !== $action || ! did_action( 'login_form_register' ) || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || ! clientharbor_routes_applies() ) {
+		return;
+	}
 	$GLOBALS['clientharbor_registered_account'] = $user_id;
+	add_filter( 'wp_redirect', 'clientharbor_routes_registration', 20, 2 );
 }
 
 /**
- * Resolves a registration target only after actual native registration success.
+ * Consumes only the native successful-registration redirect for this request.
  *
  * @since 1.0.0
- * @param string $redirect Core registration redirect.
- * @return string Configured local destination or the native value.
+ * @global string       $action      Current native login action.
+ * @global int|WP_Error $errors      Native registration outcome.
+ * @global string       $redirect_to Core-selected registration destination.
+ * @param string $redirect Sanitized native redirect location.
+ * @param int    $status Native redirect HTTP status.
+ * @return string Existing native location or a permitted local destination.
  */
-function clientharbor_routes_registration( $redirect ) {
-	$id     = isset( $GLOBALS['clientharbor_registered_account'] ) ? (int) $GLOBALS['clientharbor_registered_account'] : 0;
-	$target = $id ? clientharbor_routes_resolve( 'registration', $id ) : '';
+function clientharbor_routes_registration( $redirect, $status ) {
+	global $action, $errors, $redirect_to;
+	$id = $GLOBALS['clientharbor_registered_account'] ?? 0;
+	if ( ! is_int( $id ) || $id < 1 || $errors !== $id || 'register' !== $action || ! did_action( 'login_form_register' ) || 302 !== $status || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || ! is_string( $redirect_to ) || wp_validate_redirect( wp_sanitize_redirect( $redirect_to ), admin_url() ) !== $redirect ) {
+		return $redirect;
+	}
+	unset( $GLOBALS['clientharbor_registered_account'] );
+	remove_filter( 'wp_redirect', 'clientharbor_routes_registration', 20 );
+	if ( ! clientharbor_routes_applies() ) {
+		return $redirect;
+	}
+	$settings = clientharbor_get_settings( 'routes' );
+	$valid    = clientharbor_routes_validate_target( $redirect_to );
+	if ( $settings['preserve_requested'] && ! is_wp_error( $valid ) && clientharbor_routes_target_allowed( $valid, $id ) ) {
+		return $valid;
+	}
+	$target = clientharbor_routes_resolve( 'registration', $id );
 	return '' !== $target ? $target : $redirect;
 }
 
@@ -476,7 +500,6 @@ clientharbor_register_settings_module(
 add_filter( 'login_redirect', 'clientharbor_routes_login', 20, 3 );
 add_filter( 'logout_redirect', 'clientharbor_routes_logout', 20, 3 );
 add_action( 'register_new_user', 'clientharbor_routes_registered' );
-add_filter( 'registration_redirect', 'clientharbor_routes_registration' );
 add_action( 'admin_init', 'clientharbor_routes_admin' );
 add_filter( 'site_url', 'clientharbor_routes_site_url', 20, 3 );
 add_filter( 'login_url', 'clientharbor_routes_logged_out', 20, 2 );

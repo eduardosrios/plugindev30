@@ -227,6 +227,11 @@ clientharbor_register_settings_module( 'toolbar', clientharbor_toolbar_defaults(
  * @since 1.0.0
  */
 function clientharbor_toolbar_assets() {
+	if ( is_admin() && clientharbor_toolbar_applies() && clientharbor_get_settings( 'toolbar' )['hide_toolbar'] ) {
+		wp_enqueue_style( 'clientharbor-toolbar-hidden', CLIENTHARBOR_URL . 'assets/navigation/toolbar-hidden.css', array(), CLIENTHARBOR_VERSION );
+		wp_enqueue_script( 'clientharbor-toolbar-hidden', CLIENTHARBOR_URL . 'assets/navigation/toolbar-hidden.js', array( 'common' ), CLIENTHARBOR_VERSION, true );
+		wp_localize_script( 'clientharbor-toolbar-hidden', 'clientharborToolbarHidden', array( 'menuLabel' => __( 'Menu', 'clientharbor' ) ) );
+	}
 	if ( clientharbor_toolbar_applies() && clientharbor_get_settings( 'toolbar' )['agency_logo'] ) {
 		wp_enqueue_style( 'clientharbor-toolbar', CLIENTHARBOR_URL . 'assets/navigation/toolbar.css', array(), CLIENTHARBOR_VERSION );
 	}
