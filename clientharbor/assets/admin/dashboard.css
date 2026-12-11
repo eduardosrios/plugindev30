@@ -37,9 +37,27 @@
 .clientharbor-open-video { align-items: center; background: #f0f4ff; border: 1px solid #1047dc; border-radius: 4px; color: #1047dc; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; width: 100%; }
 .clientharbor-open-video > img { max-height: 220px; object-fit: contain; }
 .clientharbor-open-video:focus-visible { outline: 2px solid #1047dc; outline-offset: 3px; }
-.clientharbor-video-dialog { background: #fff; border: 1px solid #d5dadf; border-radius: 4px; color: #1d2327; max-width: 900px; padding: 16px; width: 85vw; }
+.clientharbor-video-dialog { background: #fff; border: 1px solid #d5dadf; border-radius: 4px; color: #1d2327; max-height: calc(100vh - 48px); max-width: 900px; overflow: auto; padding: 0; width: 85vw; }
 .clientharbor-video-dialog::backdrop { background: rgba(0, 0, 0, .7); color: #fff; }
-.clientharbor-video-dialog > button { margin-bottom: 12px; }
+.clientharbor-video-dialog[open] { animation: clientharbor-video-enter .14s ease-out both; }
+.clientharbor-video-dialog.clientharbor-video-closing { animation: clientharbor-video-exit .12s ease-in both; }
+.clientharbor-video-dialog-header { align-items: center; background: #1047dc; color: #fff; display: flex; gap: 12px; justify-content: space-between; padding: 16px; }
+.clientharbor-video-dialog-header h2 { color: #fff; font-size: 18px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.clientharbor-video-close { background: transparent; border: 1px solid #fff; border-radius: 4px; color: #fff; cursor: pointer; flex-shrink: 0; font: inherit; min-height: 36px; padding: 6px 12px; }
+.clientharbor-video-close:hover, .clientharbor-video-close:focus-visible { background: #fff; color: #1047dc; }
+.clientharbor-video-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.clientharbor-video-dialog-content { padding: 16px; }
+@keyframes clientharbor-video-enter {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes clientharbor-video-exit {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .clientharbor-video-dialog[open], .clientharbor-video-dialog.clientharbor-video-closing { animation: none; }
+}
 /* Welcome placement and selected nonessential native chrome. */
 .clientharbor-welcome { background: #f0f4ff; border: 1px solid #c7d6ff; border-radius: 4px; color: #1d2327; grid-column: 1 / -1; margin-bottom: 16px; padding: 20px; }
 .clientharbor-dashboard-hide-title #clientharbor-client-workspace > .postbox-header { display: none; }

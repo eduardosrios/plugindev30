@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T04:34:31-03:00\n"
+"POT-Creation-Date: 2026-12-11T04:45:40-03:00\n"
 "Project-Id-Version: ClientHarbor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clientharbor\n"
 "X-Domain: clientharbor\n"
@@ -1081,7 +1081,7 @@ msgid "Sender identity"
 msgstr ""
 
 #: admin/views/experience.php:262
-#: admin/views/modules.php:41
+#: admin/views/modules.php:46
 msgid "Disabled"
 msgstr ""
 
@@ -1432,31 +1432,39 @@ msgstr ""
 msgid "The result could not be confirmed. Reload before trying again."
 msgstr ""
 
+#: admin/views/modules.php:40
+msgid "On"
+msgstr ""
+
+#: admin/views/modules.php:40
+msgid "Off"
+msgstr ""
+
 #. translators: %s: Feature or asset name.
-#: admin/views/modules.php:37
+#: admin/views/modules.php:41
 #: includes/modules/code.php:422
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: admin/views/modules.php:39
+#: admin/views/modules.php:44
 msgid "Changing Custom Code also requires permission to author unfiltered HTML."
 msgstr ""
 
-#: admin/views/modules.php:41
+#: admin/views/modules.php:46
 msgid "Enabled"
 msgstr ""
 
-#: admin/views/modules.php:42
+#: admin/views/modules.php:47
 msgid "Save Feature"
 msgstr ""
 
-#: admin/views/modules.php:46
+#: admin/views/modules.php:51
 msgid "This feature is currently unavailable. Its saved configuration was retained."
 msgstr ""
 
 #. translators: %s: Feature name.
-#: admin/views/modules.php:48
+#: admin/views/modules.php:53
 #, php-format
 msgid "Configure %s"
 msgstr ""

@@ -635,13 +635,21 @@ function clientharbor_navigation_denied( $url, $user_id ) {
 		return false;
 	}
 	foreach ( clientharbor_get_settings( 'navigation' )['rules'] as $rule ) {
+		$destination = '';
+		if ( 'native' === $rule['type'] ) {
+			$destination = clientharbor_navigation_url( $rule['target'] );
+		} elseif ( 'link' === $rule['type'] ) {
+			$destination = $rule['url'];
+		} elseif ( in_array( $rule['type'], array( 'frame', 'embed' ), true ) ) {
+			$destination = add_query_arg( 'page', 'clientharbor-link-' . $rule['id'], admin_url( 'admin.php' ) );
+		}
 		if ( 'deny' === $rule['mode'] && clientharbor_can_view(
 			$user_id,
 			array(
 				'active'   => true,
 				'audience' => $rule['audience'],
 			)
-		) && clientharbor_navigation_matches( $url, clientharbor_navigation_url( $rule['target'] ) ) ) {
+		) && '' !== $destination && clientharbor_navigation_matches( $url, $destination ) ) {
 			return true;
 		}
 	}

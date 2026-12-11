@@ -107,14 +107,60 @@
         root.addEventListener('dragend', function () { dragging = null; });
     }
     function videoDialog(button) {
-        var widget = button.closest('.clientharbor-client-widget'), template = widget.querySelector('.clientharbor-video-template'), dialog = document.createElement('dialog'), close = document.createElement('button');
+        var widget = button.closest('.clientharbor-client-widget');
+        var template = widget.querySelector('.clientharbor-video-template');
+        var dialog = document.createElement('dialog');
+        var header = document.createElement('div');
+        var title = document.createElement('h2');
+        var close = document.createElement('button');
+        var content = document.createElement('div');
+        var closing = false;
+        var closeTimer = 0;
         if (!template || typeof dialog.showModal !== 'function') { return; }
-        dialog.className = 'clientharbor-video-dialog'; dialog.setAttribute('aria-label', widget.querySelector('h2').textContent);
-        close.type = 'button'; close.className = 'button'; close.textContent = config.close; dialog.appendChild(close); dialog.appendChild(template.content.cloneNode(true)); document.body.appendChild(dialog);
-        close.addEventListener('click', function () { dialog.close(); });
-        dialog.addEventListener('click', function (event) { if (event.target === dialog) { dialog.close(); } });
-        dialog.addEventListener('close', function () { each(dialog.querySelectorAll('video'), function (video) { video.pause(); }); dialog.remove(); button.focus(); });
-        dialog.showModal(); close.focus();
+        dialog.className = 'clientharbor-video-dialog';
+        title.textContent = widget.querySelector('h2').textContent;
+        dialog.setAttribute('aria-label', title.textContent);
+        header.className = 'clientharbor-video-dialog-header';
+        content.className = 'clientharbor-video-dialog-content';
+        close.type = 'button';
+        close.className = 'clientharbor-video-close';
+        close.textContent = config.close;
+        header.appendChild(title);
+        header.appendChild(close);
+        content.appendChild(template.content.cloneNode(true));
+        dialog.appendChild(header);
+        dialog.appendChild(content);
+        document.body.appendChild(dialog);
+        function closeDialog() {
+            if (closing) { return; }
+            closing = true;
+            each(dialog.querySelectorAll('video'), function (video) { video.pause(); });
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                dialog.close();
+                return;
+            }
+            dialog.classList.add('clientharbor-video-closing');
+            closeTimer = window.setTimeout(function () { dialog.close(); }, 160);
+        }
+        close.addEventListener('click', closeDialog);
+        dialog.addEventListener('cancel', function (event) {
+            event.preventDefault();
+            closeDialog();
+        });
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog) { closeDialog(); }
+        });
+        dialog.addEventListener('animationend', function (event) {
+            if (closing && event.target === dialog) { dialog.close(); }
+        });
+        dialog.addEventListener('close', function () {
+            window.clearTimeout(closeTimer);
+            each(dialog.querySelectorAll('video'), function (video) { video.pause(); });
+            dialog.remove();
+            button.focus();
+        });
+        dialog.showModal();
+        close.focus();
     }
     function renderedWidgets() {
         each(document.querySelectorAll('.clientharbor-client-dashboard'), personalOrder);

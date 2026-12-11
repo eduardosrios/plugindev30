@@ -3,3 +3,29 @@
 .clientharbor-admin .clientharbor-modules-grid h3 { margin-top: 0; }
 .clientharbor-admin [data-clientharbor-module-form][aria-busy="true"] { opacity: .75; }
 .clientharbor-admin [data-clientharbor-module-status] { min-height: 2.8em; }
+/* The native checkbox remains the checked-state, keyboard and form authority. */
+.clientharbor-admin .clientharbor-module-switch { align-items: center; cursor: pointer; display: grid; gap: 8px; grid-template-columns: 44px 24px minmax(0, 1fr); min-height: 32px; position: relative; }
+.clientharbor-admin .clientharbor-module-switch-input { height: 28px; left: 0; margin: 0; opacity: 0; position: absolute; top: 2px; width: 44px; z-index: 1; }
+.clientharbor-admin .clientharbor-module-switch-track { background: #fff; border: 2px solid #50575e; border-radius: 4px; box-sizing: border-box; display: block; height: 24px; position: relative; width: 44px; }
+.clientharbor-admin .clientharbor-module-switch-track::before { background: #50575e; border-radius: 50%; content: ""; height: 16px; left: 2px; position: absolute; top: 2px; transition: transform .12s ease; width: 16px; }
+.clientharbor-admin .clientharbor-module-switch-input:checked + .clientharbor-module-switch-track { background: #1047dc; border-color: #1047dc; }
+.clientharbor-admin .clientharbor-module-switch-input:checked + .clientharbor-module-switch-track::before { background: #fff; transform: translateX(20px); }
+.clientharbor-admin .clientharbor-module-switch-input:focus-visible + .clientharbor-module-switch-track { outline: 2px solid #1047dc; outline-offset: 3px; }
+.clientharbor-admin .clientharbor-module-switch-state { font-weight: 600; }
+.clientharbor-admin .clientharbor-module-switch-on { display: none; }
+.clientharbor-admin .clientharbor-module-switch-input:checked ~ .clientharbor-module-switch-state .clientharbor-module-switch-on { display: inline; }
+.clientharbor-admin .clientharbor-module-switch-input:checked ~ .clientharbor-module-switch-state .clientharbor-module-switch-off { display: none; }
+.clientharbor-admin .clientharbor-module-switch-input:disabled ~ span { cursor: not-allowed; opacity: .65; }
+.clientharbor-admin .clientharbor-module-switch-input[aria-invalid="true"] + .clientharbor-module-switch-track { border-color: #b32d2e; box-shadow: 0 0 0 1px #b32d2e; }
+@media (prefers-reduced-motion: reduce) {
+	.clientharbor-admin .clientharbor-module-switch-track::before { transition: none; }
+}
+@media (forced-colors: active) {
+	.clientharbor-admin .clientharbor-module-switch-track { background: Canvas; border-color: ButtonText; forced-color-adjust: none; }
+	.clientharbor-admin .clientharbor-module-switch-track::before { background: ButtonText; }
+	.clientharbor-admin .clientharbor-module-switch-input:checked + .clientharbor-module-switch-track { background: Highlight; border-color: Highlight; }
+	.clientharbor-admin .clientharbor-module-switch-input:checked + .clientharbor-module-switch-track::before { background: HighlightText; }
+	.clientharbor-admin .clientharbor-module-switch-input:focus-visible + .clientharbor-module-switch-track { outline-color: Highlight; }
+	.clientharbor-admin .clientharbor-module-switch-input[aria-invalid="true"] + .clientharbor-module-switch-track { border-color: CanvasText; box-shadow: 0 0 0 1px CanvasText; }
+	.clientharbor-admin .clientharbor-module-switch-input:disabled + .clientharbor-module-switch-track { border-color: GrayText; opacity: 1; }
+}
