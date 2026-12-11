@@ -1,0 +1,46 @@
+/* Dashboard authoring and keyboard ordering. */
+.clientharbor-widget-fields { background: #fff; border: 1px solid #d5dadf; border-radius: 4px; color: #1d2327; margin: 16px 0; padding: 16px; }
+.clientharbor-widget-field > label { display: block; font-weight: 600; margin-bottom: 6px; }
+.clientharbor-widget-field input:not([type="checkbox"]), .clientharbor-widget-field select, .clientharbor-widget-field textarea { max-width: 100%; }
+.clientharbor-widget-fields [hidden] { display: none; }
+.clientharbor-widget-drag, .clientharbor-personal-drag { cursor: grab; }
+.clientharbor-icon-preview { margin-left: 12px; vertical-align: middle; }
+/* Owned client workspace and meaningful main/side layout. */
+.clientharbor-workspace { box-sizing: border-box; margin: 0 auto; max-width: 1120px; overflow-wrap: anywhere; }
+.clientharbor-workspace-full { max-width: none; }
+.clientharbor-client-dashboard { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.clientharbor-dashboard-normal, .clientharbor-dashboard-side { align-content: start; display: grid; gap: 16px; min-width: 0; }
+.clientharbor-dashboard-side:empty, .clientharbor-dashboard-normal:empty { display: none; }
+.clientharbor-columns-2 .clientharbor-dashboard-normal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.clientharbor-columns-3 .clientharbor-dashboard-normal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.clientharbor-columns-4 .clientharbor-dashboard-normal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.clientharbor-has-side.clientharbor-columns-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.clientharbor-has-side.clientharbor-columns-3 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.clientharbor-has-side.clientharbor-columns-4 { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+.clientharbor-has-side.clientharbor-columns-2 .clientharbor-dashboard-normal { grid-template-columns: minmax(0, 1fr); }
+.clientharbor-has-side.clientharbor-columns-3 .clientharbor-dashboard-normal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.clientharbor-has-side.clientharbor-columns-4 .clientharbor-dashboard-normal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.clientharbor-client-widget { background: #fff; border: 1px solid #d5dadf; border-radius: 4px; box-sizing: border-box; color: #1d2327; min-width: 0; padding: 16px; }
+.clientharbor-client-widget > h2 { font-size: 16px; line-height: 1.4; margin: 0 0 12px; padding: 0; }
+.clientharbor-widget-body { box-sizing: border-box; min-width: 0; }
+.clientharbor-widget-body img, .clientharbor-widget-body video, .clientharbor-widget-body input, .clientharbor-widget-body textarea, .clientharbor-widget-body select { box-sizing: border-box; max-width: 100%; }
+.clientharbor-widget-body img, .clientharbor-widget-body video { height: auto; }
+.clientharbor-widget-body pre, .clientharbor-widget-body table { max-width: 100%; overflow: auto; }
+.clientharbor-shortcut { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 0; text-decoration: none; }
+.clientharbor-shortcut .dashicons { font-size: 30px; height: 30px; width: 30px; }
+.clientharbor-shortcut svg, .clientharbor-shortcut-image { height: 40px; max-width: 60px; object-fit: contain; width: 40px; }
+.clientharbor-personal-order { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.clientharbor-feed { margin-left: 16px; }
+.clientharbor-feed > li { margin-bottom: 16px; }
+/* Local/provider video and native keyboard-accessible dialog. */
+.clientharbor-video iframe, .clientharbor-video video, .clientharbor-video-dialog iframe, .clientharbor-video-dialog video { aspect-ratio: 16 / 9; border: 0; display: block; width: 100%; }
+.clientharbor-open-video { align-items: center; background: #f0f4ff; border: 1px solid #1047dc; border-radius: 4px; color: #1047dc; cursor: pointer; display: flex; flex-direction: column; gap: 12px; padding: 16px; width: 100%; }
+.clientharbor-open-video > img { max-height: 220px; object-fit: contain; }
+.clientharbor-open-video:focus-visible { outline: 2px solid #1047dc; outline-offset: 3px; }
+.clientharbor-video-dialog { background: #fff; border: 1px solid #d5dadf; border-radius: 4px; color: #1d2327; max-width: 900px; padding: 16px; width: 85vw; }
+.clientharbor-video-dialog::backdrop { background: rgba(0, 0, 0, .7); color: #fff; }
+.clientharbor-video-dialog > button { margin-bottom: 12px; }
+/* Welcome placement and selected nonessential native chrome. */
+.clientharbor-welcome { background: #f0f4ff; border: 1px solid #c7d6ff; border-radius: 4px; color: #1d2327; grid-column: 1 / -1; margin-bottom: 16px; padding: 20px; }
+.clientharbor-dashboard-hide-title #clientharbor-client-workspace > .postbox-header { display: none; }
+.clientharbor-dashboard-hide-notices .notice.notice-info.is-dismissible, .clientharbor-dashboard-hide-notices .notice.notice-success.is-dismissible { display: none; }

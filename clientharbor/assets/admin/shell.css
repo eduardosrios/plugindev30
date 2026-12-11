@@ -1,0 +1,284 @@
+/* ClientHarbor management shell. Other WordPress screens retain native styles. */
+.clientharbor-admin {
+    margin: 20px 20px 0 0;
+    background: #f5f6f8;
+    color: #1d2327;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.clientharbor-admin *,
+.clientharbor-admin *::before,
+.clientharbor-admin *::after {
+    box-sizing: border-box;
+}
+.clientharbor-admin [hidden] {
+    display: none !important;
+}
+.clientharbor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 104px;
+    padding: 24px;
+    background: #1047dc;
+    color: #fff;
+}
+.clientharbor-header-identity,
+.clientharbor-header-actions {
+    display: flex;
+    align-items: center;
+}
+.clientharbor-header-logo {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin-right: 16px;
+    object-fit: contain;
+    filter: invert(1);
+}
+.clientharbor-header .clientharbor-product-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.clientharbor-header .clientharbor-product-subtitle {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+.clientharbor-header-actions {
+    flex-shrink: 0;
+    margin-left: 24px;
+}
+.clientharbor-header-actions a {
+    padding: 8px 16px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    background: #1047dc;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+.clientharbor-header-actions a + a {
+    margin-left: 12px;
+}
+.clientharbor-header-actions a:hover {
+    background: #0d3bb8;
+    color: #fff;
+}
+.clientharbor-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 8px;
+    border: 1px solid #d5dadf;
+    border-top: 0;
+    background: #fff;
+    color: #50575e;
+}
+.clientharbor-navigation a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px;
+    border-bottom: 3px solid transparent;
+    background: #fff;
+    color: #50575e;
+    font-weight: 600;
+    text-decoration: none;
+}
+.clientharbor-navigation a:hover {
+    background: #f5f6f8;
+    color: #1047dc;
+}
+.clientharbor-navigation a[aria-current="page"] {
+    border-bottom-color: #1047dc;
+    background: #fff;
+    color: #1047dc;
+}
+.clientharbor-main {
+    min-width: 0;
+    padding: 24px 0;
+}
+.clientharbor-page-heading {
+    margin-bottom: 24px;
+}
+.clientharbor-page-heading h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    background: #f5f6f8;
+    color: #1d2327;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.clientharbor-page-heading p {
+    max-width: 76em;
+    margin: 8px 0 0;
+    background: #f5f6f8;
+    color: #50575e;
+}
+.clientharbor-panel {
+    margin: 0 0 24px;
+    padding: 24px;
+    border: 1px solid #d5dadf;
+    border-radius: 4px;
+    background: #fff;
+    color: #1d2327;
+}
+.clientharbor-panel h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+.clientharbor-panel h3 {
+    margin-top: 24px;
+    font-size: 14px;
+}
+.clientharbor-panel p:last-child {
+    margin-bottom: 0;
+}
+.clientharbor-panel + .clientharbor-panel {
+    margin-top: 24px;
+}
+.clientharbor-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+    border-bottom: 1px solid #d5dadf;
+}
+.clientharbor-category-tabs button {
+    min-height: 40px;
+    margin: 0 8px -1px 0;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: #f5f6f8;
+    color: #50575e;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.clientharbor-category-tabs button[aria-selected="true"] {
+    border-bottom-color: #1047dc;
+    background: #fff;
+    color: #1047dc;
+}
+.clientharbor-category-tabs button:hover {
+    background: #eef3ff;
+    color: #1047dc;
+}
+.clientharbor-admin a:focus-visible,
+.clientharbor-admin button:focus-visible,
+.clientharbor-admin input:focus-visible,
+.clientharbor-admin select:focus-visible,
+.clientharbor-admin textarea:focus-visible {
+    outline: 2px solid #1047dc;
+    outline-offset: 2px;
+}
+.clientharbor-header a:focus-visible {
+    outline-color: #fff;
+}
+.clientharbor-admin .button-primary {
+    border-color: #0d3bb8;
+    background: #1047dc;
+    color: #fff;
+}
+.clientharbor-admin .button-primary:hover,
+.clientharbor-admin .button-primary:focus {
+    border-color: #0b329a;
+    background: #0d3bb8;
+    color: #fff;
+}
+.clientharbor-admin .button,
+.clientharbor-admin input:not([type="checkbox"]):not([type="radio"]),
+.clientharbor-admin select,
+.clientharbor-admin textarea {
+    max-width: 100%;
+    border-radius: 4px;
+}
+.clientharbor-admin .button,
+.clientharbor-admin input:not([type="checkbox"]):not([type="radio"]),
+.clientharbor-admin select {
+    min-height: 36px;
+}
+.clientharbor-admin textarea {
+    width: 100%;
+}
+.clientharbor-admin .form-table th {
+    width: 220px;
+    padding-right: 24px;
+}
+.clientharbor-admin .form-table td {
+    padding-right: 0;
+}
+.clientharbor-admin .description {
+    max-width: 65em;
+    background: #fff;
+    color: #50575e;
+    font-size: 13px;
+}
+.clientharbor-admin [aria-invalid="true"] {
+    border-color: #b32d2e;
+}
+.clientharbor-form-status {
+    min-height: 21px;
+    font-size: 13px;
+}
+.clientharbor-instructions-section {
+    max-width: 1120px;
+}
+.clientharbor-instructions-section li {
+    margin-bottom: 8px;
+}
+.clientharbor-instructions-section dt {
+    margin-top: 16px;
+    font-weight: 600;
+}
+.clientharbor-instructions-section dd {
+    max-width: 76em;
+    margin: 4px 0 0;
+}
+@media screen and (max-width: 1100px) {
+    .clientharbor-header {
+        flex-wrap: wrap;
+    }
+    .clientharbor-header-actions {
+        margin: 16px 0 0 60px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .clientharbor-admin {
+        margin-right: 10px;
+    }
+    .clientharbor-header,
+    .clientharbor-panel {
+        padding: 16px;
+    }
+    .clientharbor-header .clientharbor-product-title {
+        font-size: 20px;
+    }
+    .clientharbor-header-logo {
+        margin-right: 12px;
+    }
+    .clientharbor-header-actions {
+        margin-left: 0;
+    }
+    .clientharbor-navigation {
+        padding: 0 4px;
+    }
+    .clientharbor-navigation a {
+        min-height: 44px;
+        padding: 10px;
+    }
+    .clientharbor-admin .form-table th,
+    .clientharbor-admin .form-table td {
+        display: block;
+        width: auto;
+        padding: 8px 0;
+    }
+    .clientharbor-admin .button,
+    .clientharbor-admin input:not([type="checkbox"]):not([type="radio"]),
+    .clientharbor-admin select {
+        min-height: 40px;
+    }
+}

@@ -1,0 +1,40 @@
+/* Scoped client chrome. Editor canvases and authored content retain their colors. */
+body.clientharbor-branded { --clientharbor-accent: var(--clientharbor-primary); background: var(--clientharbor-canvas); font-family: var(--clientharbor-font), sans-serif; font-size: var(--clientharbor-font-size); }
+body.clientharbor-branded #wpcontent, body.clientharbor-branded #wpfooter { background: var(--clientharbor-canvas); color: var(--clientharbor-text); }
+body.clientharbor-branded #adminmenuback, body.clientharbor-branded #adminmenuwrap, body.clientharbor-branded #adminmenu, body.clientharbor-branded #wpadminbar { background: var(--clientharbor-menu); color: var(--clientharbor-menu-text); }
+body.clientharbor-branded #adminmenu a, body.clientharbor-branded #wpadminbar .ab-item, body.clientharbor-branded #wpadminbar .ab-icon::before { color: var(--clientharbor-menu-text); }
+body.clientharbor-branded #adminmenu .wp-submenu { background: var(--clientharbor-menu); }
+body.clientharbor-branded #adminmenu .current a.menu-top, body.clientharbor-branded #adminmenu a:hover, body.clientharbor-branded #adminmenu a:focus { background: var(--clientharbor-accent); color: var(--clientharbor-on-primary); }
+body.clientharbor-branded #wpbody-content > .wrap > h1, body.clientharbor-branded #wpbody-content > .wrap > h2 { color: var(--clientharbor-text); }
+body.clientharbor-branded .postbox, body.clientharbor-branded .widefat, body.clientharbor-branded .widefat thead, body.clientharbor-branded .widefat tfoot, body.clientharbor-branded .card { background: var(--clientharbor-surface); color: var(--clientharbor-text); }
+body.clientharbor-branded .widefat td, body.clientharbor-branded .widefat th, body.clientharbor-branded .postbox-header h2 { color: var(--clientharbor-text); }
+body.clientharbor-branded .striped > tbody > :nth-child(odd) { background: var(--clientharbor-canvas); }
+body.clientharbor-branded .button-primary { background: var(--clientharbor-accent); color: var(--clientharbor-on-primary); border-color: var(--clientharbor-primary); text-shadow: none; }
+body.clientharbor-branded .button-primary:hover, body.clientharbor-branded .button-primary:focus { background: var(--clientharbor-primary); color: var(--clientharbor-on-primary); }
+body.clientharbor-branded .notice { background: var(--clientharbor-surface); color: var(--clientharbor-text); }
+body.clientharbor-branded .clientharbor-identity-logo { display: block; max-width: 100%; max-height: 56px; object-fit: contain; margin: 12px auto; }
+body.clientharbor-branded #wpadminbar .clientharbor-identity-logo { max-height: 24px; width: auto; margin: 3px 4px; }
+body.clientharbor-branded.clientharbor-dark { --clientharbor-canvas: #111827; --clientharbor-surface: #1f2937; --clientharbor-text: #f3f4f6; --clientharbor-menu: #111827; --clientharbor-menu-text: #f3f4f6; --clientharbor-primary: #a9c1ff; --clientharbor-on-primary: #172033; --clientharbor-accent: #a9c1ff; }
+body.clientharbor-branded.clientharbor-dark #wpbody-content > .wrap > a, body.clientharbor-branded.clientharbor-dark .widefat a, body.clientharbor-branded.clientharbor-dark .postbox a { color: #a9c1ff; }
+body.clientharbor-branded.clientharbor-dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]), body.clientharbor-branded.clientharbor-dark select, body.clientharbor-branded.clientharbor-dark textarea { background: #1f2937; color: #f3f4f6; border-color: #73839a; }
+body.clientharbor-branded.clientharbor-dark .description { color: #cbd5e1; }
+body.clientharbor-branded .clientharbor-header, body.clientharbor-branded .clientharbor-topbar { background: #1047dc; color: #fff; }
+@media (min-width: 961px) {
+ body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #adminmenuback, body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #adminmenuwrap, body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #adminmenu, body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #adminmenu .wp-submenu { width: var(--clientharbor-menu-width); }
+ body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #wpcontent, body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #wpfooter { margin-left: var(--clientharbor-menu-width); }
+ body.clientharbor-branded:not(.folded):not(.clientharbor-horizontal) #adminmenu li:not(.wp-has-current-submenu) .wp-submenu { left: var(--clientharbor-menu-width); }
+}
+@media (prefers-color-scheme: dark) {
+ body.clientharbor-branded.clientharbor-mode-system { --clientharbor-canvas: #111827; --clientharbor-surface: #1f2937; --clientharbor-text: #f3f4f6; --clientharbor-menu: #111827; --clientharbor-menu-text: #f3f4f6; }
+}
+body.clientharbor-branded.clientharbor-dark .clientharbor-admin { background: var(--clientharbor-canvas); color: var(--clientharbor-text); }
+body.clientharbor-branded.clientharbor-dark .clientharbor-panel, body.clientharbor-branded.clientharbor-dark .clientharbor-brand-group, body.clientharbor-branded.clientharbor-dark .clientharbor-route-entry, body.clientharbor-branded.clientharbor-dark .clientharbor-code-entry, body.clientharbor-branded.clientharbor-dark .clientharbor-brand-preview { background: var(--clientharbor-surface); color: var(--clientharbor-text); }
+body.clientharbor-branded.clientharbor-dark .clientharbor-page-heading h1, body.clientharbor-branded.clientharbor-dark .clientharbor-page-heading p { background: var(--clientharbor-canvas); color: var(--clientharbor-text); }
+body.clientharbor-branded.clientharbor-dark .clientharbor-main h1, body.clientharbor-branded.clientharbor-dark .clientharbor-main h2, body.clientharbor-branded.clientharbor-dark .clientharbor-main h3, body.clientharbor-branded.clientharbor-dark .notice p { color: inherit; }
+body.clientharbor-branded.clientharbor-dark .clientharbor-admin .description { background: transparent; color: #cbd5e1; }
+body.clientharbor-branded.clientharbor-dark .clientharbor-navigation, body.clientharbor-branded.clientharbor-dark .clientharbor-navigation a, body.clientharbor-branded.clientharbor-dark .clientharbor-brand-tabs button, body.clientharbor-branded.clientharbor-dark .clientharbor-category-tabs button { background: var(--clientharbor-surface); color: var(--clientharbor-text); }
+body.clientharbor-branded.clientharbor-dark .clientharbor-navigation a[aria-current="page"], body.clientharbor-branded.clientharbor-dark .clientharbor-brand-tabs button[aria-selected="true"], body.clientharbor-branded.clientharbor-dark .clientharbor-category-tabs button[aria-selected="true"] { border-bottom-color: #a9c1ff; color: #a9c1ff; }
+
+body.clientharbor-branded .clientharbor-editor-identity svg { visibility: hidden; }
+
+body.clientharbor-branded.clientharbor-dark .button:not(.button-primary) { background: #1f2937; color: #c3d2ff; border-color: #73839a; }

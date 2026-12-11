@@ -1,0 +1,30 @@
+/* Native login and recovery controls; no replacement authentication form. */
+body.login.clientharbor-login { background-color: var(--clientharbor-login-bg); background-size: cover; background-position: center; background-attachment: fixed; color: var(--clientharbor-login-text); font-family: var(--clientharbor-login-font), sans-serif; font-size: var(--clientharbor-login-size); min-height: 100vh; height: auto; }
+body.login.clientharbor-login #login { width: var(--clientharbor-login-width); max-width: calc(100% - 32px); padding: 32px 0 24px; margin-top: 56px; background: var(--clientharbor-login-surface); border-radius: var(--clientharbor-login-radius); }
+body.login.clientharbor-login #login form { background: var(--clientharbor-login-surface); color: var(--clientharbor-login-text); padding: var(--clientharbor-login-padding); border: var(--clientharbor-login-border-width) solid var(--clientharbor-login-border); border-radius: var(--clientharbor-login-radius); box-shadow: 0 4px 16px rgba(23,32,51,.08); margin-top: 24px; display: flow-root; overflow: visible; }
+body.login.clientharbor-login #login label { color: var(--clientharbor-login-text); font-size: var(--clientharbor-login-size); }
+body.login.clientharbor-login #login input[type="text"], body.login.clientharbor-login #login input[type="password"], body.login.clientharbor-login #login input[type="email"] { box-sizing: border-box; width: 100%; min-height: 44px; font-size: var(--clientharbor-login-size); background: var(--clientharbor-login-surface); color: var(--clientharbor-login-text); border: 1px solid var(--clientharbor-login-border); border-radius: var(--clientharbor-login-radius); margin-bottom: var(--clientharbor-login-space); }
+body.login.clientharbor-login #login .button-primary { box-sizing: border-box; min-height: var(--clientharbor-login-button-height); padding: 8px 16px; background: var(--clientharbor-login-primary); border-color: var(--clientharbor-login-primary); color: var(--clientharbor-login-button-text); border-radius: var(--clientharbor-login-radius); text-shadow: none; font-size: var(--clientharbor-login-size); }
+body.login.clientharbor-login #login .button-primary:hover { filter: brightness(.92); }
+body.login.clientharbor-login #login input:focus, body.login.clientharbor-login #login button:focus-visible, body.login.clientharbor-login #login a:focus-visible { outline: 3px solid var(--clientharbor-login-primary); outline-offset: 2px; box-shadow: none; }
+body.login.clientharbor-login #login .wp-hide-pw { color: var(--clientharbor-login-primary); min-height: 44px; }
+body.login.clientharbor-login #login .message, body.login.clientharbor-login #login .notice, body.login.clientharbor-login #login #login_error { background: var(--clientharbor-login-surface); color: var(--clientharbor-login-text); border-radius: var(--clientharbor-login-radius); overflow-wrap: anywhere; }
+body.login.clientharbor-login #login h1 a { max-width: 100%; background-position: center; background-repeat: no-repeat; }
+body.login.clientharbor-login #login h2, body.login.clientharbor-login .clientharbor-login-introduction { overflow-wrap: anywhere; }
+body.login.clientharbor-login .clientharbor-login-heading { font-size: 26px; line-height: 1.2; text-align: center; margin: 16px 0 8px; }
+body.login.clientharbor-login .clientharbor-login-introduction { text-align: center; margin: 0 0 24px; }
+body.login.clientharbor-login #login #nav, body.login.clientharbor-login #login #backtoblog, body.login.clientharbor-login .privacy-policy-page-link, body.login.clientharbor-login .language-switcher, body.login.clientharbor-login .clientharbor-login-footer { background: var(--clientharbor-login-surface); color: var(--clientharbor-login-text); padding: 12px 16px; border-radius: var(--clientharbor-login-radius); }
+body.login.clientharbor-login #login #nav a, body.login.clientharbor-login #login #backtoblog a, body.login.clientharbor-login .privacy-policy-page-link a { color: var(--clientharbor-login-text); text-decoration: underline; }
+body.login.clientharbor-login .language-switcher { width: fit-content; max-width: calc(100% - 32px); margin: 0 auto 24px; }
+body.login.clientharbor-login .clientharbor-login-footer { max-width: calc(100% - 32px); width: var(--clientharbor-login-width); box-sizing: border-box; margin: 0 auto 24px; text-align: center; }
+body.login.clientharbor-login .clientharbor-login-aside { display: none; }
+body.login.clientharbor-login.clientharbor-dark { --clientharbor-login-bg: #111827; --clientharbor-login-surface: #1f2937; --clientharbor-login-text: #f3f4f6; --clientharbor-login-border: #73839a; }
+@media (min-width: 960px) {
+ body.login.clientharbor-login-split { padding-left: 50%; box-sizing: border-box; }
+ body.login.clientharbor-login-split #login { max-width: calc(100% - 64px); }
+ body.login.clientharbor-login-split .clientharbor-login-aside { position: fixed; left: 0; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; justify-content: center; padding: 64px; box-sizing: border-box; background: var(--clientharbor-login-primary); color: var(--clientharbor-login-button-text); overflow: auto; }
+ body.login.clientharbor-login-split .clientharbor-login-aside h2 { font-size: 36px; line-height: 1.2; overflow-wrap: anywhere; }
+}
+@media (max-width: 600px) { body.login.clientharbor-login #login { padding-top: 24px; margin-top: 32px; } body.login.clientharbor-login #login form { padding: 24px; } body.login.clientharbor-login #login .submit .button-primary { width: 100%; margin-top: 16px; } }
+@media (max-width: 360px) { body.login.clientharbor-login #login form { padding: 16px; } }
+@media (prefers-color-scheme: dark) { body.login.clientharbor-login.clientharbor-mode-system { --clientharbor-login-bg: #111827; --clientharbor-login-surface: #1f2937; --clientharbor-login-text: #f3f4f6; --clientharbor-login-border: #73839a; } }

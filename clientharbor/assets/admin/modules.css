@@ -1,0 +1,5 @@
+.clientharbor-admin .clientharbor-modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.clientharbor-admin .clientharbor-modules-grid .clientharbor-panel { margin: 0; }
+.clientharbor-admin .clientharbor-modules-grid h3 { margin-top: 0; }
+.clientharbor-admin [data-clientharbor-module-form][aria-busy="true"] { opacity: .75; }
+.clientharbor-admin [data-clientharbor-module-status] { min-height: 2.8em; }

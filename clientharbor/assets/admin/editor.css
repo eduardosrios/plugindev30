@@ -1,0 +1,219 @@
+/* Private content controls and scoped native/admin rendering. */
+.clientharbor-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.clientharbor-page-heading h2 {
+    margin: 0;
+}
+.clientharbor-page-heading p {
+    color: #50575e;
+    background-color: inherit;
+    margin-bottom: 0;
+}
+.clientharbor-editor-panel {
+    background: #fff;
+    color: #1d2327;
+    border: 1px solid #d5dadf;
+    border-radius: 4px;
+    padding: 24px;
+    margin: 0 0 24px;
+    min-width: 0;
+}
+.clientharbor-editor-panel legend {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 0 4px;
+}
+.clientharbor-editor-panel h3 {
+    margin-top: 0;
+}
+.clientharbor-page-editor {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 24px;
+}
+.clientharbor-editor-main {
+    flex: 1;
+}
+.clientharbor-editor-sidebar {
+    flex: 0 0 300px;
+    min-width: 0;
+}
+.clientharbor-field {
+    margin: 0 0 20px;
+}
+.clientharbor-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.clientharbor-field input,
+.clientharbor-field select,
+.clientharbor-field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 36px;
+}
+.clientharbor-field .description {
+    display: block;
+    margin-top: 6px;
+}
+.clientharbor-check {
+    display: block;
+    margin-bottom: 12px;
+}
+.clientharbor-role-choices {
+    border-top: 1px solid #d5dadf;
+    padding-top: 12px;
+}
+.clientharbor-content-actions {
+    margin: 16px 0 24px;
+}
+.clientharbor-content-actions .button,
+.clientharbor-row-actions a {
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+.clientharbor-page-list {
+    overflow-x: auto;
+}
+.clientharbor-page-list table {
+    min-width: 640px;
+}
+.clientharbor-dirty {
+    display: inline-block;
+    margin: 8px;
+    color: #8a4b00;
+    background-color: inherit;
+}
+.clientharbor-pages [hidden] {
+    display: none;
+}
+.clientharbor-page-delete {
+    border-top: 1px solid #d5dadf;
+    padding: 20px 0;
+}
+.clientharbor-page-delete label {
+    margin-right: 12px;
+}
+.clientharbor-owned-page {
+    box-sizing: border-box;
+    max-width: 1120px;
+    width: 100%;
+    min-width: 0;
+}
+.clientharbor-page-fullwidth {
+    max-width: none;
+}
+.clientharbor-owned-page > h1 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0 0 24px;
+}
+.clientharbor-content {
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+.clientharbor-content img,
+.clientharbor-content video {
+    max-width: 100%;
+    height: auto;
+}
+.clientharbor-content .wp-block-columns {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+}
+.clientharbor-content .wp-block-column {
+    flex: 1;
+    min-width: 0;
+}
+.clientharbor-content .wp-block-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.clientharbor-content .wp-block-button__link {
+    display: inline-block;
+    text-decoration: none;
+}
+.clientharbor-content figure {
+    margin-left: 0;
+    margin-right: 0;
+}
+.clientharbor-builder-frame,
+.clientharbor-external-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #fff;
+    color: #1d2327;
+}
+.clientharbor-builder-frame {
+    height: 600px;
+    min-height: 320px;
+}
+.clientharbor-external-frame {
+    height: 70vh;
+    min-height: 480px;
+}
+.clientharbor-document {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #1d2327;
+    font-family: system-ui, sans-serif;
+}
+.clientharbor-preview-label {
+    padding: 12px 24px;
+    margin: 0;
+    background: #eef3ff;
+    color: #1d2327;
+}
+body.clientharbor-hide-page-notices #wpbody-content > .notice-info,
+body.clientharbor-hide-page-notices #wpbody-content > .notice-success {
+    display: none;
+}
+.clientharbor-pages a:focus-visible,
+.clientharbor-pages button:focus-visible,
+.clientharbor-pages input:focus-visible,
+.clientharbor-pages select:focus-visible,
+.clientharbor-pages textarea:focus-visible {
+    outline: 2px solid #1047dc;
+    outline-offset: 2px;
+}
+@media screen and (max-width: 1100px) {
+    .clientharbor-page-editor {
+        display: block;
+    }
+    .clientharbor-editor-sidebar {
+        width: 100%;
+    }
+}
+@media screen and (max-width: 782px) {
+    .clientharbor-content .wp-block-columns {
+        flex-direction: column;
+    }
+    .clientharbor-content .wp-block-column {
+        flex-basis: auto !important;
+        width: 100%;
+    }
+    .clientharbor-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .clientharbor-editor-panel {
+        padding: 16px;
+    }
+    .clientharbor-page-delete label {
+        display: block;
+        margin-bottom: 12px;
+    }
+}

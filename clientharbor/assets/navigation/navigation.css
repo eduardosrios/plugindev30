@@ -1,0 +1,91 @@
+/* Settings editors and embedded destinations. */
+.clientharbor-panel .clientharbor-field > label,
+.clientharbor-panel .clientharbor-field > label > textarea {
+    display: block;
+}
+.clientharbor-panel .clientharbor-field > label { font-weight: 600; margin-bottom: 6px; }
+.clientharbor-panel .clientharbor-field > input,
+.clientharbor-panel .clientharbor-field > select,
+.clientharbor-panel .clientharbor-field textarea { max-width: 100%; width: 100%; }
+.clientharbor-panel .clientharbor-field { max-width: 650px; }
+.clientharbor-panel .clientharbor-field select[multiple] { min-height: 100px; }
+.clientharbor-audience { border: 1px solid #d9e1ea; border-radius: 4px; margin: 20px 0; padding: 16px; max-width: 650px; }
+.clientharbor-audience legend { font-weight: 600; padding: 0 6px; }
+.clientharbor-rule { background: #fff; color: #1d2327; border: 1px solid #d9e1ea; border-radius: 4px; margin: 12px 0; padding: 16px; }
+.clientharbor-rule > summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 4px; }
+.clientharbor-rule > summary:focus-visible,
+.clientharbor-native-catalog > summary:focus-visible { outline: 2px solid #1047dc; outline-offset: 3px; }
+.clientharbor-repeat { max-width: 900px; }
+.clientharbor-row-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.clientharbor-native-catalog { border: 1px solid #d9e1ea; border-radius: 4px; margin: 16px 0; max-width: 900px; padding: 16px; }
+.clientharbor-native-catalog > summary { cursor: pointer; font-weight: 600; }
+.clientharbor-native-catalog li { align-items: flex-start; border-bottom: 1px solid #e8edf3; display: flex; gap: 16px; justify-content: space-between; padding: 10px 0; }
+.clientharbor-native-catalog li > span { overflow-wrap: anywhere; }
+.clientharbor-native-catalog .button { flex-shrink: 0; }
+.clientharbor-destination-frame { background: #fff; color: #1d2327; border: 1px solid #d9e1ea; min-height: 65vh; width: 100%; }
+/* Permitted destination search. */
+.clientharbor-quick-search { background: #fff; color: #1d2327; border: 1px solid #d9e1ea; border-radius: 4px; box-sizing: border-box; margin: 16px 20px 0 0; max-width: 600px; padding: 12px 16px; position: relative; }
+.clientharbor-quick-search > label { display: block; font-weight: 600; margin: 4px 0; }
+.clientharbor-quick-search input[type="search"] { max-width: 100%; width: 100%; }
+.clientharbor-quick-search ul { margin: 10px 0; max-height: 300px; overflow: auto; }
+.clientharbor-quick-search li { border-bottom: 1px solid #e8edf3; margin: 0; }
+.clientharbor-quick-search li > a { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; padding: 9px 4px; }
+.clientharbor-quick-search li small { background-color: #fff; color: #50575e; }
+.clientharbor-quick-search [hidden] { display: none; }
+.clientharbor-filtered-out { display: none !important; }
+.clientharbor-account > a { align-items: center; display: flex !important; gap: 8px; overflow-wrap: anywhere; padding: 12px; }
+.clientharbor-account .avatar { border-radius: 4px; height: 28px; width: 28px; }
+#adminmenu .clientharbor-menu-section > a { cursor: default; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+#adminmenu .clientharbor-menu-section > .wp-submenu { display: block; left: auto; position: static; top: auto; }
+#adminmenu .clientharbor-menu-separator { border-top: 1px solid #50575e; height: 1px; margin: 8px 0; }
+#adminmenu .clientharbor-menu-separator > a { display: none; }
+/* Selected native editing controls. */
+body.clientharbor-hide-color-picker.profile-php .user-admin-color-wrap,
+body.clientharbor-hide-color-picker.user-edit-php .user-admin-color-wrap,
+body.clientharbor-hide-profile-extras.profile-php .user-rich-editing-wrap,
+body.clientharbor-hide-profile-extras.profile-php .user-comment-shortcuts-wrap,
+body.clientharbor-hide-profile-extras.profile-php .user-description-wrap,
+body.clientharbor-hide-profile-extras.profile-php .user-url-wrap,
+body.clientharbor-hide-profile-extras.user-edit-php .user-rich-editing-wrap,
+body.clientharbor-hide-profile-extras.user-edit-php .user-comment-shortcuts-wrap,
+body.clientharbor-hide-profile-extras.user-edit-php .user-description-wrap,
+body.clientharbor-hide-profile-extras.user-edit-php .user-url-wrap { display: none; }
+body.clientharbor-hide-informational-notices .notice.notice-info.is-dismissible:not(.clientharbor-service-warning),
+body.clientharbor-hide-informational-notices .notice.notice-success.is-dismissible { display: none; }
+body.clientharbor-status-colors .wp-list-table .status-draft > td:first-of-type { border-left: 3px solid #b26200; }
+body.clientharbor-status-colors .wp-list-table .status-pending > td:first-of-type { border-left: 3px solid #8a4baf; }
+body.clientharbor-status-colors .wp-list-table .status-publish > td:first-of-type { border-left: 3px solid #008548; }
+body.clientharbor-status-colors .wp-list-table .status-private > td:first-of-type { border-left: 3px solid #1047dc; }
+@media screen and (min-width: 783px) {
+    body.clientharbor-submenu-toggle #adminmenu .wp-has-submenu > .wp-submenu,
+    body.clientharbor-submenu-accordion #adminmenu .wp-has-submenu > .wp-submenu,
+    body.clientharbor-submenu-two-step #adminmenu .wp-has-submenu > .wp-submenu { display: none; }
+    body.clientharbor-submenu-toggle #adminmenu .clientharbor-submenu-open > .wp-submenu,
+    body.clientharbor-submenu-accordion #adminmenu .clientharbor-submenu-open > .wp-submenu,
+    body.clientharbor-submenu-two-step #adminmenu .clientharbor-submenu-open > .wp-submenu { display: block; }
+    body.clientharbor-menu-layout-horizontal #adminmenuback { display: none; }
+    body.clientharbor-menu-layout-horizontal #adminmenuwrap { float: none; position: relative; width: 100%; }
+    body.clientharbor-menu-layout-horizontal #adminmenu { display: flex; flex-wrap: wrap; margin: 0; width: 100%; }
+    body.clientharbor-menu-layout-horizontal #adminmenu > li { flex: 0 0 auto; min-width: 48px; position: relative; width: auto; }
+    body.clientharbor-menu-layout-horizontal #adminmenu > li.wp-menu-separator,
+    body.clientharbor-menu-layout-horizontal #collapse-menu { display: none; }
+    body.clientharbor-menu-layout-horizontal #adminmenu a.menu-top { display: flex; min-height: 42px; padding-right: 12px; }
+    body.clientharbor-menu-layout-horizontal #adminmenu .wp-menu-name { padding: 12px 0 12px 36px; }
+    body.clientharbor-menu-layout-horizontal #adminmenu .wp-submenu { left: 0; min-width: 190px; top: 100%; width: auto; z-index: 10001; }
+    body.clientharbor-menu-layout-horizontal #adminmenu .wp-menu-open > .wp-submenu { position: absolute; }
+    body.clientharbor-menu-layout-horizontal #wpcontent,
+    body.clientharbor-menu-layout-horizontal #wpfooter { margin-left: 0; }
+    body.clientharbor-menu-layout-horizontal #adminmenu .wp-has-current-submenu > a::after { display: none; }
+    body.clientharbor-menu-layout-horizontal.clientharbor-menu-display-icons #adminmenu .wp-menu-name { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+    body.clientharbor-menu-layout-horizontal.clientharbor-menu-display-text #adminmenu .wp-menu-image { display: none; }
+    body.clientharbor-menu-layout-horizontal.clientharbor-menu-display-text #adminmenu .wp-menu-name { padding-left: 12px; }
+    body.clientharbor-menu-layout-horizontal #adminmenu .clientharbor-menu-section > .wp-submenu { position: static; }
+}
+@media screen and (max-width: 782px) {
+    .clientharbor-native-catalog li { flex-direction: column; }
+}
+
+@media screen and (min-width: 783px) {
+    body.clientharbor-menu-layout-vertical:not(.folded) #adminmenu .clientharbor-submenu-open > .wp-submenu { left: auto; position: static; top: auto; }
+    body.clientharbor-menu-layout-horizontal #adminmenu .clientharbor-submenu-open > .wp-submenu { position: absolute; }
+}

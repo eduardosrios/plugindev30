@@ -1,0 +1,89 @@
+.clientharbor-mail-settings .clientharbor-panel,
+.clientharbor-help-item,
+.clientharbor-mail-entry {
+    background: #fff;
+    border: 1px solid #d5dadf;
+    border-radius: 4px;
+    margin: 0 0 24px;
+    padding: 20px;
+}
+.clientharbor-mail-field {
+    margin: 0 0 16px;
+    max-width: 800px;
+}
+.clientharbor-mail-field > label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.clientharbor-mail-settings textarea,
+.clientharbor-mail-field input:not([type="checkbox"]),
+.clientharbor-mail-field select,
+.clientharbor-help-item input:not([type="checkbox"]),
+.clientharbor-help-item textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 100%;
+}
+.clientharbor-mail-settings textarea {
+    min-height: 100px;
+}
+.clientharbor-mail-group {
+    border: 1px solid #d5dadf;
+    margin: 16px 0 24px;
+    padding: 16px;
+}
+.clientharbor-mail-group legend,
+.clientharbor-help-item legend {
+    font-weight: 600;
+    padding: 0 4px;
+}
+.clientharbor-mail-group select,
+.clientharbor-help-item select {
+    min-width: 220px;
+    max-width: 100%;
+}
+.clientharbor-mail-destructive {
+    border-top: 1px solid #d5dadf;
+    margin-top: 24px;
+    padding-top: 16px;
+}
+.clientharbor-mail-entry summary {
+    cursor: pointer;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.clientharbor-mail-entry pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.clientharbor-support-form input,
+.clientharbor-support-form textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 100%;
+}
+.clientharbor-support-form {
+    max-width: 640px;
+}
+.clientharbor-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.clientharbor-mail-settings :focus-visible,
+.clientharbor-support-form :focus-visible {
+    outline: 2px solid #1047dc;
+    outline-offset: 2px;
+}
+@media (max-width: 600px) {
+    .clientharbor-mail-settings .clientharbor-panel,
+    .clientharbor-help-item {
+        padding: 16px;
+    }
+    .clientharbor-mail-group select,
+    .clientharbor-help-item select {
+        min-width: 0;
+        width: 100%;
+    }
+}
