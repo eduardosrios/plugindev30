@@ -6,7 +6,9 @@
  * @since 1.0.0
  */
 
-if ( ! defined( 'ABSPATH' ) || ! clientharbor_can_manage() ) {
+defined( 'ABSPATH' ) || exit;
+
+if ( ! clientharbor_can_manage() ) {
 	exit;
 }
 
