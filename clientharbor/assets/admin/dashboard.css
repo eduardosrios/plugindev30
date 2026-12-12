@@ -1,4 +1,6 @@
+/* Table of contents: authoring; workspace layout; video dialog; welcome; native columns. */
 /* Dashboard authoring and keyboard ordering. */
+.clientharbor-dashboard-editor .clientharbor-dashboard-role { display: inline-block; margin: 0 16px 12px 0; }
 .clientharbor-widget-fields { background: #fff; border: 1px solid #d5dadf; border-radius: 4px; color: #1d2327; margin: 16px 0; padding: 16px; }
 .clientharbor-widget-field > label { display: block; font-weight: 600; margin-bottom: 6px; }
 .clientharbor-widget-field input:not([type="checkbox"]), .clientharbor-widget-field select, .clientharbor-widget-field textarea { max-width: 100%; }

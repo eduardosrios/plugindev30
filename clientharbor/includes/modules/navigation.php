@@ -1157,7 +1157,6 @@ function clientharbor_navigation_assets() {
 		return;
 	}
 	wp_enqueue_style( 'clientharbor-navigation', CLIENTHARBOR_URL . 'assets/navigation/navigation.css', array(), CLIENTHARBOR_VERSION );
-	wp_enqueue_script( 'clientharbor-navigation', CLIENTHARBOR_URL . 'assets/navigation/navigation.js', array(), CLIENTHARBOR_VERSION, true );
 	$settings = clientharbor_get_settings( 'navigation' );
 	$entries  = array();
 	foreach ( clientharbor_get_navigation() as $entry ) {
@@ -1195,9 +1194,8 @@ function clientharbor_navigation_assets() {
 			'domId' => isset( $separator['raw'][5] ) ? preg_replace( '/[^a-zA-Z0-9_:.]/', '-', $separator['raw'][5] ) : '',
 		);
 	}
-	wp_localize_script(
-		'clientharbor-navigation',
-		'clientharborNavigation',
+	$config = clientharbor_asset_data(
+		'navigation',
 		array(
 			'applies'       => $navigation,
 			'folded'        => $settings['folded'],
@@ -1215,6 +1213,10 @@ function clientharbor_navigation_assets() {
 			'separators'    => $separators,
 		)
 	);
+	if ( is_wp_error( $config ) ) {
+		return;
+	}
+	wp_enqueue_script( 'clientharbor-navigation', CLIENTHARBOR_URL . 'assets/navigation/navigation.js', array( 'clientharbor-config' ), CLIENTHARBOR_VERSION, true );
 }
 add_action( 'admin_enqueue_scripts', 'clientharbor_navigation_assets', 50 );
 

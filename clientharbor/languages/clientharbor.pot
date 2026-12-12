@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T07:08:04-03:00\n"
+"POT-Creation-Date: 2026-12-12T04:41:58-03:00\n"
 "Project-Id-Version: ClientHarbor 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clientharbor\n"
+"Report-Msgid-Bugs-To: https://codecanyon.net/user/webdesigntrade\n"
 "X-Domain: clientharbor\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -18,25 +18,23 @@ msgstr ""
 #: clientharbor.php:3
 #: admin/shell.php:57
 #: admin/shell.php:58
-#: admin/shell.php:162
+#: admin/shell.php:164
 msgid "ClientHarbor"
 msgstr ""
 
-#. Plugin URI of the plugin
-#. Author URI of the plugin
-#: clientharbor.php:4
-#: clientharbor.php:10
-msgid "https://codecanyon.net/user/webdesigntrade"
-msgstr ""
-
 #. Description of the plugin
-#: clientharbor.php:5
+#: clientharbor.php:4
 msgid "Build focused client dashboards, admin pages and branded WordPress workspaces."
 msgstr ""
 
 #. Author of the plugin
-#: clientharbor.php:9
+#: clientharbor.php:8
 msgid "Eduardo Silveira Rios"
+msgstr ""
+
+#. Author URI of the plugin
+#: clientharbor.php:9
+msgid "https://codecanyon.net/user/webdesigntrade"
 msgstr ""
 
 #: admin/shell.php:22
@@ -76,7 +74,7 @@ msgid "Tools"
 msgstr ""
 
 #: admin/shell.php:29
-#: admin/shell.php:186
+#: admin/shell.php:188
 #: admin/views/instructions.php:45
 msgid "Export/Import"
 msgstr ""
@@ -87,73 +85,73 @@ msgid "Instructions"
 msgstr ""
 
 #: admin/shell.php:43
-#: admin/shell.php:159
+#: admin/shell.php:161
 msgid "Support"
 msgstr ""
 
-#: admin/shell.php:129
+#: admin/shell.php:127
 msgid "Support (opens in a new tab)"
 msgstr ""
 
-#: admin/shell.php:142
+#: admin/shell.php:144
 msgid "You do not have permission to manage ClientHarbor."
 msgstr ""
 
-#: admin/shell.php:142
+#: admin/shell.php:144
 msgid "Access denied"
 msgstr ""
 
-#: admin/shell.php:148
+#: admin/shell.php:150
 msgid "This ClientHarbor page is unavailable."
 msgstr ""
 
-#: admin/shell.php:148
+#: admin/shell.php:150
 msgid "Page unavailable"
 msgstr ""
 
-#: admin/shell.php:151
+#: admin/shell.php:153
 #: admin/views/admin-pages.php:145
 msgid "Unsaved changes"
 msgstr ""
 
-#: admin/shell.php:151
+#: admin/shell.php:153
 #: admin/views/modules.php:31
 msgid "Saving..."
 msgstr ""
 
-#: admin/shell.php:155
+#: admin/shell.php:157
 msgid "Custom dashboards and admin pages for your clients."
 msgstr ""
 
-#: admin/shell.php:158
+#: admin/shell.php:160
 msgid "Docs"
 msgstr ""
 
-#: admin/shell.php:158
-#: admin/shell.php:159
-#: admin/shell.php:174
-#: admin/shell.php:224
-#: admin/shell.php:225
-#: admin/shell.php:228
+#: admin/shell.php:160
+#: admin/shell.php:161
+#: admin/shell.php:176
+#: admin/shell.php:226
+#: admin/shell.php:227
+#: admin/shell.php:230
 #: admin/views/instructions.php:19
 msgid " (opens in a new tab)"
 msgstr ""
 
-#: admin/shell.php:186
+#: admin/shell.php:188
 msgid "Transfer selected ClientHarbor settings and content with a review before changes are applied."
 msgstr ""
 
 #. translators: 1: linked icon author, 2: linked icon library.
-#: admin/shell.php:223
+#: admin/shell.php:225
 #, php-format
 msgid "Dashboard icon designed by %1$s from %2$s."
 msgstr ""
 
-#: admin/shell.php:228
+#: admin/shell.php:230
 msgid "Asset credits"
 msgstr ""
 
-#: admin/shell.php:242
+#: admin/shell.php:244
 msgid "This workflow is currently unavailable. Your saved configuration has not been changed."
 msgstr ""
 
@@ -205,7 +203,7 @@ msgstr ""
 #: admin/views/admin-pages.php:74
 #: admin/views/experience.php:160
 #: includes/modules/dashboard.php:71
-#: includes/modules/widgets.php:562
+#: includes/modules/widgets.php:570
 msgid "Title"
 msgstr ""
 
@@ -217,7 +215,7 @@ msgstr ""
 #: admin/views/admin-pages.php:42
 #: admin/views/experience.php:89
 #: admin/views/instructions.php:41
-#: includes/modules/branding.php:609
+#: includes/modules/branding.php:624
 #: includes/modules/dashboard.php:72
 #: includes/modules/navigation.php:983
 msgid "Audience"
@@ -247,7 +245,7 @@ msgstr ""
 #: admin/views/admin-pages.php:47
 #: admin/views/admin-pages.php:113
 #: admin/views/experience.php:91
-#: includes/modules/branding.php:609
+#: includes/modules/branding.php:624
 #: includes/modules/dashboard.php:73
 msgid "All authenticated users"
 msgstr ""
@@ -444,7 +442,7 @@ msgid "Audience & Recovery"
 msgstr ""
 
 #: admin/views/advanced.php:18
-#: includes/modules/code.php:351
+#: includes/modules/code.php:465
 #: includes/modules/data.php:97
 #: includes/modules/tools.php:36
 msgid "Custom Code"
@@ -828,7 +826,7 @@ msgid "Mobile"
 msgstr ""
 
 #: admin/views/branding.php:198
-#: includes/modules/branding.php:499
+#: includes/modules/branding.php:514
 msgid "Appearance"
 msgstr ""
 
@@ -837,14 +835,14 @@ msgid "Current policy"
 msgstr ""
 
 #: admin/views/branding.php:198
-#: includes/modules/branding.php:504
-#: includes/modules/branding.php:661
+#: includes/modules/branding.php:519
+#: includes/modules/branding.php:676
 msgid "Light"
 msgstr ""
 
 #: admin/views/branding.php:198
-#: includes/modules/branding.php:505
-#: includes/modules/branding.php:662
+#: includes/modules/branding.php:520
+#: includes/modules/branding.php:677
 msgid "Dark"
 msgstr ""
 
@@ -853,8 +851,8 @@ msgid "Sample state"
 msgstr ""
 
 #: admin/views/branding.php:199
-#: assets/branding/editor.js:63
-#: assets/branding/editor.js:77
+#: assets/branding/editor.js:66
+#: assets/branding/editor.js:99
 msgid "Log In"
 msgstr ""
 
@@ -883,12 +881,12 @@ msgid "Preview only. Save Changes publishes the selected settings group."
 msgstr ""
 
 #: admin/views/experience.php:92
-#: includes/modules/branding.php:609
+#: includes/modules/branding.php:624
 msgid "Selected roles"
 msgstr ""
 
 #: admin/views/experience.php:99
-#: includes/modules/branding.php:613
+#: includes/modules/branding.php:628
 msgid "Selected users"
 msgstr ""
 
@@ -922,20 +920,20 @@ msgstr ""
 
 #: admin/views/experience.php:173
 #: includes/modules/navigation.php:1061
-#: includes/modules/widgets.php:495
-#: includes/modules/widgets.php:654
+#: includes/modules/widgets.php:503
+#: includes/modules/widgets.php:662
 msgid "Move up"
 msgstr ""
 
 #: admin/views/experience.php:174
 #: includes/modules/navigation.php:1061
-#: includes/modules/widgets.php:495
-#: includes/modules/widgets.php:654
+#: includes/modules/widgets.php:503
+#: includes/modules/widgets.php:662
 msgid "Move down"
 msgstr ""
 
 #: admin/views/experience.php:175
-#: includes/modules/widgets.php:654
+#: includes/modules/widgets.php:662
 msgid "Remove"
 msgstr ""
 
@@ -1090,7 +1088,7 @@ msgid "Site defaults"
 msgstr ""
 
 #: admin/views/experience.php:264
-#: includes/modules/branding.php:657
+#: includes/modules/branding.php:672
 msgid "Custom"
 msgstr ""
 
@@ -1466,7 +1464,7 @@ msgstr ""
 
 #. translators: %s: Feature or asset name.
 #: admin/views/modules.php:41
-#: includes/modules/code.php:422
+#: includes/modules/code.php:536
 #, php-format
 msgid "Enable %s"
 msgstr ""
@@ -1818,6 +1816,14 @@ msgstr ""
 msgid "Access inspection, presentation recovery, examples and support-log tools cannot run until their services are available. No changes have been made."
 msgstr ""
 
+#: includes/assets.php:38
+msgid "This workspace enhancement is unavailable. Reload the page and try again."
+msgstr ""
+
+#: includes/assets.php:60
+msgid "A workspace enhancement could not be loaded. Reload this page and try again. Your saved content is unchanged."
+msgstr ""
+
 #: includes/builders/elementor.php:46
 msgid "Use a supported Elementor layout within 20 nested levels."
 msgstr ""
@@ -1936,8 +1942,8 @@ msgid "This layout is unavailable for your account."
 msgstr ""
 
 #: includes/builders/elementor.php:343
-#: includes/modules/admin-pages.php:507
-#: includes/modules/admin-pages.php:575
+#: includes/modules/admin-pages.php:525
+#: includes/modules/admin-pages.php:594
 msgid "You cannot preview this private layout."
 msgstr ""
 
@@ -2180,110 +2186,110 @@ msgstr ""
 msgid "Top-level menu"
 msgstr ""
 
-#: includes/modules/admin-pages.php:185
-#: includes/modules/admin-pages.php:213
+#: includes/modules/admin-pages.php:202
+#: includes/modules/admin-pages.php:231
 msgid "This admin page is unavailable for your account."
 msgstr ""
 
-#: includes/modules/admin-pages.php:238
+#: includes/modules/admin-pages.php:256
 msgid "This page’s destination is unavailable."
 msgstr ""
 
-#: includes/modules/admin-pages.php:240
+#: includes/modules/admin-pages.php:258
 msgid "Open destination"
 msgstr ""
 
-#: includes/modules/admin-pages.php:244
+#: includes/modules/admin-pages.php:262
 msgid "If the destination does not allow embedding, open it directly."
 msgstr ""
 
-#: includes/modules/admin-pages.php:255
+#: includes/modules/admin-pages.php:273
 msgid "You cannot manage admin pages."
 msgstr ""
 
-#: includes/modules/admin-pages.php:285
+#: includes/modules/admin-pages.php:303
 msgid "Complete the page title, editor and placement fields."
 msgstr ""
 
-#: includes/modules/admin-pages.php:290
+#: includes/modules/admin-pages.php:308
 msgid "Use a valid page, menu position and margin."
 msgstr ""
 
-#: includes/modules/admin-pages.php:294
+#: includes/modules/admin-pages.php:312
 msgid "Choose a supported editor, menu placement, position from 1–999 and margin from 0–96 pixels."
 msgstr ""
 
-#: includes/modules/admin-pages.php:298
+#: includes/modules/admin-pages.php:316
 msgid "Use the page form's state and display checkboxes."
 msgstr ""
 
-#: includes/modules/admin-pages.php:304
+#: includes/modules/admin-pages.php:322
 msgid "Select existing roles and users for the audience."
 msgstr ""
 
-#: includes/modules/admin-pages.php:308
+#: includes/modules/admin-pages.php:326
 msgid "Choose an existing role."
 msgstr ""
 
-#: includes/modules/admin-pages.php:313
+#: includes/modules/admin-pages.php:331
 #: includes/modules/support.php:93
 msgid "Choose an existing user."
 msgstr ""
 
-#: includes/modules/admin-pages.php:335
+#: includes/modules/admin-pages.php:353
 msgid "Enter valid page content."
 msgstr ""
 
-#: includes/modules/admin-pages.php:349
+#: includes/modules/admin-pages.php:367
 msgid "You cannot save admin pages."
 msgstr ""
 
-#: includes/modules/admin-pages.php:354
+#: includes/modules/admin-pages.php:372
 msgid "The page form was incomplete. No page was changed. Reduce the selected entries or increase the server input limit, then try again."
 msgstr ""
 
-#: includes/modules/admin-pages.php:365
+#: includes/modules/admin-pages.php:383
 msgid "The requested admin page is unavailable."
 msgstr ""
 
-#: includes/modules/admin-pages.php:367
+#: includes/modules/admin-pages.php:385
 msgid "Create a new page to use a different content editor. The original source has been preserved."
 msgstr ""
 
-#: includes/modules/admin-pages.php:373
+#: includes/modules/admin-pages.php:391
 msgid "Choose an existing layout only when creating a new page."
 msgstr ""
 
-#: includes/modules/admin-pages.php:383
+#: includes/modules/admin-pages.php:401
 msgid "Admin page saved. Edit its content, preview it, or open the active page."
 msgstr ""
 
-#: includes/modules/admin-pages.php:405
+#: includes/modules/admin-pages.php:423
 msgid "You cannot delete admin pages."
 msgstr ""
 
-#: includes/modules/admin-pages.php:410
+#: includes/modules/admin-pages.php:428
 msgid "Choose an existing admin page."
 msgstr ""
 
-#: includes/modules/admin-pages.php:411
+#: includes/modules/admin-pages.php:429
 msgid "Confirm the owned page before deleting it."
 msgstr ""
 
-#: includes/modules/admin-pages.php:416
+#: includes/modules/admin-pages.php:434
 msgid "Admin page moved to Trash."
 msgstr ""
 
-#: includes/modules/admin-pages.php:511
+#: includes/modules/admin-pages.php:529
 msgid "Choose an existing layout."
 msgstr ""
 
-#: includes/modules/admin-pages.php:526
-#: includes/modules/admin-pages.php:585
+#: includes/modules/admin-pages.php:544
+#: includes/modules/admin-pages.php:604
 msgid "This layout cannot be previewed yet."
 msgstr ""
 
-#: includes/modules/admin-pages.php:537
+#: includes/modules/admin-pages.php:556
 msgid "Manager preview. This does not publish the layout or change its audience."
 msgstr ""
 
@@ -2303,88 +2309,92 @@ msgstr ""
 msgid "Choose different dark appearance start and end times."
 msgstr ""
 
-#: includes/modules/branding.php:506
-#: includes/modules/branding.php:658
+#: includes/modules/branding.php:346
+msgid "This appearance asset is unavailable."
+msgstr ""
+
+#: includes/modules/branding.php:521
+#: includes/modules/branding.php:673
 msgid "System"
 msgstr ""
 
-#: includes/modules/branding.php:536
+#: includes/modules/branding.php:551
 msgid "You cannot change this appearance preference."
 msgstr ""
 
-#: includes/modules/branding.php:541
+#: includes/modules/branding.php:556
 msgid "Choose Light, Dark or System."
 msgstr ""
 
-#: includes/modules/branding.php:568
+#: includes/modules/branding.php:583
 msgid "Choose an explicit audience."
 msgstr ""
 
-#: includes/modules/branding.php:573
+#: includes/modules/branding.php:588
 msgid "Choose roles and users from the audience controls."
 msgstr ""
 
-#: includes/modules/branding.php:581
+#: includes/modules/branding.php:596
 msgid "Choose an existing user account."
 msgstr ""
 
-#: includes/modules/branding.php:587
+#: includes/modules/branding.php:602
 msgid "Choose valid existing roles."
 msgstr ""
 
-#: includes/modules/branding.php:622
+#: includes/modules/branding.php:637
 msgid "When All authenticated users is off, any selected role matches. If roles and users are both selected, both lists must match. An empty constrained audience matches nobody."
 msgstr ""
 
-#: includes/modules/branding.php:651
+#: includes/modules/branding.php:666
 msgid "Choose Image"
 msgstr ""
 
-#: includes/modules/branding.php:651
+#: includes/modules/branding.php:666
 msgid "Remove Image"
 msgstr ""
 
-#: includes/modules/branding.php:654
+#: includes/modules/branding.php:669
 msgid "Workspace"
 msgstr ""
 
-#: includes/modules/branding.php:655
+#: includes/modules/branding.php:670
 msgid "Slate"
 msgstr ""
 
-#: includes/modules/branding.php:656
+#: includes/modules/branding.php:671
 msgid "High Contrast"
 msgstr ""
 
-#: includes/modules/branding.php:659
+#: includes/modules/branding.php:674
 msgid "Serif"
 msgstr ""
 
-#: includes/modules/branding.php:660
+#: includes/modules/branding.php:675
 msgid "Monospace"
 msgstr ""
 
-#: includes/modules/branding.php:663
+#: includes/modules/branding.php:678
 msgid "Scheduled"
 msgstr ""
 
-#: includes/modules/branding.php:664
+#: includes/modules/branding.php:679
 msgid "User choice"
 msgstr ""
 
-#: includes/modules/branding.php:665
+#: includes/modules/branding.php:680
 msgid "Centered"
 msgstr ""
 
-#: includes/modules/branding.php:666
+#: includes/modules/branding.php:681
 msgid "Split"
 msgstr ""
 
-#: includes/modules/branding.php:667
+#: includes/modules/branding.php:682
 msgid "Login page"
 msgstr ""
 
-#: includes/modules/branding.php:668
+#: includes/modules/branding.php:683
 msgid "Site home"
 msgstr ""
 
@@ -2452,92 +2462,114 @@ msgstr ""
 msgid "ClientHarbor retained custom code but stopped executing it because its saved author or the current site policy no longer permits it. Review Custom Code in Advanced."
 msgstr ""
 
-#: includes/modules/code.php:351
+#: includes/modules/code.php:349
+#: includes/modules/code.php:353
+msgid "This custom-code asset is unavailable."
+msgstr ""
+
+#: includes/modules/code.php:375
+#: includes/modules/code.php:385
+msgid "This code preview is unavailable. Open a new preview."
+msgstr ""
+
+#: includes/modules/code.php:389
+msgid "This preview customization is inactive."
+msgstr ""
+
+#: includes/modules/code.php:465
 msgid "Trusted code is disabled by default. Each entry has an explicit surface; saved-author permission and current site policy are checked again before execution."
 msgstr ""
 
-#: includes/modules/code.php:353
+#: includes/modules/code.php:467
 msgid "Your current account cannot save or activate executable code. Existing code is retained."
 msgstr ""
 
-#: includes/modules/code.php:357
+#: includes/modules/code.php:471
 msgid "Enable custom code"
 msgstr ""
 
-#: includes/modules/code.php:362
+#: includes/modules/code.php:476
 msgid "Add Code Entry"
 msgstr ""
 
-#: includes/modules/code.php:364
+#: includes/modules/code.php:478
 msgid "Preview Code in New Tab"
 msgstr ""
 
-#: includes/modules/code.php:391
+#: includes/modules/code.php:505
 msgid "Scoped code entry"
 msgstr ""
 
-#: includes/modules/code.php:393
+#: includes/modules/code.php:507
 msgid "Surface"
 msgstr ""
 
-#: includes/modules/code.php:394
+#: includes/modules/code.php:508
 msgid "Owned record ID"
 msgstr ""
 
-#: includes/modules/code.php:395
+#: includes/modules/code.php:509
 msgid "Saved widget ID"
 msgstr ""
 
-#: includes/modules/code.php:402
+#: includes/modules/code.php:516
 msgid "Admin"
 msgstr ""
 
-#: includes/modules/code.php:403
+#: includes/modules/code.php:517
 msgid "Login"
 msgstr ""
 
-#: includes/modules/code.php:404
+#: includes/modules/code.php:518
 msgid "Owned Page"
 msgstr ""
 
-#: includes/modules/code.php:405
+#: includes/modules/code.php:519
 msgid "Widget"
 msgstr ""
 
-#: includes/modules/code.php:416
+#: includes/modules/code.php:530
 msgid "CSS"
 msgstr ""
 
-#: includes/modules/code.php:417
+#: includes/modules/code.php:531
 msgid "JavaScript"
 msgstr ""
 
-#: includes/modules/code.php:424
+#: includes/modules/code.php:538
 msgid "Remove Entry"
 msgstr ""
 
-#: includes/modules/code.php:450
+#: includes/modules/code.php:563
 msgid "You cannot preview executable code."
 msgstr ""
 
-#: includes/modules/code.php:461
+#: includes/modules/code.php:599
+msgid "The code preview could not be prepared. Open a new preview and try again."
+msgstr ""
+
+#: includes/modules/code.php:603
 msgid "Unsaved Custom Code Preview"
 msgstr ""
 
-#: includes/modules/code.php:461
+#: includes/modules/code.php:603
 msgid "Illustrative author preview. No settings were saved. The root parameter helps select this sample; trusted JavaScript has access to this entire document."
 msgstr ""
 
-#: includes/modules/code.php:464
+#: includes/modules/code.php:605
 msgid "Sample content"
 msgstr ""
 
-#: includes/modules/code.php:464
+#: includes/modules/code.php:605
 msgid "Use :scope for the root CSS selector or root for the JavaScript container parameter."
 msgstr ""
 
-#: includes/modules/code.php:464
+#: includes/modules/code.php:605
 msgid "Sample Action"
+msgstr ""
+
+#: includes/modules/code.php:617
+msgid "This preview asset is unavailable. Open a new preview and try again."
 msgstr ""
 
 #: includes/modules/dashboard.php:57
@@ -2549,7 +2581,7 @@ msgstr ""
 #: includes/modules/help.php:44
 #: includes/modules/portability.php:19
 #: includes/modules/tools.php:309
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Dashboard"
 msgstr ""
 
@@ -2687,29 +2719,59 @@ msgstr ""
 msgid "A copied layout creates a new inactive dashboard and preserves its selected editor source."
 msgstr ""
 
-#: includes/modules/dashboard.php:425
+#: includes/modules/dashboard.php:424
 msgid "Your widget order was saved."
 msgstr ""
 
-#: includes/modules/dashboard.php:426
+#: includes/modules/dashboard.php:425
 msgid "The change could not be saved. Reload and try again."
 msgstr ""
 
-#: includes/modules/dashboard.php:427
+#: includes/modules/dashboard.php:426
 msgid "Close video"
 msgstr ""
 
-#: includes/modules/dashboard.php:428
+#: includes/modules/dashboard.php:427
 msgid "Choose local media"
 msgstr ""
 
-#: includes/modules/dashboard.php:429
+#: includes/modules/dashboard.php:428
 msgid "Use this media"
 msgstr ""
 
-#: includes/modules/dashboard.php:430
-#: includes/modules/widgets.php:545
+#: includes/modules/dashboard.php:429
+#: includes/modules/widgets.php:553
 msgid "Drag widget"
+msgstr ""
+
+#: includes/modules/dashboard.php:455
+#: includes/modules/dashboard.php:521
+msgid "Choose an available workspace layout."
+msgstr ""
+
+#: includes/modules/dashboard.php:463
+msgid "This workspace layout is unavailable."
+msgstr ""
+
+#: includes/modules/dashboard.php:468
+#: includes/modules/editor.php:675
+msgid "This workspace layout is unavailable for your account."
+msgstr ""
+
+#: includes/modules/dashboard.php:484
+msgid "Choose a supported workspace stylesheet."
+msgstr ""
+
+#: includes/modules/dashboard.php:502
+msgid "This workspace stylesheet is unavailable for your account."
+msgstr ""
+
+#: includes/modules/dashboard.php:506
+msgid "The saved workspace layout is unavailable. Review its responsive breakpoint."
+msgstr ""
+
+#: includes/modules/dashboard.php:528
+msgid "The saved workspace spacing is unavailable."
 msgstr ""
 
 #: includes/modules/data.php:21
@@ -3077,7 +3139,7 @@ msgstr ""
 
 #: includes/modules/demos.php:371
 #: includes/modules/tools.php:307
-#: includes/modules/widgets.php:550
+#: includes/modules/widgets.php:558
 msgid "Type"
 msgstr ""
 
@@ -3186,11 +3248,24 @@ msgstr ""
 msgid "Save the original supported layout source."
 msgstr ""
 
-#: includes/modules/editor.php:739
+#: includes/modules/editor.php:672
+msgid "This native layout is unavailable."
+msgstr ""
+
+#: includes/modules/editor.php:691
+msgid "This native stylesheet is unavailable."
+msgstr ""
+
+#: includes/modules/editor.php:703
+#: includes/modules/editor.php:732
+msgid "Reload this workspace after its native source changes."
+msgstr ""
+
+#: includes/modules/editor.php:833
 msgid "Copy a saved layout into a new inactive dashboard or admin page."
 msgstr ""
 
-#: includes/modules/editor.php:743
+#: includes/modules/editor.php:837
 msgid "Choose a saved WordPress or Elementor layout to reuse."
 msgstr ""
 
@@ -3330,6 +3405,10 @@ msgstr ""
 
 #: includes/modules/login.php:70
 msgid "Choose readable form text and an input border with enough contrast against the form background."
+msgstr ""
+
+#: includes/modules/login.php:96
+msgid "This login appearance asset is unavailable."
 msgstr ""
 
 #: includes/modules/mail-log.php:62
@@ -3612,19 +3691,19 @@ msgstr ""
 msgid "Admin surface"
 msgstr ""
 
-#: includes/modules/navigation.php:1212
+#: includes/modules/navigation.php:1210
 msgid "Log out"
 msgstr ""
 
-#: includes/modules/navigation.php:1232
+#: includes/modules/navigation.php:1234
 msgid "Admin Menu Preference"
 msgstr ""
 
-#: includes/modules/navigation.php:1232
+#: includes/modules/navigation.php:1234
 msgid "Use the normal menu presentation for my account"
 msgstr ""
 
-#: includes/modules/navigation.php:1232
+#: includes/modules/navigation.php:1234
 msgid "This preference does not override explicitly denied destinations or WordPress permissions."
 msgstr ""
 
@@ -3669,7 +3748,7 @@ msgid "Your widget order could not be saved. Reload and try again."
 msgstr ""
 
 #: includes/modules/personalization.php:238
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Welcome"
 msgstr ""
 
@@ -3938,15 +4017,15 @@ msgstr ""
 msgid "Preview is ready. Review selected scopes, mappings and inactive items before applying."
 msgstr ""
 
-#: includes/modules/portability.php:1415
+#: includes/modules/portability.php:1413
 msgid "Choose a JSON file no larger than 2 MB."
 msgstr ""
 
-#: includes/modules/portability.php:1416
+#: includes/modules/portability.php:1414
 msgid "This file could not be read. Paste its JSON instead."
 msgstr ""
 
-#: includes/modules/portability.php:1417
+#: includes/modules/portability.php:1415
 msgid "JSON loaded locally. Preview it before applying any changes."
 msgstr ""
 
@@ -4480,19 +4559,19 @@ msgstr ""
 msgid "Sample support fields"
 msgstr ""
 
-#: includes/modules/support.php:503
+#: includes/modules/support.php:501
 msgid "Use no more than twenty entries in a group."
 msgstr ""
 
-#: includes/modules/support.php:504
+#: includes/modules/support.php:502
 msgid "Entry added. Save Changes to keep it."
 msgstr ""
 
-#: includes/modules/support.php:505
+#: includes/modules/support.php:503
 msgid "Entry removed. Save Changes to keep it."
 msgstr ""
 
-#: includes/modules/support.php:506
+#: includes/modules/support.php:504
 msgid "Entry moved. Save Changes to keep the order."
 msgstr ""
 
@@ -4632,11 +4711,11 @@ msgstr ""
 msgid "Choose a noncircular toolbar hierarchy of at most five levels."
 msgstr ""
 
-#: includes/modules/toolbar.php:202
+#: includes/modules/toolbar.php:205
 msgid "Agency"
 msgstr ""
 
-#: includes/modules/toolbar.php:233
+#: includes/modules/toolbar.php:234
 msgid "Menu"
 msgstr ""
 
@@ -5000,191 +5079,208 @@ msgid "This shortcut is unavailable for your account."
 msgstr ""
 
 #: includes/modules/widgets.php:457
+#: includes/modules/widgets.php:696
 msgid "This script widget is inactive."
 msgstr ""
 
-#: includes/modules/widgets.php:462
+#: includes/modules/widgets.php:469
+msgid "Workspace customization is unavailable. Reload and try again."
+msgstr ""
+
+#: includes/modules/widgets.php:471
 msgid "Workspace customization is active."
 msgstr ""
 
-#: includes/modules/widgets.php:545
+#: includes/modules/widgets.php:553
 msgid "Dashboard Widget"
 msgstr ""
 
-#: includes/modules/widgets.php:553
+#: includes/modules/widgets.php:561
 msgid "Rich Text"
 msgstr ""
 
-#: includes/modules/widgets.php:554
+#: includes/modules/widgets.php:562
 msgid "Icon Shortcut"
 msgstr ""
 
-#: includes/modules/widgets.php:555
+#: includes/modules/widgets.php:563
 msgid "Trusted HTML"
 msgstr ""
 
-#: includes/modules/widgets.php:556
+#: includes/modules/widgets.php:564
 msgid "Video"
 msgstr ""
 
-#: includes/modules/widgets.php:557
+#: includes/modules/widgets.php:565
 msgid "Supported Shortcode"
 msgstr ""
 
-#: includes/modules/widgets.php:558
+#: includes/modules/widgets.php:566
 msgid "Same-site RSS"
 msgstr ""
 
-#: includes/modules/widgets.php:559
+#: includes/modules/widgets.php:567
 msgid "Trusted Script"
 msgstr ""
 
-#: includes/modules/widgets.php:563
+#: includes/modules/widgets.php:571
 msgid "Optional tooltip"
 msgstr ""
 
-#: includes/modules/widgets.php:565
+#: includes/modules/widgets.php:573
 msgid "Content"
 msgstr ""
 
-#: includes/modules/widgets.php:566
+#: includes/modules/widgets.php:574
 msgid "Supported shortcode: [clientharbor_support_form], without attributes. Recipients remain agency-configured."
 msgstr ""
 
-#: includes/modules/widgets.php:566
+#: includes/modules/widgets.php:574
 msgid "Trusted content requires settings management and unfiltered HTML. JavaScript has full document authority. Custom Code must also be enabled; preview never executes scripts."
 msgstr ""
 
-#: includes/modules/widgets.php:567
+#: includes/modules/widgets.php:575
 msgid "Destination, same-site RSS or YouTube URL"
 msgstr ""
 
-#: includes/modules/widgets.php:569
+#: includes/modules/widgets.php:577
 msgid "Open shortcut in a new tab"
 msgstr ""
 
-#: includes/modules/widgets.php:574
+#: includes/modules/widgets.php:582
 msgid "Icon source"
 msgstr ""
 
-#: includes/modules/widgets.php:577
+#: includes/modules/widgets.php:585
 msgid "Core icon"
 msgstr ""
 
-#: includes/modules/widgets.php:578
+#: includes/modules/widgets.php:586
 msgid "Local image"
 msgstr ""
 
-#: includes/modules/widgets.php:579
+#: includes/modules/widgets.php:587
 msgid "Safe SVG"
 msgstr ""
 
-#: includes/modules/widgets.php:582
+#: includes/modules/widgets.php:590
 msgid "Search or choose a core icon"
 msgstr ""
 
-#: includes/modules/widgets.php:583
+#: includes/modules/widgets.php:591
 msgid "Geometric SVG markup (trusted authors only)"
 msgstr ""
 
-#: includes/modules/widgets.php:589
+#: includes/modules/widgets.php:597
 msgid "Video source"
 msgstr ""
 
-#: includes/modules/widgets.php:592
+#: includes/modules/widgets.php:600
 msgid "Local uploaded video"
 msgstr ""
 
-#: includes/modules/widgets.php:593
+#: includes/modules/widgets.php:601
 msgid "YouTube"
 msgstr ""
 
-#: includes/modules/widgets.php:596
+#: includes/modules/widgets.php:604
 msgid "Video description"
 msgstr ""
 
-#: includes/modules/widgets.php:597
+#: includes/modules/widgets.php:605
 msgid "Open video in a lightbox"
 msgstr ""
 
-#: includes/modules/widgets.php:600
+#: includes/modules/widgets.php:608
 msgid "Shortcut image attachment"
 msgstr ""
 
-#: includes/modules/widgets.php:601
+#: includes/modules/widgets.php:609
 msgid "Local video attachment"
 msgstr ""
 
-#: includes/modules/widgets.php:602
+#: includes/modules/widgets.php:610
 msgid "Optional video preview image"
 msgstr ""
 
-#: includes/modules/widgets.php:606
+#: includes/modules/widgets.php:614
 msgid "Choose from Media Library"
 msgstr ""
 
-#: includes/modules/widgets.php:609
+#: includes/modules/widgets.php:617
 msgid "Feed items (1–10)"
 msgstr ""
 
-#: includes/modules/widgets.php:611
+#: includes/modules/widgets.php:619
 msgid "Show excerpt"
 msgstr ""
 
-#: includes/modules/widgets.php:612
+#: includes/modules/widgets.php:620
 msgid "Show date"
 msgstr ""
 
-#: includes/modules/widgets.php:613
+#: includes/modules/widgets.php:621
 msgid "Show author"
 msgstr ""
 
-#: includes/modules/widgets.php:617
+#: includes/modules/widgets.php:625
 msgid "Enable this trusted script"
 msgstr ""
 
-#: includes/modules/widgets.php:623
+#: includes/modules/widgets.php:631
 msgid "Position"
 msgstr ""
 
-#: includes/modules/widgets.php:626
+#: includes/modules/widgets.php:634
 msgid "Main content"
 msgstr ""
 
-#: includes/modules/widgets.php:627
+#: includes/modules/widgets.php:635
 msgid "Side column"
 msgstr ""
 
-#: includes/modules/widgets.php:634
+#: includes/modules/widgets.php:642
 msgid "Priority"
 msgstr ""
 
-#: includes/modules/widgets.php:637
+#: includes/modules/widgets.php:645
 msgid "High"
 msgstr ""
 
-#: includes/modules/widgets.php:638
+#: includes/modules/widgets.php:646
 msgid "Default"
 msgstr ""
 
-#: includes/modules/widgets.php:639
+#: includes/modules/widgets.php:647
 msgid "Low"
 msgstr ""
 
-#: includes/modules/widgets.php:642
+#: includes/modules/widgets.php:650
 msgid "Optional panel height in pixels (0 = natural)"
 msgstr ""
 
-#: includes/modules/widgets.php:647
+#: includes/modules/widgets.php:655
 msgid "Long content"
 msgstr ""
 
-#: includes/modules/widgets.php:650
+#: includes/modules/widgets.php:658
 msgid "Keep all content visible"
 msgstr ""
 
-#: includes/modules/widgets.php:651
+#: includes/modules/widgets.php:659
 msgid "Scroll within the selected height"
+msgstr ""
+
+#: includes/modules/widgets.php:678
+msgid "Choose an available script widget."
+msgstr ""
+
+#: includes/modules/widgets.php:685
+msgid "This script widget is unavailable for your account."
+msgstr ""
+
+#: includes/modules/widgets.php:704
+msgid "This script widget is unavailable."
 msgstr ""
 
 #: assets/admin/tokens.js:23
@@ -5196,86 +5292,90 @@ msgstr ""
 msgid "Placeholder copied."
 msgstr ""
 
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Help"
 msgstr ""
 
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Client workspace"
 msgstr ""
 
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Sample guidance and a useful next action."
 msgstr ""
 
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Open Help"
 msgstr ""
 
-#: assets/branding/editor.js:67
+#: assets/branding/editor.js:89
 msgid "Sample saved content"
 msgstr ""
 
-#: assets/branding/editor.js:69
+#: assets/branding/editor.js:91
 msgid "Lost Password"
 msgstr ""
 
-#: assets/branding/editor.js:70
+#: assets/branding/editor.js:92
 msgid "Reset Password"
 msgstr ""
 
-#: assets/branding/editor.js:73
+#: assets/branding/editor.js:95
 msgid "Sample message"
 msgstr ""
 
-#: assets/branding/editor.js:73
+#: assets/branding/editor.js:95
 msgid "The real page preserves the native WordPress error."
 msgstr ""
 
-#: assets/branding/editor.js:73
+#: assets/branding/editor.js:95
 msgid "Check your email. This preview sends nothing."
 msgstr ""
 
-#: assets/branding/editor.js:74
+#: assets/branding/editor.js:96
 msgid "New Password"
 msgstr ""
 
-#: assets/branding/editor.js:74
+#: assets/branding/editor.js:96
 msgid "Username or Email Address"
 msgstr ""
 
-#: assets/branding/editor.js:75
+#: assets/branding/editor.js:97
 msgid "Confirm New Password"
 msgstr ""
 
-#: assets/branding/editor.js:75
+#: assets/branding/editor.js:97
 msgid "Password"
 msgstr ""
 
-#: assets/branding/editor.js:76
+#: assets/branding/editor.js:98
 msgid "Remember Me"
 msgstr ""
 
-#: assets/branding/editor.js:77
+#: assets/branding/editor.js:99
 msgid "Get New Password"
 msgstr ""
 
-#: assets/branding/editor.js:77
+#: assets/branding/editor.js:99
 msgid "Save Password"
 msgstr ""
 
-#: assets/branding/editor.js:78
+#: assets/branding/editor.js:100
 msgid "Lost your password?"
 msgstr ""
 
-#: assets/branding/editor.js:79
+#: assets/branding/editor.js:101
 msgid "Back to site"
 msgstr ""
 
-#: assets/branding/editor.js:80
+#: assets/branding/editor.js:102
 msgid "Privacy Policy (when supplied by WordPress)"
 msgstr ""
 
-#: assets/branding/editor.js:104
+#: assets/branding/editor.js:121
+msgid "Preview styling could not load. Reload this page and try again."
+msgstr ""
+
+#: assets/branding/editor.js:143
 msgid "Choose a local image"
 msgstr ""

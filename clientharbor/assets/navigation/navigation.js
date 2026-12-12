@@ -1,7 +1,6 @@
-/* global clientharborNavigation: false */
 (function () {
     'use strict';
-    var config = typeof clientharborNavigation === 'object' ? clientharborNavigation : {}, nextIndex = 1000;
+    var config = window.clientharborConfig('navigation'), nextIndex = 1000;
 
     function each(nodes, callback) {
         Array.prototype.forEach.call(nodes, callback);
@@ -120,6 +119,14 @@
         return matches;
     }
 
+    function setLabelColor(link, color, index) {
+        var stylesheet = document.getElementById('clientharbor-navigation-css'), className = 'clientharbor-label-color-' + index;
+        if (!stylesheet || !stylesheet.sheet) { return; }
+        // Keep the selected label color ahead of native menu-state selectors.
+        stylesheet.sheet.insertRule('#adminmenu#adminmenu a.' + className + ' { color: ' + color + '; }', stylesheet.sheet.cssRules.length);
+        link.classList.add(className);
+    }
+
     function arrangeMenu(menu) {
         var nodes = {}, allowed = {}, topOrder = [], usedLinks = [], collapse = document.getElementById('collapse-menu');
         each(config.nativeEntries || [], function (source) {
@@ -139,7 +146,7 @@
             each(menu.querySelectorAll('a[href]'), function (candidate) { if (!link && matching(candidate.href, entry.target)) { link = candidate; } });
             if (link) { nodes[entry.id] = { node: link.parentNode, link: link }; }
         });
-        each(config.entries || [], function (entry) {
+        each(config.entries || [], function (entry, index) {
             var item = nodes[entry.id], parent = entry.parent ? nodes[entry.parent] : null, submenu, name, image, text;
             if (!item) { return; }
             item.link.setAttribute('data-clientharbor-destination-id', entry.id);
@@ -162,7 +169,7 @@
                 if (!image) { image = document.createElement('div'); image.className = 'wp-menu-image'; image.setAttribute('aria-hidden', 'true'); item.link.insertBefore(image, item.link.firstChild); }
                 if (entry.icon) {
                     image.textContent = '';
-                    image.style.backgroundImage = 'none';
+                    image.removeAttribute('style');
                     image.className = 'wp-menu-image dashicons-before ' + entry.icon;
                 }
                 if (collapse) { menu.insertBefore(item.node, collapse); } else { menu.appendChild(item.node); }
@@ -180,7 +187,7 @@
             }
             if (entry.newTab) { item.link.target = '_blank'; item.link.rel = 'noopener noreferrer'; }
             if (entry.className) { item.link.classList.add('clientharbor-style-' + entry.className); }
-            if (entry.color) { item.link.style.color = entry.color; }
+            if (entry.color) { setLabelColor(item.link, entry.color, index); }
             if (entry.type === 'section' || entry.type === 'separator') {
                 item.link.removeAttribute('href');
                 item.link.removeAttribute('target');

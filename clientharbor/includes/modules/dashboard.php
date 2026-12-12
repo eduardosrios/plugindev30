@@ -72,7 +72,7 @@ function clientharbor_dashboard_screen() {
 	echo '<fieldset><legend><strong>' . esc_html__( 'Audience', 'clientharbor' ) . '</strong></legend>';
 	echo '<p><label><input type="checkbox" name="all" value="1" ' . checked( $record['audience']['all'], true, false ) . '> ' . esc_html__( 'All authenticated users', 'clientharbor' ) . '</label></p>';
 	foreach ( wp_roles()->roles as $slug => $role ) {
-		echo '<label style="display:inline-block;margin:0 16px 12px 0"><input type="checkbox" name="roles[]" value="' . esc_attr( $slug ) . '" ' . checked( in_array( $slug, $record['audience']['roles'], true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label>';
+		echo '<label class="clientharbor-dashboard-role"><input type="checkbox" name="roles[]" value="' . esc_attr( $slug ) . '" ' . checked( in_array( $slug, $record['audience']['roles'], true ), true, false ) . '> ' . esc_html( translate_user_role( $role['name'] ) ) . '</label>';
 	}
 	echo '<p><label for="clientharbor-dashboard-users">' . esc_html__( 'Individual users', 'clientharbor' ) . '</label><br><select multiple id="clientharbor-dashboard-users" name="users[]" size="4">';
 	foreach ( get_users( array( 'orderby' => 'display_name' ) ) as $user ) {
@@ -337,7 +337,7 @@ function clientharbor_dashboard_html( $record_id ) {
 		$output = $welcome . $output; }
 	if ( function_exists( 'clientharbor_code_assets' ) ) {
 		clientharbor_code_assets( 'page', $record_id ); }
-	$cache[ $key ] = '<div class="clientharbor-workspace ' . esc_attr( implode( ' ', clientharbor_user_classes() ) ) . ( $record['full_width'] ? ' clientharbor-workspace-full' : '' ) . '" style="padding:' . esc_attr( $record['margin'] ) . 'px">' . $output . '<p class="clientharbor-order-feedback" role="status" aria-live="polite"></p></div>';
+	$cache[ $key ] = '<div class="clientharbor-workspace clientharbor-workspace-record-' . esc_attr( $record_id ) . ' ' . esc_attr( implode( ' ', clientharbor_user_classes() ) ) . ( $record['full_width'] ? ' clientharbor-workspace-full' : '' ) . '">' . $output . '<p class="clientharbor-order-feedback" role="status" aria-live="polite"></p></div>';
 	return $cache[ $key ];
 }
 
@@ -398,12 +398,12 @@ add_filter( 'admin_body_class', 'clientharbor_dashboard_body' );
 function clientharbor_dashboard_enqueue( $record = array(), $preview = false ) {
 	$page         = filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW );
 	$editor       = clientharbor_can_manage() && 'clientharbor-dashboards' === $page;
-	$dependencies = array();
+	$dependencies = array( 'clientharbor-config' );
 	wp_enqueue_style( 'clientharbor-dashboard', CLIENTHARBOR_URL . 'assets/admin/dashboard.css', array(), CLIENTHARBOR_VERSION );
 	if ( $editor ) {
 		wp_enqueue_media();
 		wp_enqueue_editor();
-		$dependencies = array( 'editor', 'media-views' ); }
+		$dependencies = array( 'clientharbor-config', 'editor', 'media-views' ); }
 	foreach ( $record['widgets'] ?? array() as $widget ) {
 		if ( ! empty( $widget['height'] ) && isset( $widget['overflow'] ) && 'auto' === $widget['overflow'] ) {
 			wp_enqueue_style( 'clientharbor-simplebar', CLIENTHARBOR_URL . 'assets/vendor/simplebar/simplebar.min.css', array(), '6.3.3-clientharbor.1' );
@@ -413,9 +413,8 @@ function clientharbor_dashboard_enqueue( $record = array(), $preview = false ) {
 		}
 	}
 	wp_enqueue_script( 'clientharbor-dashboard', CLIENTHARBOR_URL . 'assets/admin/dashboard.js', $dependencies, CLIENTHARBOR_VERSION, true );
-	wp_localize_script(
-		'clientharbor-dashboard',
-		'clientharborDashboard',
+	clientharbor_asset_data(
+		'dashboard',
 		array(
 			'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 			'orderNonce'   => wp_create_nonce( 'clientharbor_widget_order' ),
@@ -430,6 +429,120 @@ function clientharbor_dashboard_enqueue( $record = array(), $preview = false ) {
 			'drag'         => __( 'Drag widget', 'clientharbor' ),
 		)
 	);
-	$breakpoint = clientharbor_get_settings( 'dashboard' )['breakpoint'];
-	wp_add_inline_style( 'clientharbor-dashboard', '@media screen and (max-width:' . $breakpoint . 'px){.clientharbor-client-dashboard[id^="clientharbor-record-"],.clientharbor-client-dashboard[id^="clientharbor-record-"] .clientharbor-dashboard-normal{grid-template-columns:minmax(0,1fr)}.clientharbor-client-dashboard .clientharbor-dashboard-side{grid-column:auto}}' );
+	$responsive = clientharbor_enqueue_asset( 'clientharbor-dashboard-responsive', 'dashboard', 'css', array(), array( 'clientharbor-dashboard' ) );
+	if ( ! is_wp_error( $responsive ) && ( did_action( 'admin_head' ) || did_action( 'wp_head' ) ) ) {
+		wp_print_styles( 'clientharbor-dashboard-responsive' );
+	}
+	if ( isset( $record['id'] ) && is_int( $record['id'] ) && 0 < $record['id'] ) {
+		$handle = 'clientharbor-record-layout-' . $record['id'];
+		$layout = clientharbor_enqueue_asset( $handle, 'record-layout', 'css', array( 'record' => $record['id'] ), array() );
+		if ( ! is_wp_error( $layout ) && ( did_action( 'admin_head' ) || did_action( 'wp_head' ) ) ) {
+			wp_print_styles( $handle );
+		}
+	}
 }
+
+/**
+ * Reads layout metadata under management or current live-view authorization.
+ *
+ * @since 1.0.0
+ * @param int  $record_id Existing owned record identity.
+ * @param bool $manage_layout Optional. Permit manager-only static layout reads. Default false.
+ * @return array|WP_Error Authorized record or an unavailable resource error.
+ */
+function clientharbor_record_asset_record( $record_id, $manage_layout = false ) {
+	if ( ! is_int( $record_id ) || 1 > $record_id || ! is_bool( $manage_layout ) ) {
+		return new WP_Error( 'clientharbor_asset_identity', __( 'Choose an available workspace layout.', 'clientharbor' ), array( 'status' => 400 ) );
+	}
+	$managing = $manage_layout && clientharbor_can_manage();
+	$record   = clientharbor_get_record( $record_id, $managing ? 'manage' : 'render' );
+	if ( is_wp_error( $record ) ) {
+		return $record;
+	}
+	if ( ! in_array( $record['kind'], array( 'dashboard', 'page' ), true ) ) {
+		return new WP_Error( 'clientharbor_asset_record', __( 'This workspace layout is unavailable.', 'clientharbor' ), array( 'status' => 404 ) );
+	}
+	if ( ! $managing ) {
+		$module = 'dashboard' === $record['kind'] ? 'dashboard' : 'pages';
+		if ( clientharbor_is_recovery() || true !== clientharbor_get_settings( $module )['enabled'] ) {
+			return new WP_Error( 'clientharbor_asset_forbidden', __( 'This workspace layout is unavailable for your account.', 'clientharbor' ), array( 'status' => 403 ) );
+		}
+	}
+	return $record;
+}
+
+/**
+ * Supplies responsive widget rules without source rendering or state changes.
+ *
+ * @since 1.0.0
+ * @param string $format Requested CSS resource format.
+ * @param array  $identity Empty canonical identity.
+ * @return array|WP_Error Exact CSS body or a current policy error.
+ */
+function clientharbor_dashboard_asset( $format, $identity ) {
+	if ( 'css' !== $format || ! is_array( $identity ) || array() !== $identity ) {
+		return new WP_Error( 'clientharbor_asset_identity', __( 'Choose a supported workspace stylesheet.', 'clientharbor' ), array( 'status' => 400 ) );
+	}
+	$allowed = clientharbor_can_manage();
+	if ( ! $allowed && ! clientharbor_is_recovery() ) {
+		foreach ( array( 'dashboard', 'page' ) as $kind ) {
+			$module = 'dashboard' === $kind ? 'dashboard' : 'pages';
+			if ( true !== clientharbor_get_settings( $module )['enabled'] ) {
+				continue;
+			}
+			foreach ( clientharbor_get_viewable_records( $kind ) as $record ) {
+				if ( 'widgets' === $record['content_mode'] ) {
+					$allowed = true;
+					break 2;
+				}
+			}
+		}
+	}
+	if ( ! $allowed ) {
+		return new WP_Error( 'clientharbor_asset_forbidden', __( 'This workspace stylesheet is unavailable for your account.', 'clientharbor' ), array( 'status' => 403 ) );
+	}
+	$breakpoint = clientharbor_get_settings( 'dashboard' )['breakpoint'];
+	if ( ! is_int( $breakpoint ) || 480 > $breakpoint || 1200 < $breakpoint ) {
+		return new WP_Error( 'clientharbor_asset_layout', __( 'The saved workspace layout is unavailable. Review its responsive breakpoint.', 'clientharbor' ), array( 'status' => 503 ) );
+	}
+	return array( 'body' => '@media screen and (max-width:' . $breakpoint . 'px){.clientharbor-client-dashboard[id^="clientharbor-record-"],.clientharbor-client-dashboard[id^="clientharbor-record-"] .clientharbor-dashboard-normal{grid-template-columns:minmax(0,1fr)}.clientharbor-client-dashboard .clientharbor-dashboard-side{grid-column:auto}}' );
+}
+
+/**
+ * Supplies typed record spacing and widget dimensions for an authorized root.
+ *
+ * @since 1.0.0
+ * @param string $format Requested CSS resource format.
+ * @param array  $identity Canonical positive integer record identity.
+ * @return array|WP_Error Scoped CSS body or an identity, policy or shape error.
+ */
+function clientharbor_record_layout_asset( $format, $identity ) {
+	if ( 'css' !== $format || ! is_array( $identity ) || array( 'record' ) !== array_keys( $identity ) ) {
+		return new WP_Error( 'clientharbor_asset_identity', __( 'Choose an available workspace layout.', 'clientharbor' ), array( 'status' => 400 ) );
+	}
+	$record = clientharbor_record_asset_record( $identity['record'], true );
+	if ( is_wp_error( $record ) ) {
+		return $record;
+	}
+	if ( ! is_int( $record['margin'] ) || 0 > $record['margin'] || 100 < $record['margin'] ) {
+		return new WP_Error( 'clientharbor_asset_layout', __( 'The saved workspace spacing is unavailable.', 'clientharbor' ), array( 'status' => 503 ) );
+	}
+	$root = '#clientharbor-record-' . $record['id'];
+	$css  = $root . '.clientharbor-owned-page,.clientharbor-workspace-record-' . $record['id'] . '{padding:' . $record['margin'] . 'px}';
+	if ( 'widgets' === $record['content_mode'] ) {
+		$widgets = clientharbor_widgets_validate( $record['widgets'], false );
+		if ( is_wp_error( $widgets ) ) {
+			return $widgets;
+		}
+		foreach ( $widgets as $widget ) {
+			if ( 0 < $widget['height'] ) {
+				$rule = 'auto' === $widget['overflow'] ? 'max-height:' . $widget['height'] . 'px;overflow:auto' : 'min-height:' . $widget['height'] . 'px';
+				$css .= $root . ' #clientharbor-widget-' . $widget['id'] . '>.clientharbor-widget-body{' . $rule . '}';
+			}
+		}
+	}
+	return array( 'body' => $css );
+}
+
+clientharbor_register_asset_provider( 'dashboard', 'clientharbor_dashboard_asset' );
+clientharbor_register_asset_provider( 'record-layout', 'clientharbor_record_layout_asset' );

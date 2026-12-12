@@ -334,46 +334,61 @@ function clientharbor_branding_body_class( $classes ) {
 }
 
 /**
+ * Returns current authorized brand CSS without rendering or persisting content.
+ *
+ * @since 1.0.0
+ * @param string $format Requested CSS format.
+ * @param array  $identity Empty validated asset identity.
+ * @return array|WP_Error Exact CSS body or an unavailable policy error.
+ */
+function clientharbor_branding_asset_payload( $format, $identity ) {
+	if ( 'css' !== $format || array() !== $identity || ! is_user_logged_in() || ! clientharbor_branding_applies() ) {
+		return new WP_Error( 'clientharbor_branding_asset', __( 'This appearance asset is unavailable.', 'clientharbor' ) );
+	}
+	$settings = clientharbor_get_settings( 'branding' );
+	$fonts    = array(
+		'system'    => '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+		'serif'     => 'Georgia,serif',
+		'monospace' => 'Consolas,monospace',
+	);
+	$css      = 'body.clientharbor-branded{--clientharbor-primary:' . $settings['primary'] . ';--clientharbor-secondary:' . $settings['secondary'] . ';--clientharbor-on-primary:' . clientharbor_branding_foreground( $settings['primary'] ) . ';--clientharbor-canvas:' . $settings['background'] . ';--clientharbor-surface:' . $settings['surface'] . ';--clientharbor-text:' . $settings['text'] . ';--clientharbor-menu:' . $settings['menu_background'] . ';--clientharbor-menu-text:' . $settings['menu_text'] . ';--clientharbor-font:' . $fonts[ $settings['font'] ] . ';--clientharbor-font-size:' . $settings['font_size'] . 'px;--clientharbor-menu-width:' . $settings['menu_width'] . 'px;}';
+	if ( $settings['gradient'] ) {
+		$css .= 'body.clientharbor-branded{--clientharbor-accent:linear-gradient(120deg,' . $settings['primary'] . ',' . $settings['secondary'] . ');}';
+	}
+	if ( $settings['separators'] ) {
+		$css .= 'body.clientharbor-branded #adminmenu li.wp-menu-separator{height:1px;background:currentColor;opacity:.25;margin:8px;}';
+	}
+	if ( $settings['shadow'] ) {
+		$css .= 'body.clientharbor-branded #adminmenuback{box-shadow:2px 0 8px #0002;}';
+	}
+	$css        .= 'body.clientharbor-branded .clientharbor-identity-logo{width:' . $settings['logo_width'] . 'px;}';
+	$editor_logo = clientharbor_branding_logo( 'editor' );
+	if ( '' !== $editor_logo ) {
+		$css .= 'body.clientharbor-branded .clientharbor-editor-identity{background-image:url(' . wp_json_encode( $editor_logo, JSON_HEX_TAG | JSON_HEX_AMP ) . ');background-size:contain;background-repeat:no-repeat;}';
+	}
+	return array( 'body' => $css );
+}
+/**
  * Enqueues scoped chrome assets and the authorized unsaved appearance editor.
  *
  * @since 1.0.0
  */
 function clientharbor_branding_assets() {
 	if ( clientharbor_branding_applies() ) {
-		$settings = clientharbor_get_settings( 'branding' );
 		wp_enqueue_style( 'clientharbor-branding', CLIENTHARBOR_URL . 'assets/branding/branding.css', array(), CLIENTHARBOR_VERSION );
-		$fonts = array(
-			'system'    => '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
-			'serif'     => 'Georgia,serif',
-			'monospace' => 'Consolas,monospace',
+		clientharbor_enqueue_asset( 'clientharbor-branding-values', 'branding', 'css', array(), array( 'clientharbor-branding' ) );
+		clientharbor_asset_data( 'appearance-policy', clientharbor_branding_mode_config() );
+		clientharbor_asset_data(
+			'appearance',
+			array(
+				'mode'        => clientharbor_branding_mode(),
+				'logo'        => clientharbor_branding_logo(),
+				'darkLogo'    => clientharbor_branding_logo( 'dark' ),
+				'compactLogo' => clientharbor_branding_logo( 'compact' ),
+				'editorLogo'  => clientharbor_branding_logo( 'editor' ),
+			)
 		);
-		$css   = 'body.clientharbor-branded{--clientharbor-primary:' . $settings['primary'] . ';--clientharbor-secondary:' . $settings['secondary'] . ';--clientharbor-on-primary:' . clientharbor_branding_foreground( $settings['primary'] ) . ';--clientharbor-canvas:' . $settings['background'] . ';--clientharbor-surface:' . $settings['surface'] . ';--clientharbor-text:' . $settings['text'] . ';--clientharbor-menu:' . $settings['menu_background'] . ';--clientharbor-menu-text:' . $settings['menu_text'] . ';--clientharbor-font:' . $fonts[ $settings['font'] ] . ';--clientharbor-font-size:' . $settings['font_size'] . 'px;--clientharbor-menu-width:' . $settings['menu_width'] . 'px;}';
-		if ( $settings['gradient'] ) {
-			$css .= 'body.clientharbor-branded{--clientharbor-accent:linear-gradient(120deg,' . $settings['primary'] . ',' . $settings['secondary'] . ');}';
-		}
-		if ( $settings['separators'] ) {
-			$css .= 'body.clientharbor-branded #adminmenu li.wp-menu-separator{height:1px;background:currentColor;opacity:.25;margin:8px;}';
-		}
-		if ( $settings['shadow'] ) {
-			$css .= 'body.clientharbor-branded #adminmenuback{box-shadow:2px 0 8px #0002;}';
-		}
-		wp_add_inline_style( 'clientharbor-branding', $css );
-		wp_enqueue_script( 'clientharbor-branding-mode', CLIENTHARBOR_URL . 'assets/branding/mode.js', array(), CLIENTHARBOR_VERSION, true );
-		wp_add_inline_script( 'clientharbor-branding-mode', 'window.clientharborAppearancePolicy=' . wp_json_encode( clientharbor_branding_mode_config() ) . ';', 'before' );
-		wp_add_inline_script(
-			'clientharbor-branding-mode',
-			'window.clientharborAppearance=' . wp_json_encode(
-				array(
-					'mode'        => clientharbor_branding_mode(),
-					'logo'        => clientharbor_branding_logo(),
-					'darkLogo'    => clientharbor_branding_logo( 'dark' ),
-					'compactLogo' => clientharbor_branding_logo( 'compact' ),
-					'editorLogo'  => clientharbor_branding_logo( 'editor' ),
-					'width'       => $settings['logo_width'],
-				)
-			) . ';',
-			'before'
-		);
+		wp_enqueue_script( 'clientharbor-branding-mode', CLIENTHARBOR_URL . 'assets/branding/mode.js', array( 'clientharbor-config' ), CLIENTHARBOR_VERSION, true );
 	}
 	$screen = get_current_screen();
 	if ( clientharbor_can_manage() && $screen && ( false !== strpos( $screen->id, '_page_clientharbor-branding' ) || false !== strpos( $screen->id, '_page_clientharbor-advanced' ) ) ) {
@@ -725,3 +740,5 @@ function clientharbor_branding_mode_config() {
 		'epoch'       => time(),
 	);
 }
+
+clientharbor_register_asset_provider( 'branding', 'clientharbor_branding_asset_payload' );

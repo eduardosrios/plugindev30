@@ -165,12 +165,29 @@ function clientharbor_pages_assets( $hook ) {
 	if ( function_exists( 'clientharbor_code_assets' ) ) {
 		clientharbor_code_assets( 'page', $id );
 	}
+	clientharbor_pages_layout_styles( $record );
 	$GLOBALS['clientharbor_page_outputs'][ get_current_user_id() . ':' . $id ] = clientharbor_render_record( $id, 'page' );
 	if ( 'blocks' === $record['content_mode'] ) {
 		clientharbor_editor_enqueue_styles();
 	}
 }
 add_action( 'admin_enqueue_scripts', 'clientharbor_pages_assets' );
+
+/**
+ * Loads the shared record layout before head or at a legitimate late render.
+ *
+ * @since 1.0.0
+ * @param array $record Authorized owned record.
+ * @return true|WP_Error External stylesheet result.
+ */
+function clientharbor_pages_layout_styles( $record ) {
+	$handle = 'clientharbor-record-layout-' . $record['id'];
+	$result = clientharbor_enqueue_asset( $handle, 'record-layout', 'css', array( 'record' => $record['id'] ) );
+	if ( ! is_wp_error( $result ) && ( did_action( 'admin_head' ) || did_action( 'wp_head' ) || did_action( 'wp_print_styles' ) ) ) {
+		wp_print_styles( array( $handle ) );
+	}
+	return $result;
+}
 
 /**
  * Renders a direct owned destination after repeating viewer authorization.
@@ -184,9 +201,10 @@ function clientharbor_page_render_destination( $id ) {
 	if ( ! $settings['enabled'] || clientharbor_is_recovery() || is_wp_error( $record ) || 'page' !== $record['kind'] ) {
 		wp_die( esc_html__( 'This admin page is unavailable for your account.', 'clientharbor' ), '', array( 'response' => 403 ) );
 	}
+	clientharbor_pages_layout_styles( $record );
 	$classes = 'clientharbor-owned-page' . ( $record['full_width'] ? ' clientharbor-page-fullwidth' : '' ) . ( $record['hide_notices'] ? ' clientharbor-page-hide-notices' : '' );
 	?>
-	<div id="clientharbor-record-<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $classes ); ?>" style="padding:<?php echo esc_attr( $record['margin'] ); ?>px">
+	<div id="clientharbor-record-<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $classes ); ?>">
 		<?php if ( ! $record['hide_title'] ) : ?>
 			<h1><?php echo esc_html( $record['title'] ); ?></h1>
 		<?php endif; ?>
@@ -529,6 +547,7 @@ function clientharbor_pages_preview() {
 	header( 'X-Frame-Options: SAMEORIGIN' );
 	header( 'X-Robots-Tag: noindex, nofollow, noarchive' );
 	clientharbor_editor_enqueue_styles();
+	clientharbor_pages_layout_styles( $record );
 	wp_enqueue_script( 'clientharbor-editor', CLIENTHARBOR_URL . 'assets/admin/editor.js', array(), CLIENTHARBOR_VERSION, true );
 	?>
 	<!doctype html>

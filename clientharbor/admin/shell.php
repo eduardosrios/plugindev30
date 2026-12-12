@@ -122,12 +122,14 @@ add_action( 'admin_enqueue_scripts', 'clientharbor_enqueue_shell_assets' );
  */
 function clientharbor_enqueue_sidebar_support() {
 	if ( clientharbor_can_manage() ) {
-		wp_enqueue_script( 'clientharbor-sidebar', CLIENTHARBOR_URL . 'assets/admin/sidebar.js', array(), CLIENTHARBOR_VERSION, true );
-		wp_localize_script(
-			'clientharbor-sidebar',
-			'clientharborSidebar',
+		$config = clientharbor_asset_data(
+			'sidebar',
 			array( 'label' => __( 'Support (opens in a new tab)', 'clientharbor' ) )
 		);
+		if ( is_wp_error( $config ) ) {
+			return;
+		}
+		wp_enqueue_script( 'clientharbor-sidebar', CLIENTHARBOR_URL . 'assets/admin/sidebar.js', array( 'clientharbor-config' ), CLIENTHARBOR_VERSION, true );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'clientharbor_enqueue_sidebar_support' );

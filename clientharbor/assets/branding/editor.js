@@ -5,6 +5,7 @@
     var editor = document.querySelector('[data-clientharbor-brand-editor]');
     var sequence = 1000;
     var active = 'admin';
+    var previewSequence = 0;
     var frame = document.getElementById('clientharbor-appearance-preview');
     var presets = {
         workspace: {primary: '#1047dc', secondary: '#173e89', background: '#f5f6f8', surface: '#ffffff', text: '#1d2327', menu_background: '#1d2327', menu_text: '#ffffff'},
@@ -48,7 +49,9 @@
         var state;
         var title;
         var content;
-        var css;
+        var styles;
+        var generation;
+        var stylesheetUrl;
         var links;
         var fonts = {system: '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif', serif: 'Georgia,serif', monospace: 'Consolas,monospace'};
         if (!editor || !frame) { return; }
@@ -62,14 +65,33 @@
         if (active === 'admin' && dark && imageURL('branding', 'logo_dark')) { logo = imageURL('branding', 'logo_dark'); }
         title = value('login', 'heading', '') || wp.i18n.__('Log In', 'clientharbor');
         state = document.getElementById('clientharbor-preview-state').value;
-        css = '*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:' + canvas + ';color:' + text + ';font:16px/1.5 ' + (fonts[value(module, 'font', 'system')] || fonts.system) + '}a{color:inherit}input,button{font:inherit;max-width:100%;border-radius:4px}button{min-height:44px;padding:8px 16px;border:0;background:' + primary + ';color:' + foreground(primary) + '}input[type=text],input[type=password]{width:100%;min-height:44px;background:' + surface + ';color:' + text + ';border:1px solid ' + (dark ? '#73839a' : color('login', 'border_color', '#8290a5')) + ';margin:8px 0 ' + number('login', 'field_spacing', 20, 12, 32) + 'px;padding:8px}label{display:block}h1{font-size:26px;line-height:1.2}h2{font-size:20px}.sample{border-left:4px solid ' + primary + ';padding:12px;background:' + surface + ';margin:16px 0;font-size:14px}.identity{display:block;max-width:100%;object-fit:contain;margin:0 auto 16px}.panel{border:1px solid ' + (dark ? '#73839a' : '#d8dfe8') + ';border-radius:' + number('login', 'radius', 4, 0, 4) + 'px;background:' + surface + ';padding:' + number('login', 'form_padding', 32, 16, 40) + 'px;max-width:' + number('login', 'form_width', 400, 320, 480) + 'px;margin:0 auto}nav{max-width:400px;margin:16px auto}nav a{display:block;margin:12px 0}.remember{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:16px}.split{background:' + primary + ';color:' + foreground(primary) + ';padding:24px;margin:0 0 16px;border-radius:4px}.admin{display:grid;grid-template-columns:100px 1fr;gap:16px}.menu{background:' + color('branding', 'menu_background', '#1d2327') + ';color:' + color('branding', 'menu_text', '#ffffff') + ';padding:16px 8px}.menu span{display:block;margin:12px 0}.box{background:' + surface + ';border:1px solid ' + (dark ? '#475569' : '#d8dfe8') + ';padding:16px;margin-bottom:16px;border-radius:4px}';
+        styles = {
+            '--clientharbor-preview-canvas': canvas,
+            '--clientharbor-preview-text': text,
+            '--clientharbor-preview-font': fonts[value(module, 'font', 'system')] || fonts.system,
+            '--clientharbor-preview-primary': primary,
+            '--clientharbor-preview-on-primary': foreground(primary),
+            '--clientharbor-preview-surface': surface,
+            '--clientharbor-preview-border': dark ? '#73839a' : color('login', 'border_color', '#8290a5'),
+            '--clientharbor-preview-space': number('login', 'field_spacing', 20, 12, 32) + 'px',
+            '--clientharbor-preview-panel-border': dark ? '#73839a' : '#d8dfe8',
+            '--clientharbor-preview-radius': number('login', 'radius', 4, 0, 4) + 'px',
+            '--clientharbor-preview-padding': number('login', 'form_padding', 32, 16, 40) + 'px',
+            '--clientharbor-preview-width': number('login', 'form_width', 400, 320, 480) + 'px',
+            '--clientharbor-preview-menu': color('branding', 'menu_background', '#1d2327'),
+            '--clientharbor-preview-menu-text': color('branding', 'menu_text', '#ffffff'),
+            '--clientharbor-preview-box-border': dark ? '#475569' : '#d8dfe8',
+            '--clientharbor-preview-logo-width': active === 'admin' ? 'auto' : number('login', 'logo_width', 160, 24, 320) + 'px',
+            '--clientharbor-preview-logo-height': active === 'admin' ? 'auto' : number('login', 'logo_height', 64, 24, 160) + 'px',
+            '--clientharbor-preview-background-image': 'none'
+        };
         if (active === 'admin') {
             content = '<div class="admin"><aside class="menu">' + (logo ? '<img class="identity" src="' + escapeHTML(logo) + '" alt="">' : '') + '<span>' + escapeHTML(wp.i18n.__('Dashboard', 'clientharbor')) + '</span><span>' + escapeHTML(wp.i18n.__('Help', 'clientharbor')) + '</span></aside><main><h1>' + escapeHTML(wp.i18n.__('Client workspace', 'clientharbor')) + '</h1><div class="box"><h2>' + escapeHTML(wp.i18n.__('Welcome', 'clientharbor')) + '</h2><p>' + escapeHTML(wp.i18n.__('Sample guidance and a useful next action.', 'clientharbor')) + '</p><button type="button">' + escapeHTML(wp.i18n.__('Open Help', 'clientharbor')) + '</button></div><div class="box">' + escapeHTML(wp.i18n.__('Sample saved content', 'clientharbor')) + '</div></main></div>';
         } else {
             if (state === 'lost') { title = wp.i18n.__('Lost Password', 'clientharbor'); }
             if (state === 'reset') { title = wp.i18n.__('Reset Password', 'clientharbor'); }
             content = value('login', 'layout', 'centered') === 'split' ? '<aside class="split"><h2>' + escapeHTML(value('login', 'split_title', '')) + '</h2><p>' + escapeHTML(value('login', 'split_text', '')) + '</p></aside>' : '';
-            content += (logo ? '<img class="identity" style="width:' + number('login', 'logo_width', 160, 24, 320) + 'px;height:' + number('login', 'logo_height', 64, 24, 160) + 'px" src="' + escapeHTML(logo) + '" alt="">' : '') + '<main class="panel"><h1>' + escapeHTML(title) + '</h1><p>' + escapeHTML(value('login', 'introduction', '')) + '</p>';
+            content += (logo ? '<img class="identity" src="' + escapeHTML(logo) + '" alt="">' : '') + '<main class="panel"><h1>' + escapeHTML(title) + '</h1><p>' + escapeHTML(value('login', 'introduction', '')) + '</p>';
             if (state === 'error' || state === 'email') { content += '<p class="sample"><strong>' + escapeHTML(wp.i18n.__('Sample message', 'clientharbor')) + '</strong><br>' + escapeHTML(state === 'error' ? wp.i18n.__('The real page preserves the native WordPress error.', 'clientharbor') : wp.i18n.__('Check your email. This preview sends nothing.', 'clientharbor')) + '</p>'; }
             content += '<label for="sample-user">' + escapeHTML(state === 'reset' ? wp.i18n.__('New Password', 'clientharbor') : wp.i18n.__('Username or Email Address', 'clientharbor')) + '</label><input id="sample-user" type="' + (state === 'reset' ? 'password' : 'text') + '" autocomplete="off">';
             if (state !== 'lost' && state !== 'email') { content += '<label for="sample-password">' + escapeHTML(state === 'reset' ? wp.i18n.__('Confirm New Password', 'clientharbor') : wp.i18n.__('Password', 'clientharbor')) + '</label><input id="sample-password" type="password" autocomplete="off">'; }
@@ -79,10 +101,27 @@
             if (value('login', 'show_back', true)) { links += '<a href="#sample">' + escapeHTML(wp.i18n.__('Back to site', 'clientharbor')) + '</a>'; }
             if (value('login', 'show_privacy', true)) { links += '<a href="#sample">' + escapeHTML(wp.i18n.__('Privacy Policy (when supplied by WordPress)', 'clientharbor')) + '</a>'; }
             content += links + '<p>' + escapeHTML(value('login', 'footer', '')) + '</p></nav>';
-            if (imageURL('login', 'background_image')) { css += 'body{background-image:linear-gradient(rgba(23,32,51,' + number('login', 'overlay_opacity', 0, 0, 90) / 100 + '),rgba(23,32,51,' + number('login', 'overlay_opacity', 0, 0, 90) / 100 + ')),url("' + imageURL('login', 'background_image').replace(/["\\\n\r<>]/g, '') + '");background-size:cover;background-position:center}'; }
+            if (imageURL('login', 'background_image')) { styles['--clientharbor-preview-background-image'] = 'linear-gradient(rgba(23,32,51,' + number('login', 'overlay_opacity', 0, 0, 90) / 100 + '),rgba(23,32,51,' + number('login', 'overlay_opacity', 0, 0, 90) / 100 + ')),url("' + imageURL('login', 'background_image').replace(/["\\\n\r<>]/g, '') + '")'; }
         }
         frame.classList.toggle('clientharbor-preview-mobile', document.getElementById('clientharbor-preview-width').value === 'mobile');
-        frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head><body>' + content + '</body></html>';
+        stylesheetUrl = frame.getAttribute('data-clientharbor-preview-css');
+        if (!stylesheetUrl) { return; }
+        generation = ++previewSequence;
+        frame.onload = function () {
+            var link;
+            var declaration;
+            var status = document.querySelector('[data-clientharbor-preview-status]');
+            if (generation !== previewSequence || !frame.contentDocument || frame.contentDocument.documentElement.getAttribute('data-clientharbor-preview-generation') !== String(generation)) { return; }
+            link = frame.contentDocument.getElementById('clientharbor-preview-styles');
+            try {
+                if (!link || !link.sheet || !link.sheet.cssRules.length) { throw new Error('Preview stylesheet unavailable.'); }
+                declaration = link.sheet.cssRules[0].style;
+                Object.keys(styles).forEach(function (key) { declaration.setProperty(key, styles[key]); });
+            } catch (error) {
+                if (status && error) { status.textContent = wp.i18n.__('Preview styling could not load. Reload this page and try again.', 'clientharbor'); }
+            }
+        };
+        frame.srcdoc = '<!doctype html><html lang="en" data-clientharbor-preview-generation="' + generation + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link id="clientharbor-preview-styles" rel="stylesheet" href="' + escapeHTML(stylesheetUrl) + '"></head><body>' + content + '</body></html>';
     }
     function selectTab(name, focus) {
         active = name;

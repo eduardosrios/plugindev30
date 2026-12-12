@@ -89,6 +89,12 @@ function clientharbor_uninstall_owned_data() {
 		);
 		$batch_count = count( $users );
 		foreach ( $users as $user_id ) {
+			foreach ( get_user_meta( $user_id, 'clientharbor_asset_tickets', false ) as $ticket ) {
+				if ( is_array( $ticket ) && 2 === count( $ticket ) && isset( $ticket['ticket'], $ticket['expires_at'] ) && is_string( $ticket['ticket'] ) && 1 === preg_match( '/^[a-f0-9]{32}$/D', $ticket['ticket'] ) && is_int( $ticket['expires_at'] ) && 0 < $ticket['expires_at'] ) {
+					delete_transient( 'clientharbor_asset_' . $ticket['ticket'] );
+					delete_option( '_transient_timeout_clientharbor_asset_' . $ticket['ticket'] );
+				}
+			}
 			foreach ( array( 'clientharbor_feedback_', 'clientharbor_page_feedback_', 'clientharbor_support_result_', 'clientharbor_portability_feedback_' ) as $prefix ) {
 				delete_transient( $prefix . $user_id );
 			}

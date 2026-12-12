@@ -1,5 +1,6 @@
 (function () {
     'use strict';
+    var frameHeightSerial = 0;
 
     function updateModes(form) {
         var control = form.querySelector('[data-clientharbor-mode-control]');
@@ -72,6 +73,39 @@
         }
     }
 
+    function setFrameHeight(frame, height) {
+        var sheetOwner = document.getElementById('clientharbor-editor-css');
+        var sheet = sheetOwner ? sheetOwner.sheet : null;
+        var ruleIndex = 0;
+        var rule = null;
+        var className = frame.getAttribute('data-clientharbor-height-class');
+        if (!sheet) {
+            return;
+        }
+        try {
+            if (!className) {
+                className = 'clientharbor-frame-height-' + frameHeightSerial;
+                frameHeightSerial += 1;
+                ruleIndex = sheet.insertRule('.clientharbor-builder-frame.' + className + ' { height: 600px; }', sheet.cssRules.length);
+                frame.setAttribute('data-clientharbor-height-class', className);
+                frame.classList.add(className);
+                rule = sheet.cssRules[ruleIndex];
+            } else {
+                for (ruleIndex = 0; ruleIndex < sheet.cssRules.length; ruleIndex += 1) {
+                    if (sheet.cssRules[ruleIndex].selectorText === '.clientharbor-builder-frame.' + className) {
+                        rule = sheet.cssRules[ruleIndex];
+                        break;
+                    }
+                }
+            }
+            if (rule) {
+                rule.style.height = Math.max(320, height) + 'px';
+            }
+        } catch (error) {
+            return;
+        }
+    }
+
     function initializeFrameHeight() {
         var sourceId = document.body.getAttribute('data-clientharbor-document');
         var scheduled = false;
@@ -108,7 +142,7 @@
             }
             for (index = 0; index < frames.length; index += 1) {
                 if (frames[index].contentWindow === event.source && frames[index].getAttribute('data-clientharbor-frame') === String(data.record)) {
-                    frames[index].style.height = Math.max(320, data.height) + 'px';
+                    setFrameHeight(frames[index], data.height);
                 }
             }
         });

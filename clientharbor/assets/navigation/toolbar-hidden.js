@@ -1,6 +1,6 @@
-/* global clientharborToolbarHidden: false */
 (function () {
     'use strict';
+    var config = window.clientharborConfig('toolbar-hidden');
     var content = document.getElementById('wpcontent'), menu = document.getElementById('adminmenu'), wrap = document.getElementById('wpwrap'), node = document.getElementById('wp-admin-bar-menu-toggle'), opener, link;
     if (!content || !menu || !wrap) { return; }
     opener = document.createElement('ul');
@@ -14,7 +14,7 @@
     }
     link = node.querySelector('a');
     if (!link) { return; }
-    link.textContent = clientharborToolbarHidden.menuLabel;
+    link.textContent = config.menuLabel;
     link.className = 'clientharbor-admin-menu-toggle';
     link.setAttribute('data-clientharbor-menu-toggle', '');
     link.setAttribute('role', 'button');

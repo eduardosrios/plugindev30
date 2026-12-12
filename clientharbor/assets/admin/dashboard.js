@@ -1,7 +1,7 @@
-/* global clientharborDashboard: false, wp: false */
+/* global wp: false */
 (function () {
     'use strict';
-    var config = typeof clientharborDashboard === 'object' ? clientharborDashboard : {}, dragging = null, nextIndex = 1000;
+    var config = typeof window.clientharborConfig === 'function' ? window.clientharborConfig('dashboard') : {}, dragging = null, nextIndex = 1000;
     function each(nodes, callback) { Array.prototype.forEach.call(nodes, callback); }
     function editorApi() { return typeof wp === 'object' ? (wp.oldEditor || wp.editor) : null; }
     function richEditor(row, enabled) {

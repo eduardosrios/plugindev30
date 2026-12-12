@@ -1407,16 +1407,18 @@ function clientharbor_portability_assets() {
 	if ( ! $screen || ! str_contains( $screen->id, 'clientharbor-portability' ) ) {
 		return;
 	}
-	wp_enqueue_script( 'clientharbor-portability', CLIENTHARBOR_URL . 'assets/admin/portability.js', array(), CLIENTHARBOR_VERSION, true );
-	wp_localize_script(
-		'clientharbor-portability',
-		'clientharborPortability',
+	$config = clientharbor_asset_data(
+		'portability',
 		array(
 			'large'  => __( 'Choose a JSON file no larger than 2 MB.', 'clientharbor' ),
 			'failed' => __( 'This file could not be read. Paste its JSON instead.', 'clientharbor' ),
 			'loaded' => __( 'JSON loaded locally. Preview it before applying any changes.', 'clientharbor' ),
 		)
 	);
+	if ( is_wp_error( $config ) ) {
+		return;
+	}
+	wp_enqueue_script( 'clientharbor-portability', CLIENTHARBOR_URL . 'assets/admin/portability.js', array( 'clientharbor-config' ), CLIENTHARBOR_VERSION, true );
 }
 
 /**

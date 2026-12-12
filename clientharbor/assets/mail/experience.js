@@ -1,6 +1,6 @@
-/* global clientharborMail */
 (function () {
     'use strict';
+    var config = window.clientharborConfig('mail');
 
     function announce(collection, message) {
         var status = collection.querySelector('.clientharbor-help-status');
@@ -41,7 +41,7 @@
             row = button.closest('.clientharbor-help-item');
             if (action === 'add' && template) {
                 if (list.children.length >= 20) {
-                    announce(collection, clientharborMail.limit);
+                    announce(collection, config.limit);
                     return;
                 }
                 clone = template.cloneNode(true);
@@ -62,24 +62,24 @@
                 nextIndex += 1;
                 list.appendChild(clone);
                 clone.querySelector('input:not([type="hidden"])').focus();
-                announce(collection, clientharborMail.added);
+                announce(collection, config.added);
             } else if (row && action === 'remove') {
                 list.removeChild(row);
                 collection.querySelector('[data-help-action="add"]').focus();
-                announce(collection, clientharborMail.removed);
+                announce(collection, config.removed);
             } else if (row && action === 'up') {
                 previous = row.previousElementSibling;
                 if (previous) {
                     list.insertBefore(row, previous);
                     button.focus();
-                    announce(collection, clientharborMail.moved);
+                    announce(collection, config.moved);
                 }
             } else if (row && action === 'down') {
                 following = row.nextElementSibling;
                 if (following) {
                     list.insertBefore(following, row);
                     button.focus();
-                    announce(collection, clientharborMail.moved);
+                    announce(collection, config.moved);
                 }
             }
             updateButtons(collection);

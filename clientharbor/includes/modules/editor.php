@@ -642,7 +642,9 @@ function clientharbor_editor_render_content( $output, $record, $context ) {
 	$previous_context = clientharbor_support_context( $record['id'] );
 	$previous_preview = clientharbor_support_preview( 'preview' === $context );
 	try {
-		return '<div class="clientharbor-content">' . clientharbor_editor_render_blocks( parse_blocks( $record['content'] ), $record['id'] ) . '</div>';
+		$output = '<div class="clientharbor-content">' . clientharbor_editor_render_blocks( parse_blocks( $record['content'] ), $record['id'] ) . '</div>';
+		$assets = clientharbor_editor_enqueue_styles( $record, 'preview' === $context );
+		return is_wp_error( $assets ) ? $assets : $output;
 	} finally {
 		clientharbor_support_preview( $previous_preview );
 		clientharbor_support_context( $previous_context );
@@ -651,26 +653,112 @@ function clientharbor_editor_render_content( $output, $record, $context ) {
 add_filter( 'clientharbor_render_content', 'clientharbor_editor_render_content', 10, 3 );
 
 /**
- * Enqueues native layout styles without importing the active theme stylesheet.
+ * Checks current authority for non-executable native style snapshots.
  *
  * @since 1.0.0
+ * @param int  $id Owned native record ID.
+ * @param bool $preview Whether this is an inert manager context.
+ * @return array|WP_Error Current source record or an access/source error.
  */
-function clientharbor_editor_enqueue_styles() {
+function clientharbor_editor_asset_record( $id, $preview ) {
+	$record = clientharbor_get_record( $id, $preview ? 'manage' : 'render' );
+	if ( is_wp_error( $record ) ) {
+		return $record;
+	}
+	if ( $preview && ! metadata_exists( 'post', $id, '_clientharbor_record' ) ) {
+		$record['content_mode'] = 'blocks';
+	}
+	if ( 'blocks' !== $record['content_mode'] || ! in_array( $record['kind'], array( 'page', 'dashboard' ), true ) ) {
+		return new WP_Error( 'clientharbor_block_source', __( 'This native layout is unavailable.', 'clientharbor' ) );
+	}
+	if ( ! $preview && ( clientharbor_is_recovery() || ! clientharbor_get_settings( 'page' === $record['kind'] ? 'pages' : 'dashboard' )['enabled'] ) ) {
+		return new WP_Error( 'clientharbor_block_policy', __( 'This workspace layout is unavailable for your account.', 'clientharbor' ) );
+	}
+	$valid = clientharbor_editor_validate_content( $record['content'], 'blocks', $record );
+	return is_wp_error( $valid ) ? $valid : $record;
+}
+
+/**
+ * Returns captured native CSS without rendering blocks or reading form feedback.
+ *
+ * @since 1.0.0
+ * @param string $format Fixed asset format.
+ * @param array  $identity Validated opaque ticket identity.
+ * @return array|WP_Error Exact authorized CSS body or an access error.
+ */
+function clientharbor_editor_block_asset( $format, $identity ) {
+	if ( 'css' !== $format || ! isset( $identity['ticket'] ) || ! is_string( $identity['ticket'] ) ) {
+		return new WP_Error( 'clientharbor_block_identity', __( 'This native stylesheet is unavailable.', 'clientharbor' ) );
+	}
+	$snapshot = clientharbor_asset_get_snapshot( 'block', $identity['ticket'] );
+	if ( is_wp_error( $snapshot ) ) {
+		return $snapshot;
+	}
+	$context = $snapshot['context'];
+	$record  = clientharbor_editor_asset_record( $context['record_id'], $context['preview'] );
+	if ( is_wp_error( $record ) ) {
+		return $record;
+	}
+	if ( ! is_string( $snapshot['payload'] ) || ! hash_equals( $context['source_revision'], hash( 'sha256', $record['content'] ) ) ) {
+		return new WP_Error( 'clientharbor_block_changed', __( 'Reload this workspace after its native source changes.', 'clientharbor' ) );
+	}
+	return array( 'body' => $snapshot['payload'] );
+}
+clientharbor_register_asset_provider( 'block', 'clientharbor_editor_block_asset' );
+
+/**
+ * Enqueues native base styles and externally serves the already collected CSS.
+ *
+ * @since 1.0.0
+ * @param array|null $record Optional. Authorized source record. Default null.
+ * @param bool       $preview Optional. Inert manager context. Default false.
+ * @return true|WP_Error Prepared styles or a snapshot/access failure.
+ */
+function clientharbor_editor_enqueue_styles( $record = null, $preview = false ) {
 	wp_enqueue_style( 'clientharbor-editor', CLIENTHARBOR_URL . 'assets/admin/editor.css', array( 'wp-block-library' ), CLIENTHARBOR_VERSION );
+	$handles = array( 'clientharbor-editor' );
 	foreach ( clientharbor_editor_blocks() as $name ) {
 		$handle = 'wp-block-' . substr( $name, 5 );
 		if ( wp_style_is( $handle, 'registered' ) ) {
 			wp_enqueue_style( $handle );
+			$handles[] = $handle;
 		}
 	}
+	if ( null === $record ) {
+		return true;
+	}
+	$current = clientharbor_editor_asset_record( $record['id'], $preview );
+	if ( is_wp_error( $current ) || $record['content'] !== $current['content'] ) {
+		return is_wp_error( $current ) ? $current : new WP_Error( 'clientharbor_block_changed', __( 'Reload this workspace after its native source changes.', 'clientharbor' ) );
+	}
 	$presets = wp_get_global_stylesheet( array( 'variables', 'presets' ) );
-	if ( is_string( $presets ) && '' !== $presets ) {
-		wp_add_inline_style( 'clientharbor-editor', str_replace( ':root', '.clientharbor-content', $presets ) );
+	$css     = is_string( $presets ) ? str_replace( ':root', '.clientharbor-content', $presets ) : '';
+	$css    .= wp_style_engine_get_stylesheet_from_context( 'block-supports' );
+	if ( '' === $css ) {
+		if ( did_action( 'admin_head' ) || did_action( 'wp_head' ) || did_action( 'wp_print_styles' ) ) {
+			wp_print_styles( $handles );
+		}
+		return true;
 	}
-	$supports = wp_style_engine_get_stylesheet_from_context( 'block-supports' );
-	if ( '' !== $supports ) {
-		wp_add_inline_style( 'clientharbor-editor', $supports );
+	$ticket = clientharbor_asset_snapshot(
+		'block',
+		$css,
+		array(
+			'record_id'       => $record['id'],
+			'source_revision' => hash( 'sha256', $record['content'] ),
+			'preview'         => $preview,
+		)
+	);
+	if ( is_wp_error( $ticket ) ) {
+		return $ticket;
 	}
+	$handle = 'clientharbor-block-' . $record['id'] . '-' . substr( hash( 'sha256', $css ), 0, 16 );
+	$result = clientharbor_enqueue_asset( $handle, 'block', 'css', array( 'ticket' => $ticket ), array( 'clientharbor-editor' ) );
+	if ( ! is_wp_error( $result ) && ( did_action( 'admin_head' ) || did_action( 'wp_head' ) || did_action( 'wp_print_styles' ) ) ) {
+		$handles[] = $handle;
+		wp_print_styles( $handles );
+	}
+	return $result;
 }
 
 /**
@@ -684,7 +772,13 @@ function clientharbor_editor_content_assets() {
 	}
 	$screen = get_current_screen();
 	if ( $screen && 'clientharbor_layout' === $screen->post_type ) {
-		clientharbor_editor_enqueue_styles();
+		$post = get_post();
+		if ( $post && clientharbor_can_manage() ) {
+			$record = clientharbor_editor_asset_record( (int) $post->ID, true );
+			if ( ! is_wp_error( $record ) ) {
+				clientharbor_editor_enqueue_styles( $record, true );
+			}
+		}
 	}
 }
 add_action( 'enqueue_block_assets', 'clientharbor_editor_content_assets' );

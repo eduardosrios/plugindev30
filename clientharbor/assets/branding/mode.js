@@ -1,13 +1,13 @@
 /* jshint strict: true, undef: true, unused: true, browser: true */
 (function () {
     'use strict';
-    var config = window.clientharborAppearance;
-    var policy = window.clientharborAppearancePolicy || {};
+    var config = typeof window.clientharborConfig === 'function' ? window.clientharborConfig('appearance') : {};
+    var policy = typeof window.clientharborConfig === 'function' ? window.clientharborConfig('appearance-policy') : {};
     var timer = null;
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     var body = document.body;
     var logo;
-    if (!config || !body) { return; }
+    if (!config.mode || !body) { return; }
     function update() {
         var dark = config.mode === 'dark' || (config.mode === 'system' && media.matches);
         var src;
@@ -36,7 +36,6 @@
                 logo.className = 'clientharbor-identity-logo';
                 logo.setAttribute('data-clientharbor-identity', '');
                 logo.alt = '';
-                logo.style.width = String(config.width || 120) + 'px';
                 if (document.getElementById('adminmenuwrap')) { document.getElementById('adminmenuwrap').insertBefore(logo, document.getElementById('adminmenuwrap').firstChild); }
             }
             logo.hidden = !src;
@@ -45,9 +44,6 @@
         }
         if (config.editorLogo && document.querySelector('.edit-post-fullscreen-mode-close')) {
             document.querySelector('.edit-post-fullscreen-mode-close').classList.add('clientharbor-editor-identity');
-            document.querySelector('.edit-post-fullscreen-mode-close').style.backgroundImage = 'url("' + config.editorLogo.replace(/"/g, '%22') + '")';
-            document.querySelector('.edit-post-fullscreen-mode-close').style.backgroundSize = 'contain';
-            document.querySelector('.edit-post-fullscreen-mode-close').style.backgroundRepeat = 'no-repeat';
         }
     }
     update();

@@ -1,0 +1,52 @@
+/*
+ * Appearance preview stylesheet.
+ * Contents: 1. Preview values 2. Base controls 3. Login samples 4. Admin samples.
+ */
+
+/* 1. Preview values. Parent code updates this external rule through CSSOM. */
+:root {
+    --clientharbor-preview-canvas: #f3f5f8;
+    --clientharbor-preview-text: #172033;
+    --clientharbor-preview-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --clientharbor-preview-primary: #1047dc;
+    --clientharbor-preview-on-primary: #ffffff;
+    --clientharbor-preview-surface: #ffffff;
+    --clientharbor-preview-border: #8290a5;
+    --clientharbor-preview-space: 20px;
+    --clientharbor-preview-panel-border: #d8dfe8;
+    --clientharbor-preview-radius: 4px;
+    --clientharbor-preview-padding: 32px;
+    --clientharbor-preview-width: 400px;
+    --clientharbor-preview-menu: #1d2327;
+    --clientharbor-preview-menu-text: #ffffff;
+    --clientharbor-preview-box-border: #d8dfe8;
+    --clientharbor-preview-logo-width: auto;
+    --clientharbor-preview-logo-height: auto;
+    --clientharbor-preview-background-image: none;
+}
+
+/* 2. Base controls. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; background: var(--clientharbor-preview-canvas); color: var(--clientharbor-preview-text); font: 16px/1.5 var(--clientharbor-preview-font); background-image: var(--clientharbor-preview-background-image); background-size: cover; background-position: center; }
+a { color: inherit; }
+input, button { font: inherit; max-width: 100%; border-radius: 4px; }
+button { min-height: 44px; padding: 8px 16px; border: 0; background: var(--clientharbor-preview-primary); color: var(--clientharbor-preview-on-primary); }
+input[type=text], input[type=password] { width: 100%; min-height: 44px; background: var(--clientharbor-preview-surface); color: var(--clientharbor-preview-text); border: 1px solid var(--clientharbor-preview-border); margin: 8px 0 var(--clientharbor-preview-space); padding: 8px; }
+label { display: block; }
+h1 { font-size: 26px; line-height: 1.2; }
+h2 { font-size: 20px; }
+
+/* 3. Login samples. */
+.sample { border-left: 4px solid var(--clientharbor-preview-primary); padding: 12px; background: var(--clientharbor-preview-surface); margin: 16px 0; font-size: 14px; }
+.identity { display: block; width: var(--clientharbor-preview-logo-width); height: var(--clientharbor-preview-logo-height); max-width: 100%; object-fit: contain; margin: 0 auto 16px; }
+.panel { border: 1px solid var(--clientharbor-preview-panel-border); border-radius: var(--clientharbor-preview-radius); background: var(--clientharbor-preview-surface); padding: var(--clientharbor-preview-padding); max-width: var(--clientharbor-preview-width); margin: 0 auto; }
+nav { max-width: 400px; margin: 16px auto; }
+nav a { display: block; margin: 12px 0; }
+.remember { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 16px; }
+.split { background: var(--clientharbor-preview-primary); color: var(--clientharbor-preview-on-primary); padding: 24px; margin: 0 0 16px; border-radius: 4px; }
+
+/* 4. Admin samples. */
+.admin { display: grid; grid-template-columns: 100px 1fr; gap: 16px; }
+.menu { background: var(--clientharbor-preview-menu); color: var(--clientharbor-preview-menu-text); padding: 16px 8px; }
+.menu span { display: block; margin: 12px 0; }
+.box { background: var(--clientharbor-preview-surface); border: 1px solid var(--clientharbor-preview-box-border); padding: 16px; margin-bottom: 16px; border-radius: 4px; }

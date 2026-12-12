@@ -84,13 +84,16 @@ function clientharbor_login_applies() {
 }
 
 /**
- * Enqueues only assets for enabled native login and recovery pages.
+ * Returns enabled native-login CSS under the current recovery policy.
  *
  * @since 1.0.0
+ * @param string $format Requested CSS format.
+ * @param array  $identity Empty validated asset identity.
+ * @return array|WP_Error Exact public login CSS or an unavailable policy error.
  */
-function clientharbor_login_assets() {
-	if ( ! clientharbor_login_applies() ) {
-		return;
+function clientharbor_login_asset_payload( $format, $identity ) {
+	if ( 'css' !== $format || array() !== $identity || ! clientharbor_login_applies() ) {
+		return new WP_Error( 'clientharbor_login_asset', __( 'This login appearance asset is unavailable.', 'clientharbor' ) );
 	}
 	$settings = clientharbor_get_settings( 'login' );
 	$fonts    = array(
@@ -98,9 +101,8 @@ function clientharbor_login_assets() {
 		'serif'     => 'Georgia,serif',
 		'monospace' => 'Consolas,monospace',
 	);
-	wp_enqueue_style( 'clientharbor-login', CLIENTHARBOR_URL . 'assets/login/login.css', array(), CLIENTHARBOR_VERSION );
-	$css   = 'body.login.clientharbor-login{--clientharbor-login-bg:' . $settings['background'] . ';--clientharbor-login-surface:' . $settings['surface'] . ';--clientharbor-login-text:' . $settings['text'] . ';--clientharbor-login-primary:' . $settings['primary'] . ';--clientharbor-login-button-text:' . clientharbor_branding_foreground( $settings['primary'] ) . ';--clientharbor-login-border:' . $settings['border_color'] . ';--clientharbor-login-width:' . $settings['form_width'] . 'px;--clientharbor-login-padding:' . $settings['form_padding'] . 'px;--clientharbor-login-space:' . $settings['field_spacing'] . 'px;--clientharbor-login-radius:' . $settings['radius'] . 'px;--clientharbor-login-border-width:' . $settings['border_width'] . 'px;--clientharbor-login-font:' . $fonts[ $settings['font'] ] . ';--clientharbor-login-size:' . $settings['font_size'] . 'px;--clientharbor-login-button-height:' . $settings['button_height'] . 'px;}';
-	$image = $settings['background_image'] ? wp_get_attachment_image_url( $settings['background_image'], 'full' ) : false;
+	$css      = 'body.login.clientharbor-login{--clientharbor-login-bg:' . $settings['background'] . ';--clientharbor-login-surface:' . $settings['surface'] . ';--clientharbor-login-text:' . $settings['text'] . ';--clientharbor-login-primary:' . $settings['primary'] . ';--clientharbor-login-button-text:' . clientharbor_branding_foreground( $settings['primary'] ) . ';--clientharbor-login-border:' . $settings['border_color'] . ';--clientharbor-login-width:' . $settings['form_width'] . 'px;--clientharbor-login-padding:' . $settings['form_padding'] . 'px;--clientharbor-login-space:' . $settings['field_spacing'] . 'px;--clientharbor-login-radius:' . $settings['radius'] . 'px;--clientharbor-login-border-width:' . $settings['border_width'] . 'px;--clientharbor-login-font:' . $fonts[ $settings['font'] ] . ';--clientharbor-login-size:' . $settings['font_size'] . 'px;--clientharbor-login-button-height:' . $settings['button_height'] . 'px;}';
+	$image    = $settings['background_image'] ? wp_get_attachment_image_url( $settings['background_image'], 'full' ) : false;
 	if ( is_string( $image ) ) {
 		$css .= 'body.login.clientharbor-login{background-image:linear-gradient(' . $settings['overlay'] . str_pad( dechex( (int) round( $settings['overlay_opacity'] * 2.55 ) ), 2, '0', STR_PAD_LEFT ) . ',' . $settings['overlay'] . str_pad( dechex( (int) round( $settings['overlay_opacity'] * 2.55 ) ), 2, '0', STR_PAD_LEFT ) . '),url(' . wp_json_encode( $image, JSON_HEX_TAG | JSON_HEX_AMP ) . ');}';
 	}
@@ -117,10 +119,22 @@ function clientharbor_login_assets() {
 	if ( ! $settings['show_privacy'] ) {
 		$css .= 'body.login.clientharbor-login .privacy-policy-page-link{display:none;}';
 	}
-	wp_add_inline_style( 'clientharbor-login', $css );
-	wp_enqueue_script( 'clientharbor-login-mode', CLIENTHARBOR_URL . 'assets/branding/mode.js', array(), CLIENTHARBOR_VERSION, true );
-	wp_add_inline_script( 'clientharbor-login-mode', 'window.clientharborAppearancePolicy=' . wp_json_encode( clientharbor_branding_mode_config() ) . ';', 'before' );
-	wp_add_inline_script( 'clientharbor-login-mode', 'window.clientharborAppearance=' . wp_json_encode( array( 'mode' => clientharbor_branding_mode() ) ) . ';', 'before' );
+	return array( 'body' => $css );
+}
+/**
+ * Enqueues only assets for enabled native login and recovery pages.
+ *
+ * @since 1.0.0
+ */
+function clientharbor_login_assets() {
+	if ( ! clientharbor_login_applies() ) {
+		return;
+	}
+	wp_enqueue_style( 'clientharbor-login', CLIENTHARBOR_URL . 'assets/login/login.css', array(), CLIENTHARBOR_VERSION );
+	clientharbor_enqueue_asset( 'clientharbor-login-values', 'login', 'css', array(), array( 'clientharbor-login' ) );
+	clientharbor_asset_data( 'appearance-policy', clientharbor_branding_mode_config() );
+	clientharbor_asset_data( 'appearance', array( 'mode' => clientharbor_branding_mode() ) );
+	wp_enqueue_script( 'clientharbor-login-mode', CLIENTHARBOR_URL . 'assets/branding/mode.js', array( 'clientharbor-config' ), CLIENTHARBOR_VERSION, true );
 }
 
 /**
@@ -231,3 +245,5 @@ add_filter( 'login_headertext', 'clientharbor_login_logo_title' );
 add_filter( 'login_message', 'clientharbor_login_message' );
 add_filter( 'login_display_language_dropdown', 'clientharbor_login_language' );
 add_action( 'login_footer', 'clientharbor_login_footer' );
+
+clientharbor_register_asset_provider( 'login', 'clientharbor_login_asset_payload' );

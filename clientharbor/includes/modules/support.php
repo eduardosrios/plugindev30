@@ -495,10 +495,8 @@ function clientharbor_mail_admin_assets() {
 	}
 	wp_enqueue_style( 'clientharbor-mail', CLIENTHARBOR_URL . 'assets/mail/experience.css', array(), CLIENTHARBOR_VERSION );
 	if ( $own && clientharbor_can_manage() ) {
-		wp_enqueue_script( 'clientharbor-mail', CLIENTHARBOR_URL . 'assets/mail/experience.js', array(), CLIENTHARBOR_VERSION, true );
-		wp_localize_script(
-			'clientharbor-mail',
-			'clientharborMail',
+		$config = clientharbor_asset_data(
+			'mail',
 			array(
 				'limit'   => __( 'Use no more than twenty entries in a group.', 'clientharbor' ),
 				'added'   => __( 'Entry added. Save Changes to keep it.', 'clientharbor' ),
@@ -506,6 +504,10 @@ function clientharbor_mail_admin_assets() {
 				'moved'   => __( 'Entry moved. Save Changes to keep the order.', 'clientharbor' ),
 			)
 		);
+		if ( is_wp_error( $config ) ) {
+			return;
+		}
+		wp_enqueue_script( 'clientharbor-mail', CLIENTHARBOR_URL . 'assets/mail/experience.js', array( 'clientharbor-config' ), CLIENTHARBOR_VERSION, true );
 	}
 }
 

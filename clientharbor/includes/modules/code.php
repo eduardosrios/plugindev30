@@ -267,6 +267,131 @@ function clientharbor_code_policy_notice() {
 }
 
 /**
+ * Tests current viewing gates without granting code-authoring permission.
+ *
+ * @since 1.0.0
+ * @param string $scope     Existing admin, login, page or widget scope.
+ * @param int    $record_id Owned record ID, or zero for global surfaces.
+ * @param string $widget_id Stable widget ID, or empty for other surfaces.
+ * @return bool Whether the current viewer may receive this owned source.
+ */
+function clientharbor_code_surface_allowed( $scope, $record_id, $widget_id ) {
+	if ( clientharbor_branding_recovery() ) {
+		return false;
+	}
+	if ( 'login' === $scope ) {
+		return clientharbor_login_applies();
+	}
+	if ( ! is_user_logged_in() ) {
+		return false;
+	}
+	if ( 'admin' === $scope ) {
+		return true;
+	}
+	if ( ! in_array( $scope, array( 'page', 'widget' ), true ) ) {
+		return false;
+	}
+	$record = clientharbor_get_record( $record_id, 'render' );
+	if ( is_wp_error( $record ) || ! in_array( $record['kind'], array( 'page', 'dashboard' ), true ) ) {
+		return false;
+	}
+	$module = 'page' === $record['kind'] ? 'pages' : 'dashboard';
+	if ( ! clientharbor_get_settings( $module )['enabled'] || ( 'page' === $scope && 'page' !== $record['kind'] ) ) {
+		return false;
+	}
+	if ( 'dashboard' === $record['kind'] ) {
+		$current = clientharbor_dashboard_current();
+		if ( empty( $current['id'] ) || $record_id !== $current['id'] ) {
+			return false;
+		}
+	}
+	if ( 'widget' === $scope ) {
+		if ( 'widgets' !== $record['content_mode'] ) {
+			return false;
+		}
+		foreach ( $record['widgets'] as $widget ) {
+			if ( $widget_id === $widget['id'] ) {
+				return true;
+			}
+		}
+		return false;
+	}
+	return true;
+}
+
+/**
+ * Wraps trusted JavaScript with its existing non-authoritative root parameter.
+ *
+ * @since 1.0.0
+ * @param string $source   Validated trusted JavaScript source.
+ * @param string $selector Intended sample or live root selector.
+ * @return string External JavaScript body with the original execution order.
+ */
+function clientharbor_code_javascript( $source, $selector ) {
+	return '(function(root){"use strict";if(!root){return;}' . "\n" . $source . "\n" . '})(document.querySelector(' . wp_json_encode( $selector, JSON_HEX_TAG | JSON_HEX_AMP ) . '));';
+}
+
+/**
+ * Returns one currently enabled saved-author code entry for its exact surface.
+ *
+ * @since 1.0.0
+ * @param string $format   Requested css or js format.
+ * @param array  $identity Validated scope, entry and optional record/widget IDs.
+ * @return array|WP_Error Authorized external source or an unavailable error.
+ */
+function clientharbor_code_asset_payload( $format, $identity ) {
+	$scope     = $identity['scope'] ?? '';
+	$index     = $identity['entry'] ?? -1;
+	$record_id = $identity['record'] ?? 0;
+	$widget_id = $identity['widget'] ?? '';
+	$settings  = clientharbor_get_settings( 'code' );
+	if ( ! in_array( $format, array( 'css', 'js' ), true ) || ! is_int( $index ) || ! is_int( $record_id ) || ! is_string( $widget_id ) || ! $settings['enabled'] || ! isset( $settings['entries'][ $index ] ) || ! clientharbor_code_surface_allowed( $scope, $record_id, $widget_id ) ) {
+		return new WP_Error( 'clientharbor_code_asset', __( 'This custom-code asset is unavailable.', 'clientharbor' ) );
+	}
+	$entry = $settings['entries'][ $index ];
+	if ( $entry['scope'] !== $scope || ( in_array( $scope, array( 'page', 'widget' ), true ) && $entry['record_id'] !== $record_id ) || ( 'widget' === $scope && $entry['widget_id'] !== $widget_id ) || ! clientharbor_code_author_allowed( $entry['author'] ) || ! $entry[ $format . '_enabled' ] || '' === $entry[ $format ] ) {
+		return new WP_Error( 'clientharbor_code_asset_policy', __( 'This custom-code asset is unavailable.', 'clientharbor' ) );
+	}
+	$roots = array(
+		'admin'  => 'body.wp-admin #wpwrap',
+		'login'  => 'body.login #login',
+		'page'   => '#clientharbor-record-' . $record_id,
+		'widget' => '#clientharbor-widget-' . $widget_id,
+	);
+	$body  = 'css' === $format ? clientharbor_code_scope_css( $entry['css'], $roots[ $scope ] ) : clientharbor_code_javascript( $entry['js'], $roots[ $scope ] );
+	return is_wp_error( $body ) ? $body : array( 'body' => $body );
+}
+
+/**
+ * Reads only this manager's validated unsaved preview snapshot.
+ *
+ * @since 1.0.0
+ * @param string $format   Requested css or js format.
+ * @param array  $identity Validated private ticket and original entry index.
+ * @return array|WP_Error Exact sample body or an expired/unavailable error.
+ */
+function clientharbor_code_preview_asset_payload( $format, $identity ) {
+	if ( ! in_array( $format, array( 'css', 'js' ), true ) || ! clientharbor_can_author_code() || ! clientharbor_code_author_allowed( get_current_user_id() ) || clientharbor_branding_recovery() ) {
+		return new WP_Error( 'clientharbor_code_preview_policy', __( 'This code preview is unavailable. Open a new preview.', 'clientharbor' ) );
+	}
+	$snapshot = clientharbor_asset_get_snapshot( 'code-preview', $identity['ticket'] ?? '' );
+	if ( is_wp_error( $snapshot ) ) {
+		return $snapshot;
+	}
+	$payload = $snapshot['payload'];
+	$context = $snapshot['context'];
+	$index   = $identity['entry'] ?? -1;
+	if ( ! is_int( $index ) || 0 !== $context['record_id'] || true !== $context['preview'] || '' !== $context['source_revision'] || get_current_user_id() !== $payload['author'] || ! clientharbor_code_author_allowed( $payload['author'] ) || ! isset( $payload['entries'][ $index ] ) ) {
+		return new WP_Error( 'clientharbor_code_preview_identity', __( 'This code preview is unavailable. Open a new preview.', 'clientharbor' ) );
+	}
+	$entry = $payload['entries'][ $index ];
+	if ( ! $entry[ $format . '_enabled' ] || ! is_string( $entry[ $format ] ) ) {
+		return new WP_Error( 'clientharbor_code_preview_disabled', __( 'This preview customization is inactive.', 'clientharbor' ) );
+	}
+	return array( 'body' => $entry[ $format ] );
+}
+
+/**
  * Enqueues author-approved code only for the explicitly requested owned surface.
  *
  * @since 1.0.0
@@ -276,43 +401,32 @@ function clientharbor_code_policy_notice() {
  */
 function clientharbor_code_assets( $scope, $record_id = 0, $widget_id = '' ) {
 	$settings = clientharbor_get_settings( 'code' );
-	if ( ! $settings['enabled'] || clientharbor_branding_recovery() || ! in_array( $scope, array( 'admin', 'login', 'page', 'widget' ), true ) || ( 'login' === $scope && ! clientharbor_login_applies() ) ) {
+	if ( ! $settings['enabled'] || ! clientharbor_code_surface_allowed( $scope, $record_id, $widget_id ) || ( 'admin' === $scope && ! is_admin() ) ) {
 		return;
 	}
-	if ( 'admin' === $scope && ( ! is_admin() || ! is_user_logged_in() ) ) {
-		return;
-	}
-	if ( in_array( $scope, array( 'page', 'widget' ), true ) && is_wp_error( clientharbor_get_record( $record_id, 'render' ) ) ) {
-		return;
-	}
-	$roots    = array(
-		'admin'  => 'body.wp-admin #wpwrap',
-		'login'  => 'body.login #login',
-		'page'   => '#clientharbor-record-' . $record_id,
-		'widget' => '#clientharbor-widget-' . $widget_id,
-	);
-	$selector = $roots[ $scope ];
 	foreach ( $settings['entries'] as $index => $entry ) {
 		if ( $entry['scope'] !== $scope || ( in_array( $scope, array( 'page', 'widget' ), true ) && $entry['record_id'] !== $record_id ) || ( 'widget' === $scope && $entry['widget_id'] !== $widget_id ) || ! clientharbor_code_author_allowed( $entry['author'] ) ) {
 			continue;
 		}
+		$identity = array(
+			'scope' => $scope,
+			'entry' => $index,
+		);
+		if ( in_array( $scope, array( 'page', 'widget' ), true ) ) {
+			$identity['record'] = $record_id;
+		}
+		if ( 'widget' === $scope ) {
+			$identity['widget'] = $widget_id;
+		}
 		$handle = 'clientharbor-code-' . $scope . '-' . $index;
 		if ( $entry['css_enabled'] && '' !== $entry['css'] ) {
-			$css = clientharbor_code_scope_css( $entry['css'], $selector );
-			if ( ! is_wp_error( $css ) ) {
-				wp_register_style( $handle, false, array(), CLIENTHARBOR_VERSION );
-				wp_enqueue_style( $handle );
-				wp_add_inline_style( $handle, $css );
-				if ( did_action( 'admin_head' ) || did_action( 'wp_head' ) ) {
-					wp_print_styles( $handle );
-				}
+			$result = clientharbor_enqueue_asset( $handle, 'code', 'css', $identity );
+			if ( ! is_wp_error( $result ) && ( did_action( 'admin_head' ) || did_action( 'wp_head' ) ) ) {
+				wp_print_styles( $handle );
 			}
 		}
 		if ( $entry['js_enabled'] && '' !== $entry['js'] ) {
-			// The root is a convenience parameter, not a JavaScript security sandbox.
-			wp_register_script( $handle, false, array(), CLIENTHARBOR_VERSION, true );
-			wp_enqueue_script( $handle );
-			wp_add_inline_script( $handle, '(function(root){"use strict";if(!root){return;}' . "\n" . $entry['js'] . "\n" . '})(document.querySelector(' . wp_json_encode( $selector, JSON_HEX_TAG | JSON_HEX_AMP ) . '));' );
+			clientharbor_enqueue_asset( $handle, 'code', 'js', $identity );
 		}
 	}
 }
@@ -445,8 +559,7 @@ add_action( 'clientharbor_render_advanced_custom-code', 'clientharbor_code_rende
  * @since 1.0.0
  */
 function clientharbor_code_preview() {
-
-	if ( ! clientharbor_can_author_code() || ! clientharbor_code_author_allowed( get_current_user_id() ) ) {
+	if ( ! clientharbor_can_author_code() || ! clientharbor_code_author_allowed( get_current_user_id() ) || clientharbor_branding_recovery() ) {
 		wp_die( esc_html__( 'You cannot preview executable code.', 'clientharbor' ), '', array( 'response' => 403 ) );
 	}
 	check_admin_referer( 'clientharbor_code_preview', 'clientharbor_code_preview_nonce' );
@@ -454,25 +567,59 @@ function clientharbor_code_preview() {
 	$incoming       = is_array( $request_fields ) ? $request_fields : array();
 	$validated      = clientharbor_code_validate( $incoming, clientharbor_get_settings( 'code' ) );
 	if ( is_wp_error( $validated ) ) {
-		wp_die( esc_html( $validated->get_error_message() ) );
+		wp_die( esc_html( $validated->get_error_message() ), '', array( 'response' => 400 ) );
+	}
+	$payload = array(
+		'author'  => get_current_user_id(),
+		'entries' => array(),
+	);
+	foreach ( $validated['entries'] as $index => $entry ) {
+		$selector = '#clientharbor-code-preview-' . $index;
+		$css      = clientharbor_code_scope_css( $entry['css'], $selector );
+		if ( is_wp_error( $css ) ) {
+			wp_die( esc_html( $css->get_error_message() ), '', array( 'response' => 400 ) );
+		}
+		$payload['entries'][ $index ] = array(
+			'css'         => $css,
+			'js'          => clientharbor_code_javascript( $entry['js'], $selector ),
+			'css_enabled' => $entry['css_enabled'],
+			'js_enabled'  => $entry['js_enabled'],
+		);
+	}
+	$ticket = clientharbor_asset_snapshot(
+		'code-preview',
+		$payload,
+		array(
+			'record_id'       => 0,
+			'source_revision' => '',
+			'preview'         => true,
+		)
+	);
+	if ( is_wp_error( $ticket ) ) {
+		wp_die( esc_html__( 'The code preview could not be prepared. Open a new preview and try again.', 'clientharbor' ), '', array( 'response' => 503 ) );
 	}
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
 	echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . esc_html__( 'Unsaved Custom Code Preview', 'clientharbor' ) . '</title></head><body><h1>' . esc_html__( 'Unsaved Custom Code Preview', 'clientharbor' ) . '</h1><p>' . esc_html__( 'Illustrative author preview. No settings were saved. The root parameter helps select this sample; trusted JavaScript has access to this entire document.', 'clientharbor' ) . '</p>';
-	foreach ( $validated['entries'] as $index => $entry ) {
-		$selector = '#clientharbor-code-preview-' . $index;
+	foreach ( $payload['entries'] as $index => $entry ) {
 		echo '<section id="clientharbor-code-preview-' . esc_attr( $index ) . '"><h2>' . esc_html__( 'Sample content', 'clientharbor' ) . '</h2><p>' . esc_html__( 'Use :scope for the root CSS selector or root for the JavaScript container parameter.', 'clientharbor' ) . '</p><button type="button">' . esc_html__( 'Sample Action', 'clientharbor' ) . '</button></section>';
-		if ( $entry['css_enabled'] ) {
-			$css = clientharbor_code_scope_css( $entry['css'], $selector );
-			if ( ! is_wp_error( $css ) ) {
-				wp_register_style( 'clientharbor-code-preview-' . $index, false, array(), CLIENTHARBOR_VERSION );
-				wp_enqueue_style( 'clientharbor-code-preview-' . $index );
-				wp_add_inline_style( 'clientharbor-code-preview-' . $index, $css );
-				wp_print_styles( 'clientharbor-code-preview-' . $index );
+		$identity = array(
+			'ticket' => $ticket,
+			'entry'  => $index,
+		);
+		$handle   = 'clientharbor-code-preview-' . $index;
+		foreach ( array( 'css', 'js' ) as $format ) {
+			if ( ! $entry[ $format . '_enabled' ] || '' === $entry[ $format ] ) {
+				continue;
 			}
-		}
-		if ( $entry['js_enabled'] ) {
-			wp_print_inline_script_tag( '(function(root){"use strict";if(!root){return;}' . "\n" . $entry['js'] . "\n" . '})(document.querySelector(' . wp_json_encode( $selector, JSON_HEX_TAG | JSON_HEX_AMP ) . '));' );
+			$result = clientharbor_enqueue_asset( $handle, 'code-preview', $format, $identity, array(), false );
+			if ( is_wp_error( $result ) ) {
+				echo '<p role="status">' . esc_html__( 'This preview asset is unavailable. Open a new preview and try again.', 'clientharbor' ) . '</p>';
+			} elseif ( 'css' === $format ) {
+				wp_print_styles( $handle );
+			} else {
+				wp_print_scripts( $handle );
+			}
 		}
 	}
 	echo '</body></html>';
@@ -480,3 +627,6 @@ function clientharbor_code_preview() {
 }
 
 add_action( 'admin_post_clientharbor_code_preview', 'clientharbor_code_preview' );
+
+clientharbor_register_asset_provider( 'code', 'clientharbor_code_asset_payload' );
+clientharbor_register_asset_provider( 'code-preview', 'clientharbor_code_preview_asset_payload' );

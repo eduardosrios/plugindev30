@@ -456,9 +456,18 @@ function clientharbor_widget_script( $widget, $record, $preview, $trusted ) {
 	if ( $preview || ! $trusted || ! $widget['script_enabled'] || empty( clientharbor_get_settings( 'code' )['enabled'] ) ) {
 		return '<p>' . esc_html__( 'This script widget is inactive.', 'clientharbor' ) . '</p>'; }
 	$handle = 'clientharbor-widget-script-' . $record['id'] . '-' . $widget['id'];
-	wp_register_script( $handle, false, array(), CLIENTHARBOR_VERSION, true );
-	wp_enqueue_script( $handle );
-	wp_add_inline_script( $handle, '(function(root){"use strict";if(!root){return;}' . "\n" . $widget['content'] . "\n" . '})(document.getElementById(' . wp_json_encode( 'clientharbor-widget-' . $widget['id'], JSON_HEX_TAG | JSON_HEX_AMP ) . '));' );
+	$result = clientharbor_enqueue_asset(
+		$handle,
+		'widget-script',
+		'js',
+		array(
+			'record' => $record['id'],
+			'widget' => $widget['id'],
+		)
+	);
+	if ( is_wp_error( $result ) ) {
+		return '<p>' . esc_html__( 'Workspace customization is unavailable. Reload and try again.', 'clientharbor' ) . '</p>';
+	}
 	return '<p>' . esc_html__( 'Workspace customization is active.', 'clientharbor' ) . '</p>';
 }
 
@@ -489,8 +498,7 @@ function clientharbor_widgets_render( $output, $record, $context ) {
 			$content = clientharbor_widget_content( $widget, $record, $context );
 			if ( is_wp_error( $content ) ) {
 				$content = '<p>' . esc_html( $content->get_error_message() ) . '</p>'; }
-			$style = 0 < $widget['height'] ? ( 'auto' === $widget['overflow'] ? 'max-height:' . $widget['height'] . 'px;overflow:auto;' : 'min-height:' . $widget['height'] . 'px;' ) : '';
-			$html .= '<section class="clientharbor-client-widget" id="clientharbor-widget-' . esc_attr( $widget['id'] ) . '" data-clientharbor-widget-id="' . esc_attr( $widget['id'] ) . '"><h2 title="' . esc_attr( clientharbor_widget_text( $widget['tooltip'] ) ) . '">' . esc_html( clientharbor_widget_text( $widget['title'] ) ) . '</h2><div class="clientharbor-widget-body" style="' . esc_attr( $style ) . '"' . ( 0 < $widget['height'] && 'auto' === $widget['overflow'] ? ' data-clientharbor-scroll' : '' ) . '>' . $content . '</div>';
+			$html .= '<section class="clientharbor-client-widget" id="clientharbor-widget-' . esc_attr( $widget['id'] ) . '" data-clientharbor-widget-id="' . esc_attr( $widget['id'] ) . '"><h2 title="' . esc_attr( clientharbor_widget_text( $widget['tooltip'] ) ) . '">' . esc_html( clientharbor_widget_text( $widget['title'] ) ) . '</h2><div class="clientharbor-widget-body"' . ( 0 < $widget['height'] && 'auto' === $widget['overflow'] ? ' data-clientharbor-scroll' : '' ) . '>' . $content . '</div>';
 			if ( 'preview' !== $context && 'dashboard' === $record['kind'] && ! $record['force_order'] ) {
 				$html .= '<div class="clientharbor-personal-order"><button type="button" class="button" data-clientharbor-widget-move="up">' . esc_html__( 'Move up', 'clientharbor' ) . '</button> <button type="button" class="button" data-clientharbor-widget-move="down">' . esc_html__( 'Move down', 'clientharbor' ) . '</button></div>'; }
 			$html .= '</section>';
@@ -653,3 +661,47 @@ function clientharbor_widgets_fields( $index, $widget ) {
 	);
 	echo '<p><button type="button" class="button clientharbor-widget-up">' . esc_html__( 'Move up', 'clientharbor' ) . '</button> <button type="button" class="button clientharbor-widget-down">' . esc_html__( 'Move down', 'clientharbor' ) . '</button> <button type="button" class="button clientharbor-widget-remove">' . esc_html__( 'Remove', 'clientharbor' ) . '</button></p></fieldset>';
 }
+
+/**
+ * Supplies one currently permitted saved script widget without rendering it.
+ *
+ * The viewer's source-authoring capability is not required. The saved author's
+ * current permission and the record's live audience are checked independently.
+ *
+ * @since 1.0.0
+ * @param string $format Requested JavaScript resource format.
+ * @param array  $identity Canonical record and saved widget identities.
+ * @return array|WP_Error Wrapped JavaScript body or a current policy error.
+ */
+function clientharbor_widget_script_asset( $format, $identity ) {
+	if ( 'js' !== $format || ! is_array( $identity ) || array( 'record', 'widget' ) !== array_keys( $identity ) || ! is_string( $identity['widget'] ) || ! preg_match( '/^[a-zA-Z0-9_-]{1,64}$/D', $identity['widget'] ) ) {
+		return new WP_Error( 'clientharbor_asset_identity', __( 'Choose an available script widget.', 'clientharbor' ), array( 'status' => 400 ) );
+	}
+	$record = clientharbor_record_asset_record( $identity['record'] );
+	if ( is_wp_error( $record ) ) {
+		return $record;
+	}
+	if ( 'widgets' !== $record['content_mode'] || true !== clientharbor_get_settings( 'code' )['enabled'] || clientharbor_branding_recovery() ) {
+		return new WP_Error( 'clientharbor_asset_forbidden', __( 'This script widget is unavailable for your account.', 'clientharbor' ), array( 'status' => 403 ) );
+	}
+	$widgets = clientharbor_widgets_validate( $record['widgets'], false );
+	if ( is_wp_error( $widgets ) ) {
+		return $widgets;
+	}
+	foreach ( $widgets as $widget ) {
+		if ( $identity['widget'] !== $widget['id'] ) {
+			continue;
+		}
+		if ( 'script' !== $widget['type'] || true !== $widget['script_enabled'] || ! clientharbor_code_author_allowed( $widget['author'] ) ) {
+			return new WP_Error( 'clientharbor_asset_forbidden', __( 'This script widget is inactive.', 'clientharbor' ), array( 'status' => 403 ) );
+		}
+		$widget = clientharbor_widget_validate_content( $widget, false );
+		if ( is_wp_error( $widget ) ) {
+			return $widget;
+		}
+		return array( 'body' => '(function(root){"use strict";if(!root){return;}' . "\n" . $widget['content'] . "\n" . '})(document.getElementById(' . wp_json_encode( 'clientharbor-widget-' . $widget['id'], JSON_HEX_TAG | JSON_HEX_AMP ) . '));' );
+	}
+	return new WP_Error( 'clientharbor_asset_widget', __( 'This script widget is unavailable.', 'clientharbor' ), array( 'status' => 404 ) );
+}
+
+clientharbor_register_asset_provider( 'widget-script', 'clientharbor_widget_script_asset' );

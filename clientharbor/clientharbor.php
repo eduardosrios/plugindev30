@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name: ClientHarbor
- * Plugin URI: https://codecanyon.net/user/webdesigntrade
  * Description: Build focused client dashboards, admin pages and branded WordPress workspaces.
  * Version: 1.0.0
  * Requires at least: 7.2
@@ -27,6 +26,7 @@ define( 'CLIENTHARBOR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CLIENTHARBOR_URL', plugin_dir_url( __FILE__ ) );
 
 require_once CLIENTHARBOR_PATH . 'includes/core.php';
+require_once CLIENTHARBOR_PATH . 'includes/assets.php';
 
 $clientharbor_files = array(
 	'includes/modules/tokens.php',
