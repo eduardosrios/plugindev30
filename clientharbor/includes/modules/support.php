@@ -514,7 +514,21 @@ function clientharbor_mail_admin_assets() {
 require_once CLIENTHARBOR_PATH . 'admin/views/experience.php';
 add_action( 'admin_enqueue_scripts', 'clientharbor_mail_admin_assets' );
 
-clientharbor_register_settings_module( 'support', clientharbor_support_defaults(), 'clientharbor_support_validate' );
+/**
+ * Registers translated support defaults after WordPress initialization.
+ *
+ * @since 1.0.0
+ * @return void
+ */
+function clientharbor_support_register_settings() {
+	clientharbor_register_settings_module( 'support', clientharbor_support_defaults(), 'clientharbor_support_validate' );
+}
+
+if ( did_action( 'init' ) ) {
+	clientharbor_support_register_settings();
+} else {
+	add_action( 'init', 'clientharbor_support_register_settings', 0 );
+}
 add_shortcode( 'clientharbor_support_form', 'clientharbor_support_shortcode' );
 add_action( 'admin_post_clientharbor_support_send', 'clientharbor_support_send' );
 add_filter( 'wp_mail', 'clientharbor_mail_sender', 10 );
