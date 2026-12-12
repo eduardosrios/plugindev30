@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClientHarbor user guide: dashboards, admin pages, client navigation, appearance, support and workspace management.">
+<title>ClientHarbor User Guide</title>
+<link rel="stylesheet" href="assets/vendor/simplebar/simplebar.min.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/vendor/simplebar/simplebar.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body class="clientharbor-docs" id="guide-top">
+<a class="clientharbor-docs-skip" href="#guide-content">Skip to guide content</a>
+<header class="clientharbor-docs-header">
+<div class="clientharbor-docs-header-inner"><div class="clientharbor-docs-brand"><img src="assets/images/logo.png" alt="" width="40" height="40"><div><p class="clientharbor-docs-name">ClientHarbor</p><p class="clientharbor-docs-tagline">Custom dashboards and admin pages for your clients.</p></div></div><a class="clientharbor-docs-support" href="https://codecanyon.net/user/webdesigntrade">Author support</a></div>
+</header>
+<nav class="clientharbor-docs-topics" aria-label="Guide topics"><a href="#requirements-and-installation">Get started</a><a href="#create-your-first-dashboard">Build your workspace</a><a href="#understand-audiences-permissions-and-recovery">Access and recovery</a><a href="#configure-email-appearance-and-sender-identity">Email</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<div class="clientharbor-docs-layout">
+<aside class="clientharbor-docs-sidebar" aria-label="Guide navigation"><div class="clientharbor-docs-sidebar-inner"><div class="clientharbor-docs-sidebar-heading"><h2>In this guide</h2><button class="clientharbor-docs-nav-toggle" type="button" aria-controls="chapter-navigation" aria-expanded="true" hidden>Hide chapters</button></div><nav id="chapter-navigation" class="clientharbor-docs-chapter-navigation" aria-label="Chapters" data-open="true"><div class="clientharbor-docs-nav-scroll"><ol><li><a href="#requirements-and-installation"><span class="clientharbor-docs-chapter-number">1</span><span>Requirements and installation</span></a></li>
+<li><a href="#find-your-settings-and-save-changes"><span class="clientharbor-docs-chapter-number">2</span><span>Find your settings and save changes</span></a></li>
+<li><a href="#understand-audiences-permissions-and-recovery"><span class="clientharbor-docs-chapter-number">3</span><span>Understand audiences, permissions and recovery</span></a></li>
+<li><a href="#create-your-first-dashboard"><span class="clientharbor-docs-chapter-number">4</span><span>Create your first Dashboard</span></a></li>
+<li><a href="#choose-widgets-and-media"><span class="clientharbor-docs-chapter-number">5</span><span>Choose widgets and media</span></a></li>
+<li><a href="#arrange-widgets-and-welcome-content"><span class="clientharbor-docs-chapter-number">6</span><span>Arrange widgets and welcome content</span></a></li>
+<li><a href="#create-an-admin-page"><span class="clientharbor-docs-chapter-number">7</span><span>Create an Admin Page</span></a></li>
+<li><a href="#use-the-wordpress-block-editor-or-elementor"><span class="clientharbor-docs-chapter-number">8</span><span>Use the WordPress block editor or Elementor</span></a></li>
+<li><a href="#organize-admin-menus"><span class="clientharbor-docs-chapter-number">9</span><span>Organize Admin Menus</span></a></li>
+<li><a href="#configure-the-toolbar"><span class="clientharbor-docs-chapter-number">10</span><span>Configure the Toolbar</span></a></li>
+<li><a href="#apply-admin-and-login-appearance"><span class="clientharbor-docs-chapter-number">11</span><span>Apply admin and login appearance</span></a></li>
+<li><a href="#choose-login-destinations-and-your-login-address"><span class="clientharbor-docs-chapter-number">12</span><span>Choose login destinations and your login address</span></a></li>
+<li><a href="#add-client-guidance-and-support"><span class="clientharbor-docs-chapter-number">13</span><span>Add client guidance and support</span></a></li>
+<li><a href="#personalize-text-with-placeholders"><span class="clientharbor-docs-chapter-number">14</span><span>Personalize text with placeholders</span></a></li>
+<li><a href="#use-custom-code-responsibly"><span class="clientharbor-docs-chapter-number">15</span><span>Use Custom Code responsibly</span></a></li>
+<li><a href="#simplify-editing-and-find-destinations"><span class="clientharbor-docs-chapter-number">16</span><span>Simplify editing and find destinations</span></a></li>
+<li><a href="#switch-features-and-use-tools"><span class="clientharbor-docs-chapter-number">17</span><span>Switch features and use Tools</span></a></li>
+<li><a href="#explore-the-four-examples"><span class="clientharbor-docs-chapter-number">18</span><span>Explore the four examples</span></a></li>
+<li><a href="#export-and-import-a-workspace"><span class="clientharbor-docs-chapter-number">19</span><span>Export and import a workspace</span></a></li>
+<li><a href="#configure-email-appearance-and-sender-identity"><span class="clientharbor-docs-chapter-number">20</span><span>Configure email appearance and sender identity</span></a></li>
+<li><a href="#set-up-sendgrid-smtp"><span class="clientharbor-docs-chapter-number">21</span><span>Set up SendGrid SMTP</span></a></li>
+<li><a href="#review-private-mail-history"><span class="clientharbor-docs-chapter-number">22</span><span>Review private mail history</span></a></li>
+<li><a href="#troubleshooting"><span class="clientharbor-docs-chapter-number">23</span><span>Troubleshooting</span></a></li>
+<li><a href="#privacy-updates-removal-and-support"><span class="clientharbor-docs-chapter-number">24</span><span>Privacy, updates, removal and support</span></a></li>
+<li><a href="#terms-used-in-this-guide"><span class="clientharbor-docs-chapter-number">25</span><span>Terms used in this guide</span></a></li></ol></div></nav><p class="clientharbor-docs-sidebar-note">Version 1.0.0<br>WordPress 7.2 · PHP 8.3</p></div></aside>
+<main id="guide-content" class="clientharbor-docs-main" tabindex="-1"><div class="clientharbor-docs-introduction"><p class="clientharbor-docs-eyebrow">User guide</p><h1>Your client workspace,<br>from setup to everyday use.</h1><p>ClientHarbor gives agencies a focused WordPress workspace for their clients. Create an assigned Dashboard, add private Admin Pages, arrange useful destinations, apply your identity, and keep guidance and support close to the work.</p><p>The site administrator controls configuration. Clients receive only the active content and changes that match their Audience and their existing WordPress permissions.</p></div>
+<div class="clientharbor-docs-search" hidden><form role="search"><label for="guide-search">Search this guide</label><div class="clientharbor-docs-search-controls"><input id="guide-search" type="search" placeholder="Try Audience, Elementor or email" autocomplete="off" aria-describedby="guide-search-hint" aria-controls="guide-search-results"><button type="submit">Search</button><button class="clientharbor-docs-clear" type="button" hidden>Clear</button></div><p id="guide-search-hint">Search chapter titles, headings and full text. All guide content is available offline.</p></form><section id="guide-search-results" aria-labelledby="guide-results-heading" hidden><h2 id="guide-results-heading" tabindex="-1">Search results</h2><p class="clientharbor-docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p><ol class="clientharbor-docs-results"></ol></section></div>
+<noscript><p class="clientharbor-docs-notice">Use the chapter links or your browser’s Find command to read this guide. Interactive guide search needs JavaScript.</p></noscript>
+<section class="clientharbor-docs-chapter" data-search-terms="requirements installation activate update PHP WordPress Elementor" aria-labelledby="requirements-and-installation">
+<h2 id="requirements-and-installation" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 1</span> Requirements and installation</h2>
+<p>Use WordPress 7.2 with PHP 8.3 on one standard WordPress site with a left-to-right interface. Managing ClientHarbor requires a site account with permission to manage WordPress settings. Creating executable custom content also requires WordPress permission to use unfiltered HTML, subject to the site&#39;s policy.</p>
+<p>Elementor is optional. The selected integration uses the free Elementor editor; version 4.4.3 is the verified integration baseline. You can use Dashboard widgets, safe HTML or the WordPress block editor without Elementor. Other page builders and Elementor Pro features are outside the supported content choices described here.</p>
+<p>To install:</p>
+<ol><li>Back up the site and database using your normal WordPress backup process.</li>
+<li>In WordPress, open <strong>Plugins → Add Plugin → Upload Plugin</strong>.</li>
+<li>Choose the supplied ClientHarbor plugin ZIP, install it, and activate <strong>ClientHarbor</strong>.</li>
+<li>Open the new <strong>ClientHarbor</strong> menu.</li>
+<li>Start with an inactive Dashboard or Admin Page. Choose its Audience before activating it.</li></ol>
+<p>Activation alone does not assign a client workspace. An inactive or unassigned item is a useful place to prepare content without changing a client&#39;s screen.</p>
+<p>If you use Elementor, install and activate its free plugin before choosing an Elementor layout. Keep the native WordPress editor and ordinary WordPress access available while preparing your workspace.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="settings save tabs Advanced Instructions Docs Support" aria-labelledby="find-your-settings-and-save-changes">
+<h2 id="find-your-settings-and-save-changes" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 2</span> Find your settings and save changes</h2>
+<p>ClientHarbor has its own WordPress sidebar menu and matching horizontal navigation beneath the blue header. Both use this order:</p>
+<p><strong>Dashboards → Admin Pages → Menus &amp; Toolbar → Branding → Client Experience → Advanced → Tools → Export/Import → Instructions → Support</strong></p>
+<p>Use <strong>Instructions</strong> for a short setup reference and <strong>Docs</strong> for the full guide. <strong>Support</strong> opens the author&#39;s support destination in a new tab. The support form that your clients use is configured separately in <strong>Client Experience</strong>.</p>
+<p>Settings are saved by the form you submit. Use its named action, such as <strong>Save Dashboard</strong>, <strong>Save Menu Changes</strong>, <strong>Save Toolbar Changes</strong> or <strong>Save Changes</strong>. A preview is not a save, and changing a tab does not publish changes.</p>
+<p><strong>Advanced</strong> groups secondary choices under <strong>Modules</strong>, <strong>Audience &amp; Recovery</strong>, <strong>Custom Code</strong>, <strong>Display &amp; Editing</strong>, and <strong>Email &amp; Privacy</strong>. Changing category keeps entered values but does not save them. If a value is rejected, review the message and the category containing the field.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Audience role user intersection permission manager recovery" aria-labelledby="understand-audiences-permissions-and-recovery">
+<h2 id="understand-audiences-permissions-and-recovery" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 3</span> Understand audiences, permissions and recovery</h2>
+<p>Audience selects existing WordPress accounts. It does not create accounts, change roles or grant WordPress capabilities.</p>
+<div class="clientharbor-docs-table" tabindex="0" role="region" aria-label="Table in understand audiences permissions and recovery"><table><thead><tr><th scope="col">Audience choice</th><th scope="col">Who matches</th></tr></thead><tbody><tr><td>All authenticated users</td><td>Signed-in accounts with the required underlying access.</td></tr>
+<tr><td>Selected roles only</td><td>An account with any selected role.</td></tr>
+<tr><td>Individual users only</td><td>An exact selected account.</td></tr>
+<tr><td>Both roles and individual users</td><td>An account that matches a selected role and is also an exact selected user.</td></tr>
+<tr><td>Neither list, with All authenticated users off</td><td>Nobody.</td></tr></tbody></table></div>
+<p>For example, choosing <strong>Editor</strong> and one individual account limits the item to that account only if it has the Editor role. It does not mean all Editors plus that person. An account with several roles needs to match only one selected role, then any selected individual-user condition still applies.</p>
+<p>A client must also have the native permission needed for a destination. A publishing shortcut does not give a Subscriber publishing access. An Admin Page remains protected when somebody enters its URL directly. A menu choice cannot override the destination&#39;s own authorization.</p>
+<p>Where shown, <strong>Keep the normal menu for agency managers</strong>, <strong>Keep the normal toolbar for agency managers</strong>, and similar manager exceptions let the agency retain its normal view. Review those choices before targeting a broad Audience.</p>
+<p>Use <strong>ClientHarbor → Tools → Personal recovery</strong> to suppress ClientHarbor presentation, custom code and redirects for your own signed-in manager account. Select <strong>Keep personal recovery on for my account</strong>, then <strong>Save Recovery Preference</strong>. Saved settings and other accounts are unchanged. Turn recovery off when you want the saved presentation to apply again. Recovery never grants permissions.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Dashboard assignment priority inactive activate preview" aria-labelledby="create-your-first-dashboard">
+<h2 id="create-your-first-dashboard" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 4</span> Create your first Dashboard</h2>
+<p>A Dashboard is the start screen shown inside WordPress to an eligible signed-in account.</p>
+<ol><li>Open <strong>ClientHarbor → Dashboards</strong>.</li>
+<li>Under <strong>Add Dashboard</strong>, enter a clear <strong>Title</strong>.</li>
+<li>Choose a <strong>Content mode</strong>: <strong>Dashboard widgets</strong>, <strong>WordPress block editor</strong>, or <strong>Elementor</strong>.</li>
+<li>Add content, or save before opening the selected original editor.</li>
+<li>Set <strong>Audience</strong> to the intended existing roles or accounts.</li>
+<li>Set <strong>Assignment priority</strong> if more than one Dashboard could match. Lower numbers match first.</li>
+<li>Use <strong>Save Dashboard</strong>, then <strong>Preview Dashboard</strong> to inspect the saved content.</li>
+<li>Select <strong>Activate dashboard replacement</strong> only when the content and Audience are ready, then save.</li></ol>
+<p>If several active Dashboards match, the assignment priority decides which one is used. Keep priorities distinct when you want an explicit precedence. An account without a matching active Dashboard keeps the ordinary WordPress Dashboard.</p>
+<p>The manager preview does not impersonate another account or prove that the other account has access. Use <strong>Tools → Inspect an account</strong> to review effective assignment and permitted destinations.</p>
+<p>To stop all assigned Dashboard replacement while retaining your layouts, turn <strong>Custom Dashboards</strong> off in <strong>Advanced → Modules</strong>. You can also deactivate an individual Dashboard.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="widget Rich Text shortcut HTML video YouTube RSS script shortcode" aria-labelledby="choose-widgets-and-media">
+<h2 id="choose-widgets-and-media" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 5</span> Choose widgets and media</h2>
+<p>With <strong>Dashboard widgets</strong> selected, use <strong>Add Widget</strong>. Give each widget a meaningful <strong>Title</strong> and, where useful, an <strong>Optional tooltip</strong>. Choose its type and complete only the fields needed for that content.</p>
+<div class="clientharbor-docs-table" tabindex="0" role="region" aria-label="Table in choose widgets and media"><table><thead><tr><th scope="col">Widget type</th><th scope="col">Use it for</th><th scope="col">Important choices</th></tr></thead><tbody><tr><td>Rich Text</td><td>Welcome copy, instructions, safe links, images and lists.</td><td>Write supported content in <strong>Content</strong>.</td></tr>
+<tr><td>Icon Shortcut</td><td>A clearly labeled destination.</td><td>Enter the destination, choose a core icon, local image or permitted geometric SVG, and choose whether to open a new tab.</td></tr>
+<tr><td>Trusted HTML</td><td>Reviewed HTML from an authorized author.</td><td>Requires both settings management and unfiltered HTML permission.</td></tr>
+<tr><td>Video</td><td>A local uploaded video or a YouTube video.</td><td>Select <strong>Video source</strong>, an optional preview image, a description and optional lightbox.</td></tr>
+<tr><td>Supported Shortcode</td><td>The ClientHarbor support form.</td><td>Use exactly <code>[clientharbor_support_form]</code> without attributes.</td></tr>
+<tr><td>Same-site RSS</td><td>Recent content from this WordPress site&#39;s feed.</td><td>Choose one to ten items and optional excerpt, date and author.</td></tr>
+<tr><td>Trusted Script</td><td>An explicitly enabled customization.</td><td>Requires trusted author permission, the Custom Code feature, and the widget&#39;s own enable choice.</td></tr></tbody></table></div>
+<p>Use <strong>Choose from Media Library</strong> for local images and videos. Choose files that actually exist on this site. An image or video reference is not an upload or a file-copy operation.</p>
+<p>For video, choose <strong>Local uploaded video</strong> and select a local video attachment, or choose <strong>YouTube</strong> and enter a valid supported YouTube address. <strong>Open video in a lightbox</strong> changes where the selected player opens. Playback controls remain available; ClientHarbor does not require autoplay. A missing or unavailable source shows an individual-widget unavailable state rather than replacing the whole workspace.</p>
+<p>A YouTube frame contacts YouTube when that selected frame loads. Use a local uploaded video when you do not want that provider involved. A visitor&#39;s browser or network may still restrict provider playback.</p>
+<p>The RSS widget accepts only a feed from the same WordPress site. An unavailable feed or a feed with no items has a readable state. It is not a general external-feed aggregator.</p>
+<p>Shortcuts retain the target&#39;s own permissions. If a permitted destination becomes unavailable, review its saved URL, Audience and the destination&#39;s status.</p>
+<p>Trusted Script starts disabled. Enter JavaScript without script or PHP tags. Trusted JavaScript has access to the viewer&#39;s whole document; the provided root container is a selection convenience, not a security sandbox. Preview does not execute script widgets. Use Rich Text or the supported editors for ordinary guidance.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="columns order drag personal forced welcome native widget" aria-labelledby="arrange-widgets-and-welcome-content">
+<h2 id="arrange-widgets-and-welcome-content" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 6</span> Arrange widgets and welcome content</h2>
+<p>Use <strong>Desktop columns</strong> to choose one to four columns. <strong>Use the available dashboard width</strong> controls the outer workspace width. <strong>Workspace spacing (0–100 pixels)</strong> adjusts its internal space. Below the configured responsive width, columns stack.</p>
+<p>For each widget, set <strong>Position</strong> to <strong>Main content</strong> or <strong>Side column</strong>, and choose <strong>Priority</strong> where needed. Use <strong>Move up</strong> and <strong>Move down</strong> for ordinary ordering; drag controls offer an additional way to arrange widgets. Save the Dashboard after editing its list.</p>
+<p>Clients can save a personal widget order when the Dashboard allows it. Leave <strong>Force the agency widget order (otherwise preserve each account&#39;s personal order)</strong> off when your saved order should be an initial arrangement that preserves an existing personal order. Turn it on when the agency order must apply instead. A normal page view does not repeatedly overwrite personal ordering.</p>
+<p>Under <strong>Dashboard Organization</strong>, set <strong>Stack dashboard columns below this width (pixels)</strong>. Use <strong>Hide selected registered widgets</strong> to suppress selected actual WordPress or third-party Dashboard boxes for assigned accounts. Visit the WordPress Dashboard to discover current registrations. Unselected boxes remain available. If a third-party widget temporarily disappears, its saved identity can remain until the registration returns.</p>
+<p><strong>Welcome behavior</strong> lets you retain the native welcome, hide welcome content, or replace it with selected welcome content. Choose <strong>Configured Getting Started content</strong> or <strong>Welcome rich text</strong>, and place it <strong>Above the dashboard layout</strong> or <strong>Within the dashboard layout</strong>. <strong>Allow each account to dismiss this welcome</strong> enables individual dismissal. Use <strong>Save Dashboard Organization</strong> to keep these choices.</p>
+<p>Getting Started content must come from an active Admin Page that the viewer can access. Hiding the welcome does not delete that page.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Admin Page slug placement width embed link copy delete" aria-labelledby="create-an-admin-page">
+<h2 id="create-an-admin-page" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 7</span> Create an Admin Page</h2>
+<p>Admin Pages are private destinations inside WordPress administration. Use them for client handover notes, publishing guidance, reference material or useful links.</p>
+<ol><li>Open <strong>ClientHarbor → Admin Pages → Add Admin Page</strong>.</li>
+<li>Enter <strong>Title</strong> and a unique <strong>Page slug</strong> using lowercase letters, numbers and hyphens.</li>
+<li>Choose <strong>Content editor</strong>: <strong>WordPress block editor</strong>, <strong>Elementor</strong>, <strong>HTML content</strong>, <strong>Link destination</strong>, or <strong>Embedded destination</strong>.</li>
+<li>Save before opening <strong>Edit in WordPress</strong> or <strong>Edit with Elementor</strong>.</li>
+<li>Choose <strong>Audience</strong>, <strong>Location</strong>, <strong>Menu position</strong>, and a suitable <strong>Dashicon class</strong>.</li>
+<li>Under <strong>Page display</strong>, choose whether to use full available width, hide the page title, adjust content padding, or hide informational and success notices. Errors and important warnings remain visible.</li>
+<li>Use <strong>Save Changes</strong> and <strong>Preview saved content</strong>. Select <strong>Active page</strong> and save when ready.</li></ol>
+<p>An inactive page stays private and does not appear in client navigation. If a selected menu parent is unavailable for an otherwise authorized viewer, the page uses its top-level fallback. The underlying page and Audience checks still apply.</p>
+<p>A <strong>Link destination</strong> keeps the destination&#39;s own permissions. An <strong>Embedded destination</strong> offers <strong>Open destination</strong> when the site refuses a frame. ClientHarbor does not proxy that site or bypass its framing policy.</p>
+<p><strong>Copy content from an existing layout</strong> starts a new inactive page from an existing supported layout. The original layout, Audience and assignments are unchanged. To change an established page to a different content editor, create a new page instead of overwriting its original source.</p>
+<p><strong>Delete Admin Page</strong> moves the owned page to Trash and removes its client destination. Review the selected item before deleting it.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="block editor Elementor layout source dependency support shortcode" aria-labelledby="use-the-wordpress-block-editor-or-elementor">
+<h2 id="use-the-wordpress-block-editor-or-elementor" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 8</span> Use the WordPress block editor or Elementor</h2>
+<p>For the WordPress editor, use paragraphs, headings, lists, images, linked buttons, columns, groups, local video and the supported support-form shortcode. Layout headings use levels 2 through 6 because the page provides its own main title. Choose images and videos from this site&#39;s Media Library. Use linked Button blocks rather than embedded forms or executable HTML.</p>
+<p>The supported private layouts keep columns responsive. Local video uses controls and does not enable autoplay or looping. Image lightboxes are not enabled for these layouts. Unsupported blocks or unsafe attributes receive a save message so you can replace the affected content.</p>
+<p>For Elementor, save the Dashboard or Admin Page with <strong>Elementor</strong> selected, then use <strong>Edit with Elementor</strong>. The supported free elements are <strong>Heading</strong>, <strong>Text Editor</strong>, <strong>Image</strong>, <strong>Button</strong>, and <strong>Shortcode</strong>, inside supported containers, sections and columns. The Shortcode element accepts only <code>[clientharbor_support_form]</code> without attributes. Other widgets, dynamic integrations and executable markup are not part of this integration.</p>
+<p>If Elementor is missing or disabled, ClientHarbor retains the original source and settings and shows an actionable unavailable state. Re-enable Elementor to use that original layout again. Existing non-Elementor content modes remain available; the plugin does not convert a saved Elementor layout into unrelated HTML.</p>
+<p>Use <strong>Start from an existing editor layout</strong> on a new Dashboard or <strong>Copy content from an existing layout</strong> on a new Admin Page to reuse supported original content. A copy begins inactive. Do not use public WordPress publishing status as a substitute for ClientHarbor&#39;s activation and Audience controls.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Admin Menus hide deny sort reparent icons opt out" aria-labelledby="organize-admin-menus">
+<h2 id="organize-admin-menus" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 9</span> Organize Admin Menus</h2>
+<p>Open <strong>ClientHarbor → Menus &amp; Toolbar → Admin Menus</strong>. Select <strong>Enable menu changes</strong>, choose the Audience, and decide whether agency managers retain their normal menus.</p>
+<p>Use <strong>Choose a Registered Menu to Customize</strong> and <strong>Customize</strong> to bring an existing item into the editor. Expand its row to rename, hide, move or style it. Change its parent to move it under another top-level entry. Choose <strong>Top level</strong> to promote a child. Use ordering controls or <strong>Sort alphabetically</strong>, then <strong>Save Menu Changes</strong>.</p>
+<p><strong>Add Menu Entry</strong> creates a supported custom link, framed destination, embedded content, section label or separator. Use clear labels and complete destinations. A section label or separator is organizational content, not a permission rule. Existing native icons stay intact unless you explicitly replace them.</p>
+<p>The two visibility choices have different effects:</p>
+<ul><li><strong>Hide only — direct access stays available</strong> removes the navigation presentation but keeps direct access subject to ordinary WordPress permissions.</li>
+<li><strong>Deny this admin destination</strong> also blocks the selected admin destination for the affected audience. It does not change roles, publishing capabilities or APIs.</li></ul>
+<p>Permitted children remain reachable when a parent is hidden. New-tab links retain normal browser behavior, including modified clicks. Frames provide a direct-link fallback when their destination does not allow embedding.</p>
+<p>The <strong>Client admin menu layout</strong> can be Vertical or Horizontal. Review <strong>Submenu behavior</strong>, <strong>Parent click action</strong>, <strong>Horizontal menu labels</strong>, <strong>Account display in client menu</strong>, and the folded-start choice. Keep labels meaningful when displaying icons.</p>
+<p>Use <strong>Exception accounts</strong> where a particular account should keep its presentation. If enabled, <strong>Allow each account to opt out of presentation changes in Profile</strong> gives the account a presentation choice; it does not remove a saved destination denial or grant new access.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Toolbar nested public agency logo hide toolbar Menu" aria-labelledby="configure-the-toolbar">
+<h2 id="configure-the-toolbar" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 10</span> Configure the Toolbar</h2>
+<p>The Toolbar is WordPress&#39;s signed-in top bar. Its links are separate from your theme&#39;s menu-location assignments.</p>
+<ol><li>Open <strong>ClientHarbor → Menus &amp; Toolbar → Toolbar</strong>.</li>
+<li>Select <strong>Enable toolbar changes</strong> and its Audience.</li>
+<li>Decide whether <strong>Keep the normal toolbar for agency managers</strong> should remain selected.</li>
+<li>Customize supported registered items or use <strong>Add Toolbar Link</strong>. Set a label, destination, order, optional parent and new-tab choice. Parent IDs are shown with registered entries.</li>
+<li>Use <strong>Save Toolbar Changes</strong>.</li></ol>
+<p>Nested links belong under an existing permitted parent. A removed or unavailable registered item is not recreated as a different native feature. Intentional native markup, groups and children remain associated with their original items.</p>
+<p><strong>Also apply to the authenticated public-site toolbar</strong> extends selected changes to that signed-in public surface. It does not modify the theme&#39;s navigation locations or create a visitor menu. To use an agency logo, configure <strong>Toolbar logo</strong> under <strong>Branding → Admin Appearance</strong>, then select <strong>Show the configured agency toolbar logo</strong>.</p>
+<p><strong>Hide the toolbar for the selected audience</strong> suppresses the selected signed-in toolbar. In administration on narrow screens, the native <strong>Menu</strong> control remains available so the sidebar can still open. Keep the manager exception when agency accounts should retain the normal toolbar. Save and review the result for the intended Audience.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Branding logo login dark system schedule preview colors" aria-labelledby="apply-admin-and-login-appearance">
+<h2 id="apply-admin-and-login-appearance" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 11</span> Apply admin and login appearance</h2>
+<p>Open <strong>ClientHarbor → Branding</strong>. <strong>Admin Appearance</strong>, <strong>Login Appearance</strong>, and <strong>Login &amp; Routing</strong> have separate save forms. Use the appearance preview to inspect unsaved choices; its sample login controls are inert and do not submit credentials.</p>
+<h3 id="apply-admin-and-login-appearance--admin-appearance" tabindex="-1">Admin Appearance</h3>
+<p>Select <strong>Enable admin appearance</strong> and its <strong>Admin appearance audience</strong>. Choose local images for the admin, compact, toolbar, editor and dark logos as needed. Use <strong>Admin favicon</strong>, logo width, agency identity, greeting and footer fields to provide a coherent workspace. Displayed names and descriptions do not rewrite another plugin&#39;s source or licensing information.</p>
+<p>Under <strong>Palette &amp; Typography</strong>, start with an <strong>Original palette preset</strong> or choose your colors. <strong>Primary color</strong>, <strong>Secondary color</strong> and <strong>Use gradient for client accents</strong> affect the selected client chrome. Keep text and control boundaries readable; rejected contrast combinations require a corrected palette. Local font choices avoid a remote font dependency. ClientHarbor&#39;s own settings header remains blue.</p>
+<p><strong>Appearance policy</strong> offers Light, Dark, System, Scheduled and User choice. System follows the browser preference. Scheduled uses the site&#39;s timezone and supports an overnight period. User choice adds Light, Dark and System choices to the signed-in toolbar. A dark appearance changes administration chrome rather than recoloring the media inside your editor content.</p>
+<h3 id="apply-admin-and-login-appearance--login-appearance" tabindex="-1">Login Appearance</h3>
+<p>Select <strong>Enable custom login appearance</strong>. Configure the separate <strong>Login logo</strong>, link, title, dimensions, optional heading and introduction. Choose a local background image, background color and image overlay.</p>
+<p>Use <strong>Login layout</strong> for Centered or Split. Split provides its own panel heading and introduction. Adjust form width, padding, field spacing, border, radius, shadow, local font and button height within the displayed ranges. Optional <strong>Show Back to site</strong>, privacy link, language selector and footer choices control the corresponding native elements.</p>
+<p>The shared appearance policy also controls login. WordPress still handles authentication, errors, Remember Me and password recovery. Turning login appearance off stops its custom styles and scripts. If an image becomes unavailable, review the local Media Library reference and keep a readable background/form palette.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="routing login address deep link first login logout destination" aria-labelledby="choose-login-destinations-and-your-login-address">
+<h2 id="choose-login-destinations-and-your-login-address" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 12</span> Choose login destinations and your login address</h2>
+<p>Open <strong>Branding → Login &amp; Routing</strong>. Select <strong>Enable client routing</strong> only after reviewing your intended destinations.</p>
+<p>Use <strong>Add Routing Rule</strong> and choose an <strong>Event</strong>, <strong>Local destination URL</strong>, <strong>Priority (lower runs first)</strong>, optional <strong>Required existing capability (optional)</strong>, and Audience. <strong>After first login</strong> is evaluated for the account&#39;s first recorded login; ordinary <strong>After login</strong>, <strong>After logout</strong>, and <strong>Admin landing page</strong> handle their respective entry points. <strong>After registration</strong> chooses a permitted local destination after successful native WordPress account creation. Registration does not sign the new account in automatically; a destination that needs authentication can still require the ordinary login. Lower numbers take precedence and saved order breaks ties.</p>
+<p><strong>Preserve requested local deep links</strong> keeps an eligible requested local destination instead of replacing it with a generic landing. Every destination must stay on this WordPress site, avoid login loops and authentication actions, and remain permitted for the intended account. A missing or unauthorized destination does not become valid because it appears in a rule.</p>
+<p>For an optional recognizable address, set <strong>Custom login path segment</strong> to an unused lowercase path segment and save. Read <strong>Saved login address</strong> and retain a copy through your normal site-access process. Leave the segment blank to keep the ordinary WordPress login path. Reserved WordPress paths, existing content and registered endpoints cannot be reused.</p>
+<p><strong>Logged-out admin requests</strong> can lead to the login page or site home. Password recovery and logout keep their native WordPress handling. Disabling the routing feature or deactivating ClientHarbor restores ordinary routing behavior. This feature changes entry destinations; it does not add authentication, create an account or sign somebody in automatically.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Help Getting started onboarding tips dismiss support form automatic receipt" aria-labelledby="add-client-guidance-and-support">
+<h2 id="add-client-guidance-and-support" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 13</span> Add client guidance and support</h2>
+<h3 id="add-client-guidance-and-support--getting-started-help-and-tips" tabindex="-1">Getting started, Help and tips</h3>
+<p>Open <strong>ClientHarbor → Client Experience</strong> and enable <strong>Client guidance</strong>. Select an existing active <strong>Getting started page</strong> and <strong>Client help page</strong> that the intended Audience can access. Write numbered onboarding steps and useful links in that Admin Page rather than duplicating the same instructions in several places.</p>
+<p><strong>Use the assigned start page after first login</strong> is off by default. An explicit first-login routing rule takes priority. The page and native permissions are checked before the destination is offered. Use Dashboard Organization to choose the welcome placement for Getting Started content.</p>
+<p>Add <strong>Help tabs</strong>, a <strong>Help sidebar</strong>, <strong>Persistent admin message</strong>, or targeted <strong>Admin tips</strong>. Tips can target selected destinations, expire at site time and allow per-user dismissal. Choose <strong>Preserve WordPress and plugin help tabs</strong> when other help should remain available. A persistent message remains until the agency changes or removes it.</p>
+<p>Use <strong>Reset dismissed tips for</strong> to choose an existing account and reset only its dismissed ClientHarbor tips. This does not delete the account or unrelated settings. Welcome dismissal and contextual tip dismissal are separate choices.</p>
+<h3 id="add-client-guidance-and-support--support-form" tabindex="-1">Support form</h3>
+<p>Enable <strong>Client support form</strong> and set <strong>Recipient</strong>. A blank Recipient uses the site administrator email address. Choose which optional Name, Email and Subject fields to show, and supply an introduction and placeholders where useful. The Message field is required.</p>
+<p>Place <code>[clientharbor_support_form]</code> without attributes in an authorized Dashboard or Admin Page. The recipient comes from agency settings, never from shortcode attributes or a client&#39;s submitted destination. The form is inactive in preview.</p>
+<p>A successful result means the site mail service accepted the message. It does not prove inbox delivery. If the transport refuses the message, the client receives failure feedback. A brief repeat-send limit prevents immediate repeated submission.</p>
+<p><strong>Send an automatic receipt to the signed-in account email</strong> sends the configured receipt to that account&#39;s saved WordPress email. A different address typed into the support form does not receive the automatic reply. Configure its own subject and message. This is a bounded receipt, not a campaign or ticketing system.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="placeholder token copy display name site URL" aria-labelledby="personalize-text-with-placeholders">
+<h2 id="personalize-text-with-placeholders" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 14</span> Personalize text with placeholders</h2>
+<p>Use <strong>Available placeholders</strong> and its <strong>Copy</strong> controls in supported text, rich content and destination fields.</p>
+<div class="clientharbor-docs-table" tabindex="0" role="region" aria-label="Table in personalize text with placeholders"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>{{first_name}}</code></td><td>Signed-in account&#39;s first name.</td></tr>
+<tr><td><code>{{last_name}}</code></td><td>Signed-in account&#39;s last name.</td></tr>
+<tr><td><code>{{display_name}}</code></td><td>Account&#39;s display name.</td></tr>
+<tr><td><code>{{user_email}}</code></td><td>Account&#39;s saved email address.</td></tr>
+<tr><td><code>{{user_id}}</code></td><td>Existing account ID.</td></tr>
+<tr><td><code>{{site_name}}</code></td><td>WordPress site name.</td></tr>
+<tr><td><code>{{site_url}}</code></td><td>Site home URL.</td></tr></tbody></table></div>
+<p>For example, <code>Welcome, {{display_name}}</code> personalizes a supported heading. <code>{{site_url}}/wp-admin/profile.php</code> can identify a local profile destination, subject to the destination&#39;s usual validation and permissions.</p>
+<p>Unknown text placeholders stay visible so they can be corrected. URL placeholders must resolve to a complete permitted address; an unresolved token cannot be used as a working route. Display classes for roles and accounts are styling hooks, not access controls.</p>
+<p>Email HTML uses a separate four-token vocabulary described below. Do not assume that every workspace placeholder is valid in every email field.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="Custom Code CSS JavaScript author unfiltered HTML SVG" aria-labelledby="use-custom-code-responsibly">
+<h2 id="use-custom-code-responsibly" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 15</span> Use Custom Code responsibly</h2>
+<p>Open <strong>Advanced → Custom Code</strong>. Custom Code is disabled by default. Saving or activating executable content requires both settings management and permission to use unfiltered HTML under the current site policy.</p>
+<p>Use <strong>Add Code Entry</strong>, choose <strong>Surface</strong>—Admin, Login, Owned Page or Widget—and select the existing owned record and saved widget where required. CSS and JavaScript have independent enable choices. Use <strong>Preview Code in New Tab</strong> for an illustrative unsaved author preview, then save only reviewed content.</p>
+<p>Enter raw CSS or JavaScript without HTML script tags. CSS supports ordinary scoped rules and optional media/support groups; imports, global declarations and CSS nesting are not supported. Use <code>:scope</code> to select the supplied CSS root or <code>root</code> for the JavaScript container parameter.</p>
+<p>JavaScript is trusted code with access to the whole viewer document. A selected root does not isolate it from other page content. Enable code only when you understand and trust it.</p>
+<p>ClientHarbor checks the saved author&#39;s permissions and site policy again before execution. If that author loses permission, the source is retained but execution stops. An authorized author must review and save it before re-enabling it. Turning a selected scope or the feature off stops its code without deleting the source.</p>
+<p>SVG icons are limited to permitted geometric markup from trusted authors. For ordinary icons, choose a supported core icon or local image.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="editing metabox Screen Options list columns last login text replacement search recent" aria-labelledby="simplify-editing-and-find-destinations">
+<h2 id="simplify-editing-and-find-destinations" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 16</span> Simplify editing and find destinations</h2>
+<h3 id="simplify-editing-and-find-destinations--client-editing" tabindex="-1">Client Editing</h3>
+<p>Open <strong>Advanced → Display &amp; Editing → Client Editing</strong>. Select its Audience, enable changes and keep the manager exception where appropriate.</p>
+<p>The available controls can hide selected native Help and Screen Options, the profile color-scheme picker and optional profile fields, nonessential metaboxes, selected row/bulk actions, the post/page code-editor choice and custom editor colors. You can limit the available registered post/page blocks; leaving that selection empty preserves the current choices.</p>
+<p>Useful list choices include thumbnails, Content ID, URL Path, category/tag Term ID, comment parent context, editorial status colors and last successful login visible only to managers. Optional installed-plugin rows, displayed versions and descriptions can be hidden from the selected client view. These are display/editing choices, not plugin-file edits, update management or changes to native capabilities. Errors and security warnings remain available.</p>
+<h3 id="simplify-editing-and-find-destinations--admin-text" tabindex="-1">Admin Text</h3>
+<p>Under <strong>Admin Text</strong>, enable scoped replacements, select the Audience and add a <strong>Text Replacement</strong>. Enter the exact original label, replacement, translation domain and supported admin surface. Preserve any format placeholders in the original. Quotes and intentional spaces are retained.</p>
+<p>Replacements affect the chosen admin strings only. Public, login, legal and license text is unchanged. This is not a global site search-and-replace operation.</p>
+<h3 id="simplify-editing-and-find-destinations--find-destinations" tabindex="-1">Find Destinations</h3>
+<p>Under <strong>Find Destinations</strong>, enable destination search and choose its Audience. Search uses current permitted menu labels and settings pages, including renamed labels and parent context. It does not search all private content.</p>
+<p>Choose whether to show the visible menu filter and remember each account&#39;s recent destinations. Recent destinations belong to that account. Removed, inactive or no-longer-permitted destinations are not offered as usable results.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="module switch Tools inspect recovery reset" aria-labelledby="switch-features-and-use-tools">
+<h2 id="switch-features-and-use-tools" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 17</span> Switch features and use Tools</h2>
+<p><strong>Advanced → Modules</strong> lists the existing features. Turning a feature off retains its content and configuration. With JavaScript, the switch saves immediately; otherwise use <strong>Save Feature</strong>. Wait for the confirmed state. If the result cannot be confirmed, reload before trying again. Turning a feature on does not bypass its Audience or individual options.</p>
+<p>Custom Dashboards and Admin Pages can be switched independently. A support form still needs an enabled, authorized host Dashboard or Admin Page. A code switch also requires the trusted-code author permission. Enabling SMTP still requires provider setup.</p>
+<p><strong>Tools → Inspect an account</strong> shows effective Dashboard assignment, Audience matches and permitted navigation for an existing account without signing in as that person. It does not expose private message content. Inspecting your own account on Tools reflects your recovery state.</p>
+<p><strong>Reset selected presentation settings</strong> restores only the selected owned presentation modules to defaults. Read the confirmation carefully: choosing Custom Code clears its saved entries as part of that selected reset. Dashboard/page content, mail settings, private history, credentials and unrelated WordPress/plugin settings are retained. Use an export or your normal backup first if you need to keep a copy of the configuration being reset.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="examples demo install reset remove" aria-labelledby="explore-the-four-examples">
+<h2 id="explore-the-four-examples" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 18</span> Explore the four examples</h2>
+<p>Open <strong>Tools → Four inactive examples</strong>. The examples are:</p>
+<ul><li><strong>Demo – Client Welcome</strong>: a Dashboard with welcome guidance and a profile shortcut.</li>
+<li><strong>Demo – Publishing Shortcuts</strong>: a Dashboard with a publishing-oriented destination.</li>
+<li><strong>Demo – Getting Started</strong>: an Admin Page for initial guidance.</li>
+<li><strong>Demo – Contact Your Agency</strong>: an Admin Page explaining the support workflow.</li></ul>
+<p><strong>Install Missing Examples</strong> creates or restores missing owned examples as inactive, without an assigned Audience. Existing edits are preserved. Installation does not replace a client&#39;s workspace or send email.</p>
+<p>Review an example in its normal editor, configure any required support recipient, select the Audience, and activate it yourself when ready.</p>
+<p><strong>Reset Owned Examples</strong> replaces only the identified owned examples with inactive starting content. <strong>Remove Owned Examples</strong> deactivates and moves those examples to Trash. Renamed examples and unrelated workspace items are preserved. Review the confirmation before either operation.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="export import JSON version mapping preview slug media account" aria-labelledby="export-and-import-a-workspace">
+<h2 id="export-and-import-a-workspace" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 19</span> Export and import a workspace</h2>
+<p>Use <strong>ClientHarbor → Export/Import</strong> for selected ClientHarbor configuration and original layouts. It is not a complete site backup or an account/media migration tool.</p>
+<h3 id="export-and-import-a-workspace--export" tabindex="-1">Export</h3>
+<ol><li>Under <strong>Export selected workspace</strong>, select the settings groups you need.</li>
+<li>Select the Dashboards and Admin Pages to include.</li>
+<li>Review whether <strong>Trusted custom code</strong> should be included; it is not selected by default.</li>
+<li>Use <strong>Download JSON</strong> and store the file securely.</li></ol>
+<p>The versioned workspace format includes selected original content and references. It excludes SMTP credentials, private mail history, account passwords, sessions and generated builder files. Media files are not copied. Although secrets are excluded, exported text, account references and settings may still be private business information.</p>
+<h3 id="export-and-import-a-workspace--import-and-validate" tabindex="-1">Import and validate</h3>
+<ol><li>On the destination site, create or identify the existing local accounts and media that should be used.</li>
+<li>Choose <strong>JSON file</strong> or paste <strong>Workspace JSON</strong>.</li>
+<li>Choose <strong>Update selected existing items</strong> or <strong>Skip existing items</strong> for matching owned slugs.</li>
+<li>Use <strong>Validate and preview</strong>.</li>
+<li>Review <strong>Selected import scopes</strong>, <strong>Explicit existing account mappings</strong>, and <strong>Existing local media mappings</strong>.</li>
+<li>Select an existing destination account for every referenced person and the correct existing local media for each attachment reference.</li>
+<li>Validate again after changing JSON, scopes or mappings. Review the create, update, replacement, skipped and inactive-for-review counts.</li>
+<li>Use <strong>Apply this validated preview</strong> only when those outcomes are correct.</li></ol>
+<p>The importer never reuses a source account ID as authority, creates users/roles/media, fetches remote media, or deletes unrelated workspace items. Missing roles/accounts clear the affected Audience and keep affected content inactive. Missing media is cleared and affected content stays inactive for review. Matching stable owned slugs are updated only under the selected mode.</p>
+<p>The validated preview expires after ten minutes. Changed target content requires a new preview. Invalid or unauthorized content cannot be made valid by pressing Apply; correct the source or mapping first. Executable content remains subject to the importing author&#39;s permissions and the site&#39;s current trust policy.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="email wrapper HTML message date sender reply to plain preview reset" aria-labelledby="configure-email-appearance-and-sender-identity">
+<h2 id="configure-email-appearance-and-sender-identity" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 20</span> Configure email appearance and sender identity</h2>
+<h3 id="configure-email-appearance-and-sender-identity--sender-identity" tabindex="-1">Sender identity</h3>
+<p>Under <strong>Client Experience → Email sender identity</strong>, choose <strong>Disabled</strong>, <strong>Site defaults</strong> or <strong>Custom</strong>. Custom uses <strong>From name</strong>, <strong>From address</strong> and optional <strong>Reply-to address</strong>.</p>
+<p>Leave <strong>Replace explicit per-message sender identity</strong> off when another message deliberately supplies its own sender. Choose a provider-authorized From address when using SMTP. Sender identity settings do not by themselves connect a mail provider or guarantee delivery.</p>
+<h3 id="configure-email-appearance-and-sender-identity--branded-email-wrapper" tabindex="-1">Branded email wrapper</h3>
+<p>Under <strong>Client Experience → Branded email wrapper</strong>, review <strong>Email HTML</strong> and use <strong>Preview unsaved email (new tab)</strong>. Preview sends no email and does not save the layout. Select <strong>Enable the email wrapper</strong> and save when ready.</p>
+<p>The wrapper starts with a minimal table-based design. Use safe email HTML and inline styling. Include <code>{{message}}</code> exactly once in the body, outside HTML attributes. The supported email tokens are:</p>
+<div class="clientharbor-docs-table" tabindex="0" role="region" aria-label="Table in configure email appearance and sender identity"><table><thead><tr><th scope="col">Email token</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>{{message}}</code></td><td>Original message content, required once.</td></tr>
+<tr><td><code>{{site_name}}</code></td><td>Site name.</td></tr>
+<tr><td><code>{{site_url}}</code></td><td>Site URL.</td></tr>
+<tr><td><code>{{date}}</code></td><td>Message date.</td></tr></tbody></table></div>
+<p>In <strong>Email HTML</strong>, place the cursor or select text, then choose <strong>Insert message</strong>, <strong>Insert site name</strong>, <strong>Insert site URL</strong> or <strong>Insert date</strong>. The token replaces selected text or is inserted at the cursor, and focus returns to the editor. Save the form to keep the change.</p>
+<p>Scripts and executable markup are removed. Wrapped messages include a plain-text alternative. Intentional plain or multipart messages retain their original presentation, and existing message recipients, headers and attachments are preserved. This is one reusable wrapper, not a campaign designer or per-notification template platform.</p>
+<p><strong>Restore email layout</strong> resets only the owned original layout and disables wrapping after confirmation. Turning wrapping off retains the saved layout and uses ordinary message presentation.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="SMTP SendGrid API key credential STARTTLS port test email unconfigured" aria-labelledby="set-up-sendgrid-smtp">
+<h2 id="set-up-sendgrid-smtp" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 21</span> Set up SendGrid SMTP</h2>
+<p>SendGrid SMTP is optional and off by default. It requires your own SendGrid account, an API key with mail-sending permission, provider-side sender setup, and a host/network that allows the chosen secure SMTP connection. ClientHarbor does not create a provider account or supply credentials.</p>
+<p>This integration&#39;s live provider connection and inbox delivery require your configuration and manual verification. The plugin&#39;s setup status or a successful transport response is not a delivery certificate. Other workspace features remain available without SendGrid.</p>
+<p>To configure:</p>
+<ol><li>Complete the sender/domain setup required by your SendGrid account and create an appropriately restricted mail-sending API key. Keep the key private.</li>
+<li>Open <strong>Client Experience → SendGrid SMTP</strong>.</li>
+<li>Use <strong>SMTP server</strong> <code>smtp.sendgrid.net</code> and <strong>SMTP username</strong> <code>apikey</code>. Authentication is required.</li>
+<li>Choose port <strong>587</strong> or <strong>2525</strong> with <strong>STARTTLS</strong>, or port <strong>465</strong> with <strong>Implicit TLS</strong>. Certificate verification remains enabled.</li>
+<li>Enter the key in <strong>Replace API key</strong> and use <strong>Save SMTP credential</strong>.</li>
+<li>Select <strong>Enable SendGrid SMTP</strong> and save the transport settings.</li>
+<li>Enter a <strong>Test recipient</strong> you control and deliberately choose <strong>Send test email</strong>.</li>
+<li>Review the transport result, then separately check that inbox and its Spam folder. Review the provider&#39;s activity/status if delivery is missing.</li></ol>
+<p>A configured key is never shown back in the field or included in a workspace export. A blank replacement field does not mean the saved key is absent; read the configured status. Saving unrelated settings retains the stored API key. Use <strong>Clear the stored API key</strong> and <strong>Save SMTP credential</strong> for explicit removal. Protect site/database backups that contain configuration.</p>
+<p>If enabled without a key, affected sending is guarded and a setup warning identifies the missing requirement. Turning SendGrid SMTP off leaves the site&#39;s existing WordPress mail transport available. Do not treat the generic server/port controls as support for other provider brands.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="mail history log filter CSV retention privacy transport status" aria-labelledby="review-private-mail-history">
+<h2 id="review-private-mail-history" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 22</span> Review private mail history</h2>
+<p>Open <strong>Advanced → Email &amp; Privacy</strong> to choose <strong>Record outbound mail history</strong>, <strong>Maximum retained records</strong>, <strong>Retention in days</strong>, and <strong>Retain message detail</strong>. Recording is off by default. The default enabled-history choices retain up to 200 records for 30 days, with message detail off. The displayed ranges allow 10–1,000 records and 1–365 days.</p>
+<p>Metadata history contains recipients, subject, time and transport status. Message detail can contain private correspondence; enable it only when your site needs it. Retention is applied when history is written or viewed.</p>
+<p>Use <strong>Client Experience → Private mail history</strong> to filter <strong>Transport status</strong> and search the subject or retained message. <strong>Accepted by transport</strong> means the site mail service accepted the handoff. <strong>Failed handoff</strong> means it did not. Neither status establishes inbox placement.</p>
+<p>Select records for <strong>Export selected CSV</strong> or <strong>Delete selected records</strong>. CSV is a separate private history export, not part of workspace JSON. Managers alone can view/manage history.</p>
+<p><strong>Clear history</strong> and <strong>Tools → Clear ClientHarbor Mail History</strong> require explicit confirmation and permanently remove only ClientHarbor history. They do not change transport settings or other plugins&#39; logs.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="troubleshooting unavailable incomplete cannot save failed missing expired" aria-labelledby="troubleshooting">
+<h2 id="troubleshooting" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 23</span> Troubleshooting</h2>
+<div class="clientharbor-docs-table" tabindex="0" role="region" aria-label="Table in troubleshooting"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to check</th></tr></thead><tbody><tr><td>A client sees the ordinary Dashboard</td><td>Check Custom Dashboards is on, the item is active, Audience matches and its assignment priority wins. Review Tools inspection.</td></tr>
+<tr><td>An Admin Page is unavailable</td><td>Check Admin Pages is on, Active page, Audience, current native permissions and any destination denial. Preview as a manager does not grant client access.</td></tr>
+<tr><td>A selected menu parent is missing</td><td>Confirm it is available to that account. An eligible Admin Page can use its top-level fallback; unknown destinations do not gain permission.</td></tr>
+<tr><td>A shortcut cannot open</td><td>Check the actual destination and its permissions. Hiding a link is different from denying a destination.</td></tr>
+<tr><td>An embedded site stays blank or refuses a frame</td><td>Use Open destination. The destination may prohibit embedding; ClientHarbor does not bypass that restriction.</td></tr>
+<tr><td>An image or local video is missing</td><td>Confirm the attachment and file still exist in this site&#39;s Media Library, then choose the correct local source.</td></tr>
+<tr><td>A feed is unavailable</td><td>Check that its saved RSS address belongs to this same site and that the feed has content.</td></tr>
+<tr><td>Elementor content is unavailable</td><td>Restore the selected active free Elementor dependency, then reopen the original editor. Source/settings remain retained.</td></tr>
+<tr><td>Trusted content stops running</td><td>Review the saved author&#39;s settings/unfiltered-HTML permission, current site policy, feature switch and entry enable choices. Review and save through an authorized account.</td></tr>
+<tr><td>The agency view is difficult to use</td><td>Open Tools with a manager account and enable Personal recovery. Inspect the account and reset only the necessary presentation groups.</td></tr>
+<tr><td>A login destination is ignored</td><td>Check requested-deep-link preservation, matching Audience, priority, local URL, native capability and the destination&#39;s active/module state.</td></tr>
+<tr><td>A form says it was incomplete</td><td>Reload and submit the complete current form. If the server limits submitted fields, reduce the selected entries or ask the host to review its input limit.</td></tr>
+<tr><td>A save result cannot be confirmed</td><td>Reload before repeating the operation and review its actual saved state.</td></tr>
+<tr><td>A support message was accepted but not received</td><td>Check inbox/Spam and provider status separately. Transport acceptance is not delivery proof.</td></tr>
+<tr><td>SendGrid is enabled but sending fails</td><td>Check the saved key status, sender setup, secure port/encryption pair and hosting connectivity. Complete the controlled test-recipient workflow.</td></tr>
+<tr><td>An import preview expires or target content changes</td><td>Validate the current JSON, selections and mappings again before applying it.</td></tr></tbody></table></div>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="privacy update deactivate uninstall delete retention support license translation" aria-labelledby="privacy-updates-removal-and-support">
+<h2 id="privacy-updates-removal-and-support" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 24</span> Privacy, updates, removal and support</h2>
+<p>ClientHarbor stores owned settings, private Dashboard/Admin Page source and optional mail history in the site&#39;s WordPress database. It also stores individual ClientHarbor choices such as widget order, relevant dismissed guidance and recent destinations. Selected last-login recording is optional and visible only to managers.</p>
+<p>Local Media Library files are referenced, not copied into workspace exports. A selected YouTube player contacts YouTube when its frame loads. Enabled SendGrid SMTP sends the configured message envelope and content to that provider. ClientHarbor does not automatically create external accounts.</p>
+<p>Before an update, keep a normal database/files backup and export selected workspace configuration if useful. Update the plugin through your normal authorized WordPress installation process. Recheck the client Dashboard, login address and selected optional integration after an update. Do not delete the plugin as a substitute for a routine update.</p>
+<p>Deactivating ClientHarbor keeps its settings and content. By default, deleting the plugin also retains its data so it can be reinstalled.</p>
+<p>For deliberate removal, open <strong>Advanced → Email &amp; Privacy → Data Retention</strong>, select <strong>Delete ClientHarbor data when uninstalling</strong>, and use <strong>Save Data Retention</strong> before deactivating and deleting the plugin. That choice permanently removes owned settings, Dashboards, Admin Pages, optional mail history and ClientHarbor preferences. It does not delete WordPress accounts, Media Library files or unrelated plugin settings. Back up anything you need before enabling deletion.</p>
+<p>For plugin-author help, use <strong>Support</strong> in ClientHarbor&#39;s navigation. Include the plugin/WordPress/PHP versions, the screen involved, the action you attempted and the visible error. Do not send API keys, passwords, session cookies or private message bodies. The client-facing support form sends to the recipient configured by your agency; it is separate from author support.</p>
+<p>The plugin includes translation infrastructure. This guide describes the English interface. Refer to <strong>Asset credits</strong> and the bundled license/vendor notices for included third-party asset acknowledgments.</p>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<section class="clientharbor-docs-chapter" data-search-terms="glossary terms Audience Dashboard Admin Page Preview" aria-labelledby="terms-used-in-this-guide">
+<h2 id="terms-used-in-this-guide" tabindex="-1"><span class="clientharbor-docs-chapter-kicker">Chapter 25</span> Terms used in this guide</h2>
+<div class="clientharbor-docs-table" tabindex="0" role="region" aria-label="Table in terms used in this guide"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Dashboard</td><td>A client&#39;s assigned WordPress start screen.</td></tr>
+<tr><td>Widget</td><td>One content block in a Dashboard widget layout.</td></tr>
+<tr><td>Admin Page</td><td>An owned private destination inside WordPress administration.</td></tr>
+<tr><td>Audience</td><td>Existing roles/accounts selected for a particular item or feature.</td></tr>
+<tr><td>Active</td><td>Eligible to apply when its Audience and feature conditions match.</td></tr>
+<tr><td>Inactive</td><td>Saved without becoming a client destination or assignment.</td></tr>
+<tr><td>Preview</td><td>An authorized view for review; it does not activate, assign or send mail.</td></tr>
+<tr><td>Menus &amp; Toolbar</td><td>Configuration for client navigation and signed-in toolbar links.</td></tr>
+<tr><td>Branding</td><td>Identity and admin/login appearance settings.</td></tr>
+<tr><td>Client Experience</td><td>Guidance, support and related client-facing behavior.</td></tr>
+<tr><td>Advanced</td><td>Secondary settings organized by category.</td></tr>
+<tr><td>Tools</td><td>Deliberate inspection, recovery, selected resets, examples and history operations.</td></tr>
+<tr><td>Export/Import</td><td>Selected versioned configuration/original-content transfer with validation.</td></tr>
+<tr><td>Instructions</td><td>The short in-plugin quick reference.</td></tr>
+<tr><td>Support</td><td>The plugin author&#39;s support destination.</td></tr>
+<tr><td>Accepted by transport</td><td>A successful transport handoff, with inbox receipt still unconfirmed.</td></tr></tbody></table></div>
+<p class="clientharbor-docs-back"><a href="#guide-top">Back to guide navigation</a></p>
+</section>
+<footer class="clientharbor-docs-footer"><p>ClientHarbor 1.0.0 · <a href="assets/credits.txt">Asset credits</a> · <a href="assets/vendor/simplebar/LICENSE">Scrollbar license</a></p><p><a href="#guide-top">Back to top</a></p></footer></main></div>
+</body>
+</html>

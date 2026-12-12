@@ -1,0 +1,33 @@
+ClientHarbor - licenses and asset credits
+
+Copyright (C) 2026 Eduardo Silveira Rios (webdesigntrade).
+ClientHarbor PHP and WordPress-derived components are licensed under the GNU
+General Public License, version 2 or later (GPL-2.0-or-later), without warranty
+to the extent stated in that license. The complete version 2 text is bundled
+at LICENSE-GPL-2.0.txt in the plugin root. Third-party components retain their
+own licenses and required notices; this notice does not relicense them.
+
+SimpleBar 6.3.3
+Author: Adrien Denat, from a fork by Jonathan Nicol.
+Copyright (c) 2015 Jonathan Nicol.
+License: MIT. The complete unchanged notice is bundled at
+assets/vendor/simplebar/LICENSE.
+Bundled files: assets/vendor/simplebar/simplebar.js and simplebar.min.css.
+The readable browser JavaScript is a reviewed derivative of the official 6.3.3
+distribution with browser-only host resolution, lint corrections and preserved
+upstream behavior. The CSS changes the HTML dragging-track pointer-events value
+from all to auto. Upstream MIT and embedded compiler notices are preserved.
+Project: https://github.com/Grsmto/simplebar
+Homepage: https://grsmto.github.io/simplebar/
+Distribution: https://registry.npmjs.org/simplebar/-/simplebar-6.3.3.tgz
+
+Temporary illustrative settings icon
+Dashboard icon designed by Reion from Flaticon.
+Author: https://www.flaticon.com/authors/reion
+Asset page: https://www.flaticon.com/free-icon/dashboard_12379890
+Original PNG: https://cdn-icons-png.flaticon.com/512/12379/12379890.png
+License: Flaticon License, free use with attribution.
+License reference: https://www.flaticon.com/license/license.pdf
+Bundled file: assets/images/logo.png, preserved original PNG bytes.
+The black filled image is displayed white with CSS filter: invert(1).
+Preserve this attribution while the image is included.

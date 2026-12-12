@@ -1,0 +1,29 @@
+ClientHarbor 1.0.0
+
+Workspace content
+- Create private client Dashboards and Admin Pages with active state, existing-account audiences and native permission checks.
+- Use seven Dashboard widget types, local media, a selected YouTube player, same-site RSS and the supported support-form shortcode.
+- Arrange responsive layouts, agency defaults, personal ordering and welcome content; discover and manage actual registered native widgets.
+- Author private supported WordPress blocks or selected free Elementor layouts while retaining original source when the optional builder is unavailable.
+
+Client navigation and appearance
+- Organize native/custom Admin Menus and nested Toolbar links, preserving native capabilities and distinguishing presentation hiding from destination denial.
+- Apply agency identity, admin appearance modes and branded native login screens.
+- Configure permitted local login destinations, first-login behavior and an optional custom login address.
+- Find permitted destinations with quick search and personal recent history; simplify selected native editing surfaces and admin text.
+
+Guidance and communication
+- Provide assigned Getting started/help content, targeted tips, dismissal/reset and an operational support form with optional autoresponder.
+- Personalize supported content with escaped user/site placeholders.
+- Use an optional reusable site-mail wrapper, sender identity, secure SendGrid SMTP configuration and private bounded mail history.
+- Distinguish mail transport acceptance from observed inbox receipt. SendGrid requires the customer's external key and sender setup.
+
+Management and data
+- Inspect effective account behavior, recover a manager's presentation and reset selected owned settings.
+- Install/reset/remove four inactive examples without replacing client assignments.
+- Export selected version 1 workspace settings and original content, then validate mappings and preview before import; credentials and private mail logs are excluded.
+- Control scoped trusted code under saved-author/site policy, retain translation infrastructure and choose explicit uninstall data retention.
+
+Requirements
+- Standard single-site WordPress with a left-to-right interface; PHP 8.3 and WordPress 7.2 baseline.
+- Optional selected free Elementor integration baseline 4.4.3.
