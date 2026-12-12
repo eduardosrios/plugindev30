@@ -14,7 +14,7 @@ Create focused client dashboards, private admin pages and branded WordPress work
 
 ClientHarbor helps agencies prepare client dashboards and private admin pages for existing WordPress accounts. Choose audiences, arrange widgets, use the WordPress block editor or the optional free Elementor editor, and configure useful administration, branding, login, help and support controls.
 
-This development build is undergoing integration and acceptance checks. Its complete customer guide and final delivery artifacts are still being prepared.
+The complete offline user guide is bundled at documentation/index.html. Open Instructions under ClientHarbor for a quick reference and the full-guide link.
 
 Selected settings and owned layouts can be exported and imported with explicit existing-account and local-media mappings. SMTP credentials and private mail history are excluded from those exports.
 
@@ -51,4 +51,4 @@ See assets/credits.txt, LICENSE-GPL-2.0.txt and the unchanged SimpleBar MIT noti
 
 = 1.0.0 =
 
-* Initial ClientHarbor implementation, currently undergoing integration and acceptance checks.
+* Initial release with client dashboards, private admin pages, navigation, branding, help, support and optional mail controls.
