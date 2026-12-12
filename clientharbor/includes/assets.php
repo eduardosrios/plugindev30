@@ -513,7 +513,13 @@ function clientharbor_asset_data( $key, $values ) {
 	$consumers = clientharbor_asset_data_consumers();
 	if ( ! is_string( $key ) || ! isset( $consumers[ $key ] ) || ! is_array( $values ) || ! clientharbor_asset_plain( $values ) || ! empty( $GLOBALS['clientharbor_asset_data_printed'] ) ) {
 		return clientharbor_asset_note_failure( clientharbor_asset_error() ); }
-	$encoded = wp_json_encode( (object) $values );
+	// Preserve native localization of top-level strings without coercing typed data.
+	foreach ( $values as $field => $value ) {
+		if ( is_string( $value ) ) {
+			$values[ $field ] = html_entity_decode( $value, ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	$encoded = wp_json_encode( (object) $values, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 	if ( ! is_string( $encoded ) || ( isset( $GLOBALS['clientharbor_asset_data'][ $key ] ) && $GLOBALS['clientharbor_asset_data'][ $key ] !== $encoded ) ) {
 		return clientharbor_asset_note_failure( clientharbor_asset_error( 503 ) ); }
 	$GLOBALS['clientharbor_asset_data'][ $key ] = $encoded;
